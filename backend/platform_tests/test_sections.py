@@ -76,6 +76,8 @@ def test_sections_that_share_pages_are_found(monkeypatch):
     (["M1 \u00b7 Login", "M2 \u00b7 Reports"], ["Login", "Reports"]),
     (["- Login", "\u2022 Reports"], ["Login", "Reports"]),
     (["-", "Login", "-", "Reports"], ["Login", "Reports"]),
+    (["M1: Login", "Checks the user and passes the result to", "M2.", "Maps to: Web", "M2: Reports"],
+     ["Login: Checks the user and passes the result to M2. Maps to: Web", "Reports"]),
     ([("b", "Login"), "Checks the user.", ("b", "Reports"), "Shows totals."],
      ["Login: Checks the user.", "Reports: Shows totals."]),
     (["The system has 3 parts that work together."], []),

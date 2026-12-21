@@ -158,6 +158,8 @@ def module_list(section: Section) -> str:
     for line in filter(None, map(str.strip, section.lines)):
         if lines and _LONE_MARK.match(lines[-1]):  # PDFs often put the mark on its own line
             lines[-1] += " " + line
+        elif lines and _LONE_MARK.match(line) and not _BULLET.match(line + " ") and re.search(r"[a-z,]$", lines[-1]):
+            lines[-1] += " " + line  # a sentence that wraps before "M2." is not a new item
         else:
             lines.append(line)
     items = {}

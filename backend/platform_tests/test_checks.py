@@ -72,6 +72,17 @@ def test_architecture_check_works_without_any_earlier_upload(platform):
     assert student("GET", f"/projects/{project['id']}")["current_stage"] == "R0"
 
 
+def test_a_diagram_that_could_not_be_read_can_be_checked_again(platform):
+    student, project = platform.project()
+    platform.review.handler = lambda stage: _architecture_result(av=_av(status="insufficient_evidence"))
+    run = platform.wait(student, _upload(platform, student, project, "architecture")["run_id"])
+    assert run["can_retry"] and run["score"]["overall"] is None
+    platform.review.handler = lambda stage: _architecture_result()
+    student("POST", f"/review-runs/{run['id']}/retry")
+    run = platform.wait(student, run["id"])
+    assert run["score"]["overall"] == 70 and not run["can_retry"]
+
+
 def test_the_same_file_opens_its_earlier_result(platform):
     student, project = platform.project()
     pdf = make_pdf()
@@ -183,6 +194,16 @@ def test_alignment_is_skipped_with_a_reason(monkeypatch, av, shared, reason):
     assert (result.ma.status, result.ma.reason, client.prompts) == (S.SKIPPED_MISSING_INPUTS, reason, [])
 
 
+def test_a_module_named_like_the_component_covers_it(monkeypatch):
+    client = _Client({"alignments": [
+        {"component_index": 1, "support_level": "moderate", "supporting_modules": [2], "reasoning": "Shown there."},
+        {"component_index": 2, "support_level": "none", "supporting_modules": [], "reasoning": "No."}]})
+    shared = _shared(modules="M1. Gate-way: Reads data.\nM2. dashboard")
+    first, second = _run(monkeypatch, _av(), client, shared).ma.ma_result.alignments
+    assert (first.supporting_modules, first.support_level.value) == ([2, 1], "moderate")
+    assert (second.supporting_modules, second.support_level.value) == ([2], "strong")
+
+
 def test_llm_failure_is_reported(monkeypatch):
     assert _run(monkeypatch, _av(), _Client(LLMClientError("down"))).ma.status == S.FAILED
 
@@ -196,7 +217,8 @@ def test_missing_modules_and_components_become_findings():
 
 
 def test_the_literature_agent_does_not_run(monkeypatch):
-    for owner, names in ((orchestrator, ("run_agent1", "run_agent2", "build_clients_for_run", "run_review")),
+    for owner, names in ((agent2_runner, ("ArchitectureExtractor",)),
+                         (orchestrator, ("run_agent1", "run_agent2", "build_clients_for_run", "run_review")),
                          (shared_document, ("extract_document",))):
         for name in names:
             monkeypatch.setattr(owner, name, getattr(owner, name))

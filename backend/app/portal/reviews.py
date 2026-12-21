@@ -42,9 +42,11 @@ router = APIRouter(tags=["review workflow"])
 Body = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4096)]
 Kind = Literal["literature", "architecture", "full"]
 ActionStatus = Literal["open", "in_progress", "submitted", "resolved", "rejected"]
-# Finding categories that mean "the tool failed", not "the report has a problem".
+# Finding categories that mean "the tool failed" (which includes a diagram it
+# could not read), not "the report has a problem".
 _TECHNICAL = {"evaluation_failed", "objectives_not_assessed", "topics_not_assessed",
-              "research_gap_not_assessed", "diagrams_not_read", "verification_incomplete"}
+              "research_gap_not_assessed", "diagrams_not_read", "verification_incomplete",
+              "diagram_insufficient_evidence"}
 _SEVERITY_ORDER = ("critical", "high", "medium", "low", "info")
 
 
