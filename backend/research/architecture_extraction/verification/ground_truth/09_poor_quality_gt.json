@@ -1,0 +1,54 @@
+{
+  "diagram_file": "09_poor_quality.png",
+  "diagram_description": "Poor quality diagram with potential OCR challenges",
+  
+  "expected_diagram_components": [
+    "Data Collection",
+    "Preprocessing",
+    "ML Model",
+    "Results"
+  ],
+  
+  "expected_relationships": [
+    {
+      "source": "Data Collection",
+      "target": "Preprocessing",
+      "type": "forward"
+    },
+    {
+      "source": "Preprocessing",
+      "target": "ML Model",
+      "type": "forward"
+    },
+    {
+      "source": "ML Model",
+      "target": "Results",
+      "type": "forward"
+    }
+  ],
+  
+  "paper_text": "Our machine learning pipeline begins with Data Collection from multiple sources. The collected data undergoes Preprocessing which includes cleaning, normalization, and feature extraction. The preprocessed data feeds into a Machine Learning Model trained using supervised learning techniques. Finally, the model produces Results including predictions and confidence scores.",
+  
+  "expected_paper_components": [
+    "Data Collection",
+    "Preprocessing",
+    "Machine Learning Model",
+    "Results"
+  ],
+  
+  "expected_verification_status": "CONSISTENT",
+  
+  "expected_findings": {
+    "missing_components": [],
+    "extra_components": [],
+    "relationship_mismatches": [],
+    "naming_variations": [
+      {
+        "diagram": "ML Model",
+        "paper": "Machine Learning Model"
+      }
+    ]
+  },
+  
+  "evaluation_notes": "Naming variation scenario with abbreviation - 'ML Model' in diagram vs 'Machine Learning Model' in paper. Tests OCR accuracy on poor quality images and abbreviation expansion in TextNormalizer. Also tests if system can handle OCR challenges without generating false inconsistencies."
+}

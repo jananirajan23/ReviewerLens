@@ -1,0 +1,23 @@
+{
+  "endpoint": "POST /api/agent2/analyze-architecture",
+  "environment_note": "Captured under fastapi 0.111.0, pydantic 2.7.1, pymupdf 1.24.5, python 3.12.10 (the pinned backend env). Covers the no-architecture-diagrams branch only; the detected-diagram branch is deferred to Phase 1B when Tesseract + LLM mocks are added.",
+  "fixture": "single_page.pdf",
+  "mocks": [
+    "app.api.agent2.DiagramDetector.detect_diagrams returns []"
+  ],
+  "response": {
+    "diagram_analyses": [],
+    "diagrams_detected": 0,
+    "filename": "single_page.pdf",
+    "pipeline_warnings": [
+      "No architecture diagrams were confidently identified in this PDF."
+    ],
+    "processing_summary": {
+      "architecture_diagrams": 0,
+      "total_candidates": 0,
+      "uncertain_candidates": 0
+    },
+    "total_pages": 1
+  },
+  "status_code": 200
+}

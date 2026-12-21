@@ -1,0 +1,63 @@
+{
+  "diagram_file": "02_three_layer.png",
+  "diagram_description": "Three-tier architecture with presentation, business logic, and data layers",
+  
+  "expected_diagram_components": [
+    "Presentation Layer",
+    "Business Logic Layer",
+    "Data Access Layer",
+    "Web UI",
+    "Service Layer",
+    "Database"
+  ],
+  
+  "expected_relationships": [
+    {
+      "source": "Web UI",
+      "target": "Presentation Layer",
+      "type": "containment"
+    },
+    {
+      "source": "Service Layer",
+      "target": "Business Logic Layer",
+      "type": "containment"
+    },
+    {
+      "source": "Database",
+      "target": "Data Access Layer",
+      "type": "containment"
+    },
+    {
+      "source": "Presentation Layer",
+      "target": "Business Logic Layer",
+      "type": "forward"
+    },
+    {
+      "source": "Business Logic Layer",
+      "target": "Data Access Layer",
+      "type": "forward"
+    }
+  ],
+  
+  "paper_text": "Our system implements a standard three-tier architecture pattern. The Presentation Layer handles user interactions through the Web UI component. The Business Logic Layer contains the Service Layer which processes all application logic. Finally, the Data Access Layer manages Database operations and query optimization. Each layer communicates only with its adjacent layer to maintain separation of concerns.",
+  
+  "expected_paper_components": [
+    "Presentation Layer",
+    "Web UI",
+    "Business Logic Layer",
+    "Service Layer",
+    "Data Access Layer",
+    "Database"
+  ],
+  
+  "expected_verification_status": "CONSISTENT",
+  
+  "expected_findings": {
+    "missing_components": [],
+    "extra_components": [],
+    "relationship_mismatches": [],
+    "naming_variations": []
+  },
+  
+  "evaluation_notes": "Complex multi-component case with nested structure. All 6 components should be detected in both diagram and paper. Tests ability to handle layered architectures and containment relationships."
+}

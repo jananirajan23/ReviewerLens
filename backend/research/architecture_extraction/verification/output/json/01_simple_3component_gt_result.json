@@ -1,0 +1,137 @@
+{
+  "document": {
+    "filename": "01_simple_3component.png"
+  },
+  "diagram": {
+    "page": 1
+  },
+  "extracted_components": [],
+  "extracted_relationships": [],
+  "paper_architecture_claims": [
+    {
+      "claim_text": "The proposed web application architecture consists of three main components: the Frontend user interface, the API Server which handles business logic, and the Database for persistent storage",
+      "components_mentioned": [
+        "the API Server which handles business logic",
+        "the Database for persistent storage",
+        "and the database",
+        "the API server",
+        "the Frontend user interface"
+      ],
+      "relationships_mentioned": [],
+      "layers_mentioned": [],
+      "source_section": "auto_detected"
+    },
+    {
+      "claim_text": "User requests flow from the Frontend to the API Server, which then queries the Database for data retrieval and storage operations",
+      "components_mentioned": [
+        "then queries the database",
+        "to the API server"
+      ],
+      "relationships_mentioned": [
+        {
+          "source": "Frontend",
+          "target": "API Server"
+        }
+      ],
+      "layers_mentioned": [],
+      "source_section": "auto_detected"
+    }
+  ],
+  "verification": {
+    "matched_components": [],
+    "findings": [
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'the Frontend user interface' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "the Frontend user interface",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.0
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'then queries the database' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "then queries the database",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.0
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'the API Server which handles business logic' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "the API Server which handles business logic",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.0
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'and the database' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "and the database",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.0
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'the API server' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "the API server",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.0
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'the Database for persistent storage' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "the Database for persistent storage",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.0
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'to the API server' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "to the API server",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.0
+        }
+      }
+    ]
+  },
+  "overall_status": "POTENTIAL_INCONSISTENCY",
+  "overall_confidence": 0.0,
+  "statistics": {
+    "diagram_components_detected": 0,
+    "diagram_relationships_detected": 0,
+    "paper_components_mentioned": 7,
+    "matched_components": 0,
+    "total_findings": 7,
+    "findings_by_type": {
+      "missing_component": 7
+    },
+    "findings_by_severity": {
+      "moderate": 7
+    }
+  }
+}

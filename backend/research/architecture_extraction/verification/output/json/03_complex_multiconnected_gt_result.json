@@ -1,0 +1,301 @@
+{
+  "document": {
+    "filename": "03_complex_multiconnected.png"
+  },
+  "diagram": {
+    "page": 1
+  },
+  "extracted_components": [
+    {
+      "label": "oh",
+      "normalized_label": "oh",
+      "bbox": {
+        "x": 271,
+        "y": 641,
+        "width": 169,
+        "height": 39
+      },
+      "ocr_confidence": 0.32,
+      "visual_confidence": 0.9,
+      "component_type": "bounded_region"
+    },
+    {
+      "label": "=",
+      "normalized_label": "=",
+      "bbox": {
+        "x": 691,
+        "y": 91,
+        "width": 169,
+        "height": 40
+      },
+      "ocr_confidence": 0.83,
+      "visual_confidence": 0.9,
+      "component_type": "bounded_region"
+    },
+    {
+      "label": "ae",
+      "normalized_label": "ae",
+      "bbox": {
+        "x": 271,
+        "y": 261,
+        "width": 113,
+        "height": 73
+      },
+      "ocr_confidence": 0.36,
+      "visual_confidence": 0.75,
+      "component_type": "bounded_region"
+    },
+    {
+      "label": "Queue ite ag",
+      "normalized_label": "queue ite ag",
+      "bbox": {
+        "x": 986,
+        "y": 261,
+        "width": 84,
+        "height": 79
+      },
+      "ocr_confidence": 0.667,
+      "visual_confidence": 0.9,
+      "component_type": "bounded_region"
+    },
+    {
+      "label": "ory",
+      "normalized_label": "ory",
+      "bbox": {
+        "x": 403,
+        "y": 349,
+        "width": 514,
+        "height": 292
+      },
+      "ocr_confidence": 0.96,
+      "visual_confidence": 0.6,
+      "component_type": "bounded_region"
+    },
+    {
+      "label": "Orde! DB",
+      "normalized_label": "orde db",
+      "bbox": {
+        "x": 271,
+        "y": 483,
+        "width": 169,
+        "height": 27
+      },
+      "ocr_confidence": 0.81,
+      "visual_confidence": 0.8,
+      "component_type": "bounded_region"
+    },
+    {
+      "label": "Web",
+      "normalized_label": "web",
+      "bbox": {
+        "x": 61,
+        "y": 601,
+        "width": 169,
+        "height": 79
+      },
+      "ocr_confidence": 0.93,
+      "visual_confidence": 0.75,
+      "component_type": "bounded_region"
+    },
+    {
+      "label": "lancer @",
+      "normalized_label": "lancer @",
+      "bbox": {
+        "x": 481,
+        "y": 641,
+        "width": 169,
+        "height": 39
+      },
+      "ocr_confidence": 0.64,
+      "visual_confidence": 0.9,
+      "component_type": "bounded_region"
+    }
+  ],
+  "extracted_relationships": [
+    {
+      "source": "Orde! DB",
+      "target": "oh",
+      "confidence": 0.3,
+      "evidence_type": "spatial_proximity",
+      "direction": "forward"
+    }
+  ],
+  "paper_architecture_claims": [
+    {
+      "claim_text": "The distributed system architecture consists of a User Interface that communicates with an API Gateway",
+      "components_mentioned": [
+        "The distributed system",
+        "of a User interface"
+      ],
+      "relationships_mentioned": [],
+      "layers_mentioned": [],
+      "source_section": "auto_detected"
+    },
+    {
+      "claim_text": "A Cache Layer is employed by the gateway to reduce database load",
+      "components_mentioned": [
+        "A Cache layer",
+        "gateway to reduce database"
+      ],
+      "relationships_mentioned": [],
+      "layers_mentioned": [
+        "A Cache layer"
+      ],
+      "source_section": "auto_detected"
+    }
+  ],
+  "verification": {
+    "matched_components": [],
+    "findings": [
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'of a User interface' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "of a User interface",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.6895833333333332
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'The distributed system' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "The distributed system",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.6895833333333332
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'A Cache layer' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "A Cache layer",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.6895833333333332
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'gateway to reduce database' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "gateway to reduce database",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.6895833333333332
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'oh' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "oh",
+          "ocr_confidence": 0.32,
+          "paper_search": "not found"
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component '=' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "=",
+          "ocr_confidence": 0.83,
+          "paper_search": "not found"
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'ae' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "ae",
+          "ocr_confidence": 0.36,
+          "paper_search": "not found"
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'Queue ite ag' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "Queue ite ag",
+          "ocr_confidence": 0.6666666666666666,
+          "paper_search": "not found"
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'ory' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "HIGH",
+        "evidence": {
+          "diagram_component": "ory",
+          "ocr_confidence": 0.96,
+          "paper_search": "not found"
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'Orde! DB' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "Orde! DB",
+          "ocr_confidence": 0.81,
+          "paper_search": "not found"
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'Web' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "HIGH",
+        "evidence": {
+          "diagram_component": "Web",
+          "ocr_confidence": 0.93,
+          "paper_search": "not found"
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'lancer @' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "lancer @",
+          "ocr_confidence": 0.64,
+          "paper_search": "not found"
+        }
+      }
+    ]
+  },
+  "overall_status": "POTENTIAL_INCONSISTENCY",
+  "overall_confidence": 0.0,
+  "statistics": {
+    "diagram_components_detected": 8,
+    "diagram_relationships_detected": 1,
+    "paper_components_mentioned": 4,
+    "matched_components": 0,
+    "total_findings": 12,
+    "findings_by_type": {
+      "missing_component": 4,
+      "extra_component": 8
+    },
+    "findings_by_severity": {
+      "moderate": 4,
+      "minor": 8
+    }
+  }
+}

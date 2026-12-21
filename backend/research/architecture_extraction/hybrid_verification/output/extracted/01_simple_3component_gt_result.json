@@ -1,0 +1,183 @@
+{
+  "diagram_name": "01_simple_3component_gt",
+  "extraction": {
+    "components": 3,
+    "labeled_components": 3,
+    "connections": 0
+  },
+  "evidence": {
+    "diagram": {
+      "page": 1,
+      "image_width": 900,
+      "image_height": 650
+    },
+    "components": [
+      {
+        "id": "C1",
+        "raw_text": "React",
+        "normalized_text": "react",
+        "bbox": [
+          81,
+          151,
+          179,
+          69
+        ],
+        "center": [
+          170.5,
+          185.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            81,
+            151,
+            260,
+            220
+          ]
+        },
+        "ocr_confidence": 0.97,
+        "component_confidence": 0.97
+      },
+      {
+        "id": "C2",
+        "raw_text": "FastAPl",
+        "normalized_text": "fastapi",
+        "bbox": [
+          381,
+          151,
+          179,
+          69
+        ],
+        "center": [
+          470.5,
+          185.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            381,
+            151,
+            560,
+            220
+          ]
+        },
+        "ocr_confidence": 0.69,
+        "component_confidence": 0.69
+      },
+      {
+        "id": "C3",
+        "raw_text": "a)",
+        "normalized_text": "a)",
+        "bbox": [
+          681,
+          213,
+          139,
+          27
+        ],
+        "center": [
+          750.5,
+          226.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            681,
+            213,
+            820,
+            240
+          ]
+        },
+        "ocr_confidence": 0.4,
+        "component_confidence": 0.4
+      }
+    ],
+    "connections": [],
+    "extraction_summary": {
+      "total_components": 3,
+      "labeled_components": 3,
+      "unlabeled_components": 0,
+      "total_connections": 0,
+      "ocr_method": "enhanced_multi_strategy + region_based"
+    },
+    "evidence_quality": {
+      "ocr": 0.687,
+      "components": 1.0,
+      "connectivity": 0.0,
+      "overall": 0.643
+    },
+    "paper_architecture_description": "The proposed web application architecture consists of three main components: the Frontend user interface, the API Server which handles business logic, and the Database for persistent storage. User requests flow from the Frontend to the API Server, which then queries the Database for data retrieval and storage operations."
+  },
+  "verification": {
+    "component_analysis": {
+      "matched": [
+        {
+          "paper_component": "Frontend user interface",
+          "diagram_component": "C1 (React)",
+          "confidence": 0.95,
+          "reasoning": "The diagram label \"React\" (OCR confidence 0.97) is a common frontend framework and matches the paper's Frontend UI component."
+        },
+        {
+          "paper_component": "API Server",
+          "diagram_component": "C2 (FastAPl)",
+          "confidence": 0.68,
+          "reasoning": "The label \"FastAPl\" is interpreted as \"FastAPI\" (OCR confidence 0.69), a Python web framework used for building APIs, aligning with the paper's API Server description."
+        }
+      ],
+      "potentially_missing": [
+        {
+          "paper_component": "Database",
+          "reasoning": "No diagram component with a label indicating persistent storage (e.g., \"Database\", \"SQL\", \"PostgreSQL\") was detected in the evidence."
+        }
+      ],
+      "potentially_extra": [
+        {
+          "diagram_component": "C3 (a))",
+          "reasoning": "The label \"a)\" has very low OCR confidence (0.4) and does not correspond to any component described in the paper; it may be a stray annotation rather than an architectural element."
+        }
+      ],
+      "uncertain": [
+        {
+          "component": "C2 (FastAPl)",
+          "reasoning": "OCR confidence is moderate (0.69); while the interpretation as \"FastAPI\" is plausible, the lower confidence introduces uncertainty."
+        },
+        {
+          "component": "C3 (a))",
+          "reasoning": "OCR confidence is low (0.4) and the text does not map to any known architectural component."
+        }
+      ]
+    },
+    "relationship_analysis": {
+      "matched": [],
+      "potential_mismatches": [
+        {
+          "description": "Paper describes a flow Frontend \u2192 API Server \u2192 Database, but no connections were detected in the diagram evidence.",
+          "evidence": "connections array is empty; relationship evidence quality is 0.0."
+        }
+      ],
+      "uncertain": [
+        {
+          "relationship": "Frontend \u2192 API Server",
+          "reasoning": "Both components are present (React and FastAPI) but the diagram provides no visual arrows or lines; therefore the existence of this relationship cannot be confirmed."
+        },
+        {
+          "relationship": "API Server \u2192 Database",
+          "reasoning": "Database component is missing and no connections are shown, leaving this relationship uncertain."
+        }
+      ]
+    },
+    "evidence_quality_assessment": {
+      "component_evidence": 1.0,
+      "relationship_evidence": 0.0,
+      "overall": 0.643,
+      "notes": "Component detection is high quality, but connectivity extraction failed (no connections detected)."
+    },
+    "verification": {
+      "status": "POTENTIAL_INCONSISTENCY",
+      "confidence": 0.62,
+      "reasoning": [
+        "The diagram includes components that map to Frontend and API Server, but lacks any evidence of a Database component required by the paper.",
+        "No connections are detected, so the described data flow cannot be verified; this creates a potential inconsistency rather than a definitive one due to insufficient connectivity evidence."
+      ]
+    }
+  }
+}

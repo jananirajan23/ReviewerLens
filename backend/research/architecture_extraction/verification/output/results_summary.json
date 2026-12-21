@@ -1,0 +1,1321 @@
+[
+  {
+    "test_case": "01_simple_3component_gt",
+    "diagram_file": "01_simple_3component.png",
+    "status": "success",
+    "verification_result": {
+      "document": {
+        "filename": "01_simple_3component.png"
+      },
+      "diagram": {
+        "page": 1
+      },
+      "extracted_components": [],
+      "extracted_relationships": [],
+      "paper_architecture_claims": [
+        {
+          "claim_text": "The proposed web application architecture consists of three main components: the Frontend user interface, the API Server which handles business logic, and the Database for persistent storage",
+          "components_mentioned": [
+            "the API Server which handles business logic",
+            "the Database for persistent storage",
+            "and the database",
+            "the API server",
+            "the Frontend user interface"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [],
+          "source_section": "auto_detected"
+        },
+        {
+          "claim_text": "User requests flow from the Frontend to the API Server, which then queries the Database for data retrieval and storage operations",
+          "components_mentioned": [
+            "then queries the database",
+            "to the API server"
+          ],
+          "relationships_mentioned": [
+            {
+              "source": "Frontend",
+              "target": "API Server"
+            }
+          ],
+          "layers_mentioned": [],
+          "source_section": "auto_detected"
+        }
+      ],
+      "verification": {
+        "matched_components": [],
+        "findings": [
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'the Frontend user interface' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "the Frontend user interface",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.0
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'then queries the database' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "then queries the database",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.0
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'the API Server which handles business logic' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "the API Server which handles business logic",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.0
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'and the database' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "and the database",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.0
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'the API server' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "the API server",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.0
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'the Database for persistent storage' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "the Database for persistent storage",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.0
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'to the API server' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "to the API server",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.0
+            }
+          }
+        ]
+      },
+      "overall_status": "POTENTIAL_INCONSISTENCY",
+      "overall_confidence": 0.0,
+      "statistics": {
+        "diagram_components_detected": 0,
+        "diagram_relationships_detected": 0,
+        "paper_components_mentioned": 7,
+        "matched_components": 0,
+        "total_findings": 7,
+        "findings_by_type": {
+          "missing_component": 7
+        },
+        "findings_by_severity": {
+          "moderate": 7
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "01_simple_3component.png",
+      "diagram_description": "Simple 3-component architecture with linear flow",
+      "expected_diagram_components": [
+        "Frontend",
+        "API Server",
+        "Database"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Frontend",
+          "target": "API Server",
+          "type": "forward"
+        },
+        {
+          "source": "API Server",
+          "target": "Database",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "The proposed web application architecture consists of three main components: the Frontend user interface, the API Server which handles business logic, and the Database for persistent storage. User requests flow from the Frontend to the API Server, which then queries the Database for data retrieval and storage operations.",
+      "expected_paper_components": [
+        "Frontend user interface",
+        "API Server",
+        "Database"
+      ],
+      "expected_verification_status": "CONSISTENT",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": [
+          {
+            "diagram": "Frontend",
+            "paper": "Frontend user interface"
+          }
+        ]
+      },
+      "evaluation_notes": "This is a consistent case. All components match. The only variation is 'Frontend' vs 'Frontend user interface' which should be matched via normalization."
+    },
+    "evaluation": {
+      "component_detection": {
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "detected": [],
+        "expected": [
+          "frontend",
+          "api server",
+          "database"
+        ]
+      },
+      "verification_status": {
+        "expected": "CONSISTENT",
+        "actual": "POTENTIAL_INCONSISTENCY",
+        "correct": false
+      },
+      "findings": {
+        "expected_missing": 0,
+        "actual_missing": 7,
+        "expected_extra": 0,
+        "actual_extra": 0
+      }
+    }
+  },
+  {
+    "test_case": "02_three_layer_gt",
+    "diagram_file": "02_three_layer.png",
+    "status": "success",
+    "verification_result": {
+      "document": {
+        "filename": "02_three_layer.png"
+      },
+      "diagram": {
+        "page": 1
+      },
+      "extracted_components": [
+        {
+          "label": "Presentation Layer",
+          "normalized_label": "presentation",
+          "bbox": {
+            "x": 30,
+            "y": 60,
+            "width": 841,
+            "height": 171
+          },
+          "ocr_confidence": 0.95,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "Business Layer",
+          "normalized_label": "business",
+          "bbox": {
+            "x": 30,
+            "y": 260,
+            "width": 841,
+            "height": 171
+          },
+          "ocr_confidence": 0.955,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "Data Layer",
+          "normalized_label": "data",
+          "bbox": {
+            "x": 30,
+            "y": 460,
+            "width": 841,
+            "height": 171
+          },
+          "ocr_confidence": 0.96,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        }
+      ],
+      "extracted_relationships": [
+        {
+          "source": "Presentation Layer",
+          "target": "Business Layer",
+          "confidence": 0.3,
+          "evidence_type": "spatial_proximity",
+          "direction": "forward"
+        },
+        {
+          "source": "Business Layer",
+          "target": "Data Layer",
+          "confidence": 0.3,
+          "evidence_type": "spatial_proximity",
+          "direction": "forward"
+        }
+      ],
+      "paper_architecture_claims": [
+        {
+          "claim_text": "Our system implements a standard three-tier architecture pattern",
+          "components_mentioned": [
+            "Our system"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [],
+          "source_section": "auto_detected"
+        },
+        {
+          "claim_text": "The Presentation Layer handles user interactions through the Web UI component",
+          "components_mentioned": [
+            "the Web UI component",
+            "The Presentation layer"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [
+            "The Presentation layer"
+          ],
+          "source_section": "auto_detected"
+        },
+        {
+          "claim_text": "The Business Logic Layer contains the Service Layer which processes all application logic",
+          "components_mentioned": [
+            "The Business Logic layer",
+            "contains the Service layer",
+            "Layer contains the service"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [
+            "The Business Logic layer",
+            "contains the Service layer"
+          ],
+          "source_section": "auto_detected"
+        },
+        {
+          "claim_text": "Finally, the Data Access Layer manages Database operations and query optimization",
+          "components_mentioned": [
+            "the Data Access layer",
+            "Access Layer manages database"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [
+            "the Data Access layer"
+          ],
+          "source_section": "auto_detected"
+        },
+        {
+          "claim_text": "Each layer communicates only with its adjacent layer to maintain separation of concerns",
+          "components_mentioned": [
+            "Each layer",
+            "with its adjacent layer"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [
+            "Each layer",
+            "with its adjacent layer"
+          ],
+          "source_section": "auto_detected"
+        }
+      ],
+      "verification": {
+        "matched_components": [],
+        "findings": [
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'Each layer' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "Each layer",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'The Presentation layer' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "The Presentation layer",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'the Data Access layer' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "the Data Access layer",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'Our system' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "Our system",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'contains the Service layer' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "contains the Service layer",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'Access Layer manages database' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "Access Layer manages database",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'Layer contains the service' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "Layer contains the service",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'the Web UI component' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "the Web UI component",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'The Business Logic layer' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "The Business Logic layer",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'with its adjacent layer' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "HIGH",
+            "evidence": {
+              "paper_component": "with its adjacent layer",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.955
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'Presentation Layer' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "HIGH",
+            "evidence": {
+              "diagram_component": "Presentation Layer",
+              "ocr_confidence": 0.95,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'Business Layer' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "HIGH",
+            "evidence": {
+              "diagram_component": "Business Layer",
+              "ocr_confidence": 0.955,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'Data Layer' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "HIGH",
+            "evidence": {
+              "diagram_component": "Data Layer",
+              "ocr_confidence": 0.96,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "possible_naming_variation",
+            "description": "'Presentation Layer' in diagram might refer to 'The Presentation layer' in paper",
+            "severity": "informational",
+            "confidence": "LOW",
+            "evidence": {
+              "diagram_name": "Presentation Layer",
+              "paper_name": "The Presentation layer",
+              "similarity": 0.4,
+              "method": "partial"
+            }
+          }
+        ]
+      },
+      "overall_status": "POTENTIAL_INCONSISTENCY",
+      "overall_confidence": 0.0,
+      "statistics": {
+        "diagram_components_detected": 3,
+        "diagram_relationships_detected": 2,
+        "paper_components_mentioned": 10,
+        "matched_components": 0,
+        "total_findings": 14,
+        "findings_by_type": {
+          "missing_component": 10,
+          "extra_component": 3,
+          "possible_naming_variation": 1
+        },
+        "findings_by_severity": {
+          "moderate": 10,
+          "minor": 3,
+          "informational": 1
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "02_three_layer.png",
+      "diagram_description": "Three-tier architecture with presentation, business logic, and data layers",
+      "expected_diagram_components": [
+        "Presentation Layer",
+        "Business Logic Layer",
+        "Data Access Layer",
+        "Web UI",
+        "Service Layer",
+        "Database"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Web UI",
+          "target": "Presentation Layer",
+          "type": "containment"
+        },
+        {
+          "source": "Service Layer",
+          "target": "Business Logic Layer",
+          "type": "containment"
+        },
+        {
+          "source": "Database",
+          "target": "Data Access Layer",
+          "type": "containment"
+        },
+        {
+          "source": "Presentation Layer",
+          "target": "Business Logic Layer",
+          "type": "forward"
+        },
+        {
+          "source": "Business Logic Layer",
+          "target": "Data Access Layer",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "Our system implements a standard three-tier architecture pattern. The Presentation Layer handles user interactions through the Web UI component. The Business Logic Layer contains the Service Layer which processes all application logic. Finally, the Data Access Layer manages Database operations and query optimization. Each layer communicates only with its adjacent layer to maintain separation of concerns.",
+      "expected_paper_components": [
+        "Presentation Layer",
+        "Web UI",
+        "Business Logic Layer",
+        "Service Layer",
+        "Data Access Layer",
+        "Database"
+      ],
+      "expected_verification_status": "CONSISTENT",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": []
+      },
+      "evaluation_notes": "Complex multi-component case with nested structure. All 6 components should be detected in both diagram and paper. Tests ability to handle layered architectures and containment relationships."
+    },
+    "evaluation": {
+      "component_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0,
+        "detected": [
+          "business",
+          "data",
+          "presentation"
+        ],
+        "expected": [
+          "business logic layer",
+          "service layer",
+          "presentation layer",
+          "data access layer",
+          "database",
+          "web ui"
+        ]
+      },
+      "verification_status": {
+        "expected": "CONSISTENT",
+        "actual": "POTENTIAL_INCONSISTENCY",
+        "correct": false
+      },
+      "findings": {
+        "expected_missing": 0,
+        "actual_missing": 10,
+        "expected_extra": 0,
+        "actual_extra": 3
+      }
+    }
+  },
+  {
+    "test_case": "03_complex_multiconnected_gt",
+    "diagram_file": "03_complex_multiconnected.png",
+    "status": "success",
+    "verification_result": {
+      "document": {
+        "filename": "03_complex_multiconnected.png"
+      },
+      "diagram": {
+        "page": 1
+      },
+      "extracted_components": [
+        {
+          "label": "oh",
+          "normalized_label": "oh",
+          "bbox": {
+            "x": 271,
+            "y": 641,
+            "width": 169,
+            "height": 39
+          },
+          "ocr_confidence": 0.32,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "=",
+          "normalized_label": "=",
+          "bbox": {
+            "x": 691,
+            "y": 91,
+            "width": 169,
+            "height": 40
+          },
+          "ocr_confidence": 0.83,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "ae",
+          "normalized_label": "ae",
+          "bbox": {
+            "x": 271,
+            "y": 261,
+            "width": 113,
+            "height": 73
+          },
+          "ocr_confidence": 0.36,
+          "visual_confidence": 0.75,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "Queue ite ag",
+          "normalized_label": "queue ite ag",
+          "bbox": {
+            "x": 986,
+            "y": 261,
+            "width": 84,
+            "height": 79
+          },
+          "ocr_confidence": 0.667,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "ory",
+          "normalized_label": "ory",
+          "bbox": {
+            "x": 403,
+            "y": 349,
+            "width": 514,
+            "height": 292
+          },
+          "ocr_confidence": 0.96,
+          "visual_confidence": 0.6,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "Orde! DB",
+          "normalized_label": "orde db",
+          "bbox": {
+            "x": 271,
+            "y": 483,
+            "width": 169,
+            "height": 27
+          },
+          "ocr_confidence": 0.81,
+          "visual_confidence": 0.8,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "Web",
+          "normalized_label": "web",
+          "bbox": {
+            "x": 61,
+            "y": 601,
+            "width": 169,
+            "height": 79
+          },
+          "ocr_confidence": 0.93,
+          "visual_confidence": 0.75,
+          "component_type": "bounded_region"
+        },
+        {
+          "label": "lancer @",
+          "normalized_label": "lancer @",
+          "bbox": {
+            "x": 481,
+            "y": 641,
+            "width": 169,
+            "height": 39
+          },
+          "ocr_confidence": 0.64,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        }
+      ],
+      "extracted_relationships": [
+        {
+          "source": "Orde! DB",
+          "target": "oh",
+          "confidence": 0.3,
+          "evidence_type": "spatial_proximity",
+          "direction": "forward"
+        }
+      ],
+      "paper_architecture_claims": [
+        {
+          "claim_text": "The distributed system architecture consists of a User Interface that communicates with an API Gateway",
+          "components_mentioned": [
+            "The distributed system",
+            "of a User interface"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [],
+          "source_section": "auto_detected"
+        },
+        {
+          "claim_text": "A Cache Layer is employed by the gateway to reduce database load",
+          "components_mentioned": [
+            "A Cache layer",
+            "gateway to reduce database"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [
+            "A Cache layer"
+          ],
+          "source_section": "auto_detected"
+        }
+      ],
+      "verification": {
+        "matched_components": [],
+        "findings": [
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'of a User interface' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "of a User interface",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.6895833333333332
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'The distributed system' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "The distributed system",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.6895833333333332
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'A Cache layer' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "A Cache layer",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.6895833333333332
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'gateway to reduce database' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "gateway to reduce database",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.6895833333333332
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'oh' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "oh",
+              "ocr_confidence": 0.32,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component '=' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "=",
+              "ocr_confidence": 0.83,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'ae' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "ae",
+              "ocr_confidence": 0.36,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'Queue ite ag' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "Queue ite ag",
+              "ocr_confidence": 0.6666666666666666,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'ory' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "HIGH",
+            "evidence": {
+              "diagram_component": "ory",
+              "ocr_confidence": 0.96,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'Orde! DB' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "Orde! DB",
+              "ocr_confidence": 0.81,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'Web' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "HIGH",
+            "evidence": {
+              "diagram_component": "Web",
+              "ocr_confidence": 0.93,
+              "paper_search": "not found"
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'lancer @' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "lancer @",
+              "ocr_confidence": 0.64,
+              "paper_search": "not found"
+            }
+          }
+        ]
+      },
+      "overall_status": "POTENTIAL_INCONSISTENCY",
+      "overall_confidence": 0.0,
+      "statistics": {
+        "diagram_components_detected": 8,
+        "diagram_relationships_detected": 1,
+        "paper_components_mentioned": 4,
+        "matched_components": 0,
+        "total_findings": 12,
+        "findings_by_type": {
+          "missing_component": 4,
+          "extra_component": 8
+        },
+        "findings_by_severity": {
+          "moderate": 4,
+          "minor": 8
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "03_complex_multiconnected.png",
+      "diagram_description": "Complex architecture with multiple interconnected components",
+      "expected_diagram_components": [
+        "User Interface",
+        "Authentication Service",
+        "API Gateway",
+        "Message Queue",
+        "Worker Service",
+        "Cache Layer",
+        "Primary Database",
+        "Analytics Engine"
+      ],
+      "expected_relationships": [
+        {
+          "source": "User Interface",
+          "target": "API Gateway",
+          "type": "forward"
+        },
+        {
+          "source": "API Gateway",
+          "target": "Authentication Service",
+          "type": "bidirectional"
+        },
+        {
+          "source": "API Gateway",
+          "target": "Message Queue",
+          "type": "forward"
+        },
+        {
+          "source": "Message Queue",
+          "target": "Worker Service",
+          "type": "forward"
+        },
+        {
+          "source": "API Gateway",
+          "target": "Cache Layer",
+          "type": "bidirectional"
+        },
+        {
+          "source": "Worker Service",
+          "target": "Primary Database",
+          "type": "bidirectional"
+        }
+      ],
+      "paper_text": "The distributed system architecture consists of a User Interface that communicates with an API Gateway. The gateway authenticates requests via the Authentication Service and routes them to a Message Queue for asynchronous processing. Worker Service instances consume messages from the queue and persist data to the Primary Database. A Cache Layer is employed by the gateway to reduce database load.",
+      "expected_paper_components": [
+        "User Interface",
+        "API Gateway",
+        "Authentication Service",
+        "Message Queue",
+        "Worker Service",
+        "Primary Database",
+        "Cache Layer"
+      ],
+      "expected_verification_status": "POTENTIAL_INCONSISTENCY",
+      "expected_findings": {
+        "missing_components": [
+          "Analytics Engine"
+        ],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": []
+      },
+      "evaluation_notes": "Missing component scenario - Analytics Engine appears in diagram but not in paper text. This tests the system's ability to detect components present in diagram but absent from paper description."
+    },
+    "evaluation": {
+      "component_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0,
+        "detected": [
+          "queue ite ag",
+          "lancer @",
+          "=",
+          "ory",
+          "oh",
+          "orde db",
+          "ae",
+          "web"
+        ],
+        "expected": [
+          "user interface",
+          "worker service",
+          "authentication service",
+          "analytics engine",
+          "message queue",
+          "primary database",
+          "api gateway",
+          "cache layer"
+        ]
+      },
+      "verification_status": {
+        "expected": "POTENTIAL_INCONSISTENCY",
+        "actual": "POTENTIAL_INCONSISTENCY",
+        "correct": true
+      },
+      "findings": {
+        "expected_missing": 1,
+        "actual_missing": 4,
+        "expected_extra": 0,
+        "actual_extra": 8
+      }
+    }
+  },
+  {
+    "test_case": "06_many_to_one_gt",
+    "diagram_file": "06_many_to_one.png",
+    "status": "success",
+    "verification_result": {
+      "document": {
+        "filename": "06_many_to_one.png"
+      },
+      "diagram": {
+        "page": 1
+      },
+      "extracted_components": [
+        {
+          "label": "06_many_to_one",
+          "normalized_label": "06_many_to_one",
+          "bbox": {
+            "x": 80,
+            "y": 60,
+            "width": 771,
+            "height": 461
+          },
+          "ocr_confidence": 0.72,
+          "visual_confidence": 0.6,
+          "component_type": "bounded_region"
+        }
+      ],
+      "extracted_relationships": [],
+      "paper_architecture_claims": [
+        {
+          "claim_text": "Our multi-platform architecture supports access from Mobile App, Web Client, Desktop App, IoT Device, and API Integration clients",
+          "components_mentioned": [
+            "Web client",
+            "IoT device"
+          ],
+          "relationships_mentioned": [],
+          "layers_mentioned": [],
+          "source_section": "auto_detected"
+        }
+      ],
+      "verification": {
+        "matched_components": [],
+        "findings": [
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'IoT device' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "IoT device",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.72
+            }
+          },
+          {
+            "finding_type": "missing_component",
+            "description": "Component 'Web client' mentioned in paper but not detected in diagram",
+            "severity": "moderate",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "paper_component": "Web client",
+              "diagram_search": "not found",
+              "average_ocr_confidence": 0.72
+            }
+          },
+          {
+            "finding_type": "extra_component",
+            "description": "Component '06_many_to_one' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "06_many_to_one",
+              "ocr_confidence": 0.72,
+              "paper_search": "not found"
+            }
+          }
+        ]
+      },
+      "overall_status": "POTENTIAL_INCONSISTENCY",
+      "overall_confidence": 0.0,
+      "statistics": {
+        "diagram_components_detected": 1,
+        "diagram_relationships_detected": 0,
+        "paper_components_mentioned": 2,
+        "matched_components": 0,
+        "total_findings": 3,
+        "findings_by_type": {
+          "missing_component": 2,
+          "extra_component": 1
+        },
+        "findings_by_severity": {
+          "moderate": 2,
+          "minor": 1
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "06_many_to_one.png",
+      "diagram_description": "Multiple client components connecting to a single server",
+      "expected_diagram_components": [
+        "Mobile App",
+        "Web Client",
+        "Desktop App",
+        "Central Server"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Mobile App",
+          "target": "Central Server",
+          "type": "forward"
+        },
+        {
+          "source": "Web Client",
+          "target": "Central Server",
+          "type": "forward"
+        },
+        {
+          "source": "Desktop App",
+          "target": "Central Server",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "Our multi-platform architecture supports access from Mobile App, Web Client, Desktop App, IoT Device, and API Integration clients. All clients connect to the Central Server which handles authentication, business logic, and data management. The server provides a unified REST API ensuring consistent behavior across all platforms.",
+      "expected_paper_components": [
+        "Mobile App",
+        "Web Client",
+        "Desktop App",
+        "IoT Device",
+        "API Integration",
+        "Central Server"
+      ],
+      "expected_verification_status": "POTENTIAL_INCONSISTENCY",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [
+          "IoT Device",
+          "API Integration"
+        ],
+        "relationship_mismatches": [],
+        "naming_variations": []
+      },
+      "evaluation_notes": "Extra component scenario - IoT Device and API Integration are mentioned in paper but not shown in diagram. This tests the system's ability to detect components described in paper but absent from diagram visualization."
+    },
+    "evaluation": {
+      "component_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0,
+        "detected": [
+          "06_many_to_one"
+        ],
+        "expected": [
+          "mobile app",
+          "web client",
+          "desktop app",
+          "central server"
+        ]
+      },
+      "verification_status": {
+        "expected": "POTENTIAL_INCONSISTENCY",
+        "actual": "POTENTIAL_INCONSISTENCY",
+        "correct": true
+      },
+      "findings": {
+        "expected_missing": 0,
+        "actual_missing": 2,
+        "expected_extra": 2,
+        "actual_extra": 1
+      }
+    }
+  },
+  {
+    "test_case": "09_poor_quality_gt",
+    "diagram_file": "09_poor_quality.png",
+    "status": "success",
+    "verification_result": {
+      "document": {
+        "filename": "09_poor_quality.png"
+      },
+      "diagram": {
+        "page": 1
+      },
+      "extracted_components": [
+        {
+          "label": "rd",
+          "normalized_label": "rd",
+          "bbox": {
+            "x": 422,
+            "y": 252,
+            "width": 197,
+            "height": 67
+          },
+          "ocr_confidence": 0.36,
+          "visual_confidence": 0.9,
+          "component_type": "bounded_region"
+        }
+      ],
+      "extracted_relationships": [],
+      "paper_architecture_claims": [],
+      "verification": {
+        "matched_components": [],
+        "findings": [
+          {
+            "finding_type": "extra_component",
+            "description": "Component 'rd' detected in diagram but not found in paper description",
+            "severity": "minor",
+            "confidence": "MEDIUM",
+            "evidence": {
+              "diagram_component": "rd",
+              "ocr_confidence": 0.36,
+              "paper_search": "not found"
+            }
+          }
+        ]
+      },
+      "overall_status": "INSUFFICIENT_EVIDENCE",
+      "overall_confidence": 0.0,
+      "statistics": {
+        "diagram_components_detected": 1,
+        "diagram_relationships_detected": 0,
+        "paper_components_mentioned": 0,
+        "matched_components": 0,
+        "total_findings": 1,
+        "findings_by_type": {
+          "extra_component": 1
+        },
+        "findings_by_severity": {
+          "minor": 1
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "09_poor_quality.png",
+      "diagram_description": "Poor quality diagram with potential OCR challenges",
+      "expected_diagram_components": [
+        "Data Collection",
+        "Preprocessing",
+        "ML Model",
+        "Results"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Data Collection",
+          "target": "Preprocessing",
+          "type": "forward"
+        },
+        {
+          "source": "Preprocessing",
+          "target": "ML Model",
+          "type": "forward"
+        },
+        {
+          "source": "ML Model",
+          "target": "Results",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "Our machine learning pipeline begins with Data Collection from multiple sources. The collected data undergoes Preprocessing which includes cleaning, normalization, and feature extraction. The preprocessed data feeds into a Machine Learning Model trained using supervised learning techniques. Finally, the model produces Results including predictions and confidence scores.",
+      "expected_paper_components": [
+        "Data Collection",
+        "Preprocessing",
+        "Machine Learning Model",
+        "Results"
+      ],
+      "expected_verification_status": "CONSISTENT",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": [
+          {
+            "diagram": "ML Model",
+            "paper": "Machine Learning Model"
+          }
+        ]
+      },
+      "evaluation_notes": "Naming variation scenario with abbreviation - 'ML Model' in diagram vs 'Machine Learning Model' in paper. Tests OCR accuracy on poor quality images and abbreviation expansion in TextNormalizer. Also tests if system can handle OCR challenges without generating false inconsistencies."
+    },
+    "evaluation": {
+      "component_detection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0,
+        "detected": [
+          "rd"
+        ],
+        "expected": [
+          "preprocessing",
+          "data collection",
+          "ml model",
+          "results"
+        ]
+      },
+      "verification_status": {
+        "expected": "CONSISTENT",
+        "actual": "INSUFFICIENT_EVIDENCE",
+        "correct": false
+      },
+      "findings": {
+        "expected_missing": 0,
+        "actual_missing": 0,
+        "expected_extra": 0,
+        "actual_extra": 1
+      }
+    }
+  }
+]

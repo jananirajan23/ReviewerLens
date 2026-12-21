@@ -1,0 +1,160 @@
+{
+  "diagram_name": "09_poor_quality_gt",
+  "extraction": {
+    "components": 2,
+    "labeled_components": 2,
+    "connections": 0
+  },
+  "evidence": {
+    "diagram": {
+      "page": 1,
+      "image_width": 900,
+      "image_height": 650
+    },
+    "components": [
+      {
+        "id": "C1",
+        "raw_text": "Eid",
+        "normalized_text": "eid",
+        "bbox": [
+          422,
+          252,
+          197,
+          67
+        ],
+        "center": [
+          520.5,
+          285.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            422,
+            252,
+            619,
+            319
+          ]
+        },
+        "ocr_confidence": 0.36,
+        "component_confidence": 0.36
+      },
+      {
+        "id": "C2",
+        "raw_text": "[om]",
+        "normalized_text": "[om]",
+        "bbox": [
+          102,
+          252,
+          197,
+          67
+        ],
+        "center": [
+          200.5,
+          285.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            102,
+            252,
+            299,
+            319
+          ]
+        },
+        "ocr_confidence": 0.61,
+        "component_confidence": 0.61
+      }
+    ],
+    "connections": [],
+    "extraction_summary": {
+      "total_components": 2,
+      "labeled_components": 2,
+      "unlabeled_components": 0,
+      "total_connections": 0,
+      "ocr_method": "enhanced_multi_strategy + region_based"
+    },
+    "evidence_quality": {
+      "ocr": 0.485,
+      "components": 1.0,
+      "connectivity": 0.0,
+      "overall": 0.542
+    },
+    "paper_architecture_description": "Our machine learning pipeline begins with Data Collection from multiple sources. The collected data undergoes Preprocessing which includes cleaning, normalization, and feature extraction. The preprocessed data feeds into a Machine Learning Model trained using supervised learning techniques. Finally, the model produces Results including predictions and confidence scores."
+  },
+  "verification": {
+    "component_analysis": {
+      "matched": [],
+      "potentially_missing": [
+        {
+          "paper_component": "Data Collection",
+          "reasoning": "No diagram component with a readable label matching 'Data Collection' or a plausible OCR variant was detected."
+        },
+        {
+          "paper_component": "Preprocessing",
+          "reasoning": "No diagram component with a readable label matching 'Preprocessing' or a plausible OCR variant was detected."
+        },
+        {
+          "paper_component": "Machine Learning Model",
+          "reasoning": "No diagram component with a readable label matching 'Machine Learning Model' or a plausible OCR variant was detected."
+        },
+        {
+          "paper_component": "Results",
+          "reasoning": "No diagram component with a readable label matching 'Results' or a plausible OCR variant was detected."
+        }
+      ],
+      "potentially_extra": [
+        {
+          "diagram_component": "C1 (label: 'eid')",
+          "reasoning": "The label 'eid' does not correspond to any component described in the paper; OCR confidence is low (0.36) making it uncertain."
+        },
+        {
+          "diagram_component": "C2 (label: '[om]')",
+          "reasoning": "The label '[om]' does not correspond to any component described in the paper; OCR confidence is moderate (0.61) but still ambiguous."
+        }
+      ],
+      "uncertain": [
+        {
+          "component": "C1",
+          "reasoning": "OCR confidence 0.36; the text 'eid' could be a mis\u2011read of a relevant term but is too uncertain to map."
+        },
+        {
+          "component": "C2",
+          "reasoning": "OCR confidence 0.61; the text '[om]' may be a corrupted form of 'ML' or similar, but uncertainty remains."
+        }
+      ]
+    },
+    "relationship_analysis": {
+      "matched": [],
+      "potential_mismatches": [],
+      "uncertain": [
+        {
+          "relationship": "Data Collection \u2192 Preprocessing",
+          "reasoning": "No connections were detected in the diagram; cannot confirm this relationship."
+        },
+        {
+          "relationship": "Preprocessing \u2192 Machine Learning Model",
+          "reasoning": "No connections were detected in the diagram; cannot confirm this relationship."
+        },
+        {
+          "relationship": "Machine Learning Model \u2192 Results",
+          "reasoning": "No connections were detected in the diagram; cannot confirm this relationship."
+        }
+      ]
+    },
+    "evidence_quality_assessment": {
+      "component_evidence": 1.0,
+      "relationship_evidence": 0.0,
+      "overall": 0.542,
+      "notes": "Component detection is complete but OCR confidence is low, leading to high uncertainty. No connectivity evidence was extracted."
+    },
+    "verification": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "confidence": 0.38,
+      "reasoning": [
+        "The diagram provides only two low\u2011confidence, unlabeled components (C1, C2) that cannot be reliably matched to any of the four paper components.",
+        "No connections were detected, so relationships described in the paper cannot be verified.",
+        "Overall evidence quality is moderate (0.542) but insufficient to assert consistency."
+      ]
+    }
+  }
+}

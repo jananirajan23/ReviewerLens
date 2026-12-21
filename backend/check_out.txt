@@ -1,0 +1,66 @@
+ReviewerLens Report Template
+A starting point for project reports analysed by ReviewerLens Agent 1 — Literature Survey Verification.
+How to use this template
+Delete this page before submitting. Keep the section headings on the pages that follow exactly as written (Title,
+Problem Statement, Objectives, Proposed Approach, Literature Survey, Research Gap, References) — Agent 1
+locates each section by its heading text, and replace the bracketed [placeholder] text in each section with your
+own content.
+Formatting your objectives list
+G
+Number each objective (1., 2., 3., … or a., b., c., or i., ii., iii., or bullets).
+G
+An objective may wrap onto a second or third line when it's long — that's handled correctly and stays one
+objective. Just don't insert a blank line in the middle of one objective's text, and give every new objective its
+own leading number.
+How to cite sources
+G
+Use numeric brackets, e.g. Smith et al. [1], or author–year form, e.g. (Smith & Lee, 2021).
+G
+Every citation must have exactly one matching entry in References, using the same number (for bracket
+style) or the same author surname and year (for author–year style).
+Formatting your references list
+One entry per number, in the order first cited: [N] Author, A. (Year). Title. Venue, volume(issue), pages. A
+DOI, if available, may be added at the end of the entry. Add as many entries as you need, continuing the
+numbering — the worked example on the last page shows three; a real literature survey will usually cite
+considerably more.
+
+Title
+[Your Project Title Here]
+A Project Report Submitted in Partial Fulfilment of the Requirements for the Degree of Bachelor of
+Technology in [Your Discipline]
+Problem Statement
+[Insert your problem statement here — 150 to 300 words. Explain the real-world or technical problem,
+who is affected by it, why existing solutions fall short, and what this project sets out to address. Keep
+this section as one continuous block of prose.]
+Objectives
+1. To [review / design / build / evaluate] <what>, addressing <which part of the problem stated
+above>.
+2. To design and implement <core technical component>, incorporating <key technique(s) drawn
+from the literature reviewed below>.
+3. To evaluate the proposed <system / model / approach> on <dataset(s) or deployment scenario>,
+comparing its performance against <existing baseline(s)>.
+4. To identify open research gaps in the current literature that motivate the proposed approach.
+Proposed Approach
+[Insert your proposed approach here. Describe the overall architecture or method, the key
+components involved, and how they work together to meet the objectives above.]
+Literature Survey
+Worked example. Smith et al. [1] proposed an early approach to the target problem using
+hand-crafted features, showing strong results on small benchmark datasets but limited generalisation
+to unseen domains. Building on this, Jones and Lee [2] introduced a deep learning architecture that
+removed the need for manual feature engineering, reporting consistent gains across several public
+datasets; however, their evaluation did not consider real-time deployment constraints. More recently,
+Patel [3] combined both signal types into a hybrid model, which is closest in spirit to the approach
+proposed in this project.
+[Continue with your own literature review here, one paragraph per theme or per group of related
+papers, citing sources as you introduce them.]
+Research Gap
+
+[Insert your research gap statement here — for example: “While [1] and [2] each address part of the
+problem, neither considers <X>. This project addresses that gap by …”]
+References
+[1] Smith, J., Rao, P., & Chen, L. (2018). A Feature-Based Approach to the Target Problem. Journal of Example
+Research, 12(3), 45–58. doi:10.1234/jer.2018.00123
+[2] Jones, A., & Lee, K. (2020). Deep Learning for the Target Problem: A Benchmark Study. In Proceedings of
+the International Conference on Example Systems (ICES), pp. 210–219.
+[3] Patel, R. (2022). A Hybrid Model Combining Content and Context Signals. Transactions on Applied
+Computing, 9(1), Article 14. doi:10.5678/tac.2022.00014

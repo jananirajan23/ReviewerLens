@@ -1,0 +1,163 @@
+{
+  "diagram_name": "01_simple_3component",
+  "extraction": {
+    "components": 3,
+    "labeled_components": 3,
+    "connections": 0
+  },
+  "evidence": {
+    "diagram": {
+      "page": 1,
+      "image_width": 900,
+      "image_height": 650
+    },
+    "components": [
+      {
+        "id": "C1",
+        "raw_text": "React",
+        "normalized_text": "react",
+        "bbox": [
+          81,
+          151,
+          179,
+          69
+        ],
+        "center": [
+          170.5,
+          185.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            81,
+            151,
+            260,
+            220
+          ]
+        },
+        "ocr_confidence": 0.97,
+        "component_confidence": 0.97
+      },
+      {
+        "id": "C2",
+        "raw_text": "FastAPl",
+        "normalized_text": "fastapi",
+        "bbox": [
+          381,
+          151,
+          179,
+          69
+        ],
+        "center": [
+          470.5,
+          185.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            381,
+            151,
+            560,
+            220
+          ]
+        },
+        "ocr_confidence": 0.69,
+        "component_confidence": 0.69
+      },
+      {
+        "id": "C3",
+        "raw_text": "a)",
+        "normalized_text": "a)",
+        "bbox": [
+          681,
+          213,
+          139,
+          27
+        ],
+        "center": [
+          750.5,
+          226.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            681,
+            213,
+            820,
+            240
+          ]
+        },
+        "ocr_confidence": 0.4,
+        "component_confidence": 0.4
+      }
+    ],
+    "connections": [],
+    "extraction_summary": {
+      "total_components": 3,
+      "labeled_components": 3,
+      "unlabeled_components": 0,
+      "total_connections": 0,
+      "ocr_method": "enhanced_multi_strategy + region_based"
+    },
+    "evidence_quality": {
+      "ocr": 0.687,
+      "components": 1.0,
+      "connectivity": 0.0,
+      "overall": 0.643
+    },
+    "paper_architecture_description": "\n    The proposed web application architecture consists of three main components:\n    the Frontend user interface implemented with React, the API Server built with FastAPI\n    which handles business logic, and the PostgreSQL Database for persistent storage.\n    User requests flow from the Frontend to the API Server, which then queries the\n    Database for data retrieval and storage operations.\n    "
+  },
+  "verification": {
+    "component_analysis": {
+      "matched": [
+        {
+          "paper_component": "matched in paper",
+          "diagram_component": "C1: React",
+          "confidence": 0.97,
+          "reasoning": "Mock matching (LLM not available)"
+        },
+        {
+          "paper_component": "matched in paper",
+          "diagram_component": "C2: FastAPl",
+          "confidence": 0.69,
+          "reasoning": "Mock matching (LLM not available)"
+        },
+        {
+          "paper_component": "matched in paper",
+          "diagram_component": "C3: a)",
+          "confidence": 0.4,
+          "reasoning": "Mock matching (LLM not available)"
+        }
+      ],
+      "potentially_missing": [],
+      "potentially_extra": [],
+      "uncertain": []
+    },
+    "relationship_analysis": {
+      "matched": [],
+      "potential_mismatches": [],
+      "uncertain": [
+        {
+          "relationship": "all relationships",
+          "reasoning": "Insufficient connectivity evidence"
+        }
+      ]
+    },
+    "evidence_quality_assessment": {
+      "component_evidence": 1.0,
+      "relationship_evidence": 0.0,
+      "overall": 0.643,
+      "notes": "Mock assessment - LLM not available"
+    },
+    "verification": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "confidence": 0.3,
+      "reasoning": [
+        "MOCK RESULT: OpenAI API not available",
+        "Detected 3 labeled components",
+        "Detected 0 connections",
+        "Cannot perform semantic matching without LLM"
+      ]
+    }
+  }
+}

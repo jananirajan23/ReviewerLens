@@ -1,0 +1,73 @@
+{
+  "diagram_file": "03_complex_multiconnected.png",
+  "diagram_description": "Complex architecture with multiple interconnected components",
+  
+  "expected_diagram_components": [
+    "User Interface",
+    "Authentication Service",
+    "API Gateway",
+    "Message Queue",
+    "Worker Service",
+    "Cache Layer",
+    "Primary Database",
+    "Analytics Engine"
+  ],
+  
+  "expected_relationships": [
+    {
+      "source": "User Interface",
+      "target": "API Gateway",
+      "type": "forward"
+    },
+    {
+      "source": "API Gateway",
+      "target": "Authentication Service",
+      "type": "bidirectional"
+    },
+    {
+      "source": "API Gateway",
+      "target": "Message Queue",
+      "type": "forward"
+    },
+    {
+      "source": "Message Queue",
+      "target": "Worker Service",
+      "type": "forward"
+    },
+    {
+      "source": "API Gateway",
+      "target": "Cache Layer",
+      "type": "bidirectional"
+    },
+    {
+      "source": "Worker Service",
+      "target": "Primary Database",
+      "type": "bidirectional"
+    }
+  ],
+  
+  "paper_text": "The distributed system architecture consists of a User Interface that communicates with an API Gateway. The gateway authenticates requests via the Authentication Service and routes them to a Message Queue for asynchronous processing. Worker Service instances consume messages from the queue and persist data to the Primary Database. A Cache Layer is employed by the gateway to reduce database load.",
+  
+  "expected_paper_components": [
+    "User Interface",
+    "API Gateway",
+    "Authentication Service",
+    "Message Queue",
+    "Worker Service",
+    "Primary Database",
+    "Cache Layer"
+  ],
+  
+  "expected_verification_status": "POTENTIAL_INCONSISTENCY",
+  
+  "expected_findings": {
+    "missing_components": [
+      "Analytics Engine"
+    ],
+    "extra_components": [],
+    "relationship_mismatches": [],
+    "naming_variations": []
+  },
+  
+  "evaluation_notes": "Missing component scenario - Analytics Engine appears in diagram but not in paper text. This tests the system's ability to detect components present in diagram but absent from paper description."
+}

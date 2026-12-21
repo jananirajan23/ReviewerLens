@@ -1,0 +1,107 @@
+{
+  "image_name": "02_three_layer",
+  "page": 1,
+  "components": [],
+  "containers": [
+    {
+      "id": "C1",
+      "label": "Presentation Layer",
+      "bbox": {
+        "x_min": 30,
+        "y_min": 60,
+        "x_max": 871,
+        "y_max": 231,
+        "width": 841,
+        "height": 171
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.95,
+      "shape_confidence": 0.9,
+      "is_container": true
+    },
+    {
+      "id": "C4",
+      "label": "Business Layer",
+      "bbox": {
+        "x_min": 30,
+        "y_min": 260,
+        "x_max": 871,
+        "y_max": 431,
+        "width": 841,
+        "height": 171
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.955,
+      "shape_confidence": 0.9,
+      "is_container": true
+    },
+    {
+      "id": "C8",
+      "label": "Data Layer",
+      "bbox": {
+        "x_min": 30,
+        "y_min": 460,
+        "x_max": 871,
+        "y_max": 631,
+        "width": 841,
+        "height": 171
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.96,
+      "shape_confidence": 0.9,
+      "is_container": true
+    }
+  ],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "02_three_layer",
+      "bbox": {
+        "x_min": 21,
+        "y_min": 18,
+        "x_max": 154,
+        "y_max": 36,
+        "width": 133,
+        "height": 18
+      },
+      "confidence": 0.92,
+      "page": 1
+    },
+    {
+      "text": "—",
+      "bbox": {
+        "x_min": 350,
+        "y_min": 231,
+        "x_max": 605,
+        "y_max": 264,
+        "width": 255,
+        "height": 33
+      },
+      "confidence": 0.37,
+      "page": 1
+    },
+    {
+      "text": "a",
+      "bbox": {
+        "x_min": 200,
+        "y_min": 431,
+        "x_max": 273,
+        "y_max": 462,
+        "width": 73,
+        "height": 31
+      },
+      "confidence": 0.51,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 0,
+    "total_containers": 3,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 3,
+    "unassociated_shapes_count": 0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "document": {
+    "filename": "09_poor_quality.png"
+  },
+  "diagram": {
+    "page": 1
+  },
+  "extracted_components": [
+    {
+      "label": "rd",
+      "normalized_label": "rd",
+      "bbox": {
+        "x": 422,
+        "y": 252,
+        "width": 197,
+        "height": 67
+      },
+      "ocr_confidence": 0.36,
+      "visual_confidence": 0.9,
+      "component_type": "bounded_region"
+    }
+  ],
+  "extracted_relationships": [],
+  "paper_architecture_claims": [],
+  "verification": {
+    "matched_components": [],
+    "findings": [
+      {
+        "finding_type": "extra_component",
+        "description": "Component 'rd' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "rd",
+          "ocr_confidence": 0.36,
+          "paper_search": "not found"
+        }
+      }
+    ]
+  },
+  "overall_status": "INSUFFICIENT_EVIDENCE",
+  "overall_confidence": 0.0,
+  "statistics": {
+    "diagram_components_detected": 1,
+    "diagram_relationships_detected": 0,
+    "paper_components_mentioned": 0,
+    "matched_components": 0,
+    "total_findings": 1,
+    "findings_by_type": {
+      "extra_component": 1
+    },
+    "findings_by_severity": {
+      "minor": 1
+    }
+  }
+}

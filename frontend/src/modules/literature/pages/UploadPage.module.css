@@ -1,0 +1,84 @@
+.page { max-width: 680px; }
+
+.header { margin-bottom: 28px; }
+.title  { font-size: 24px; font-family: Georgia, serif; font-weight: 600; margin-bottom: 10px; }
+.desc   { font-size: 14px; color: var(--color-text-2); line-height: 1.6; }
+
+.form { display: flex; flex-direction: column; gap: 18px; }
+
+/* Drop zone */
+.dropzone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: 36px 24px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  text-align: center;
+}
+.dropzone:hover, .dropzone:focus-visible { border-color: var(--color-accent); background: var(--color-accent-bg); outline: none; }
+.dragOver  { border-color: var(--color-accent); background: var(--color-accent-bg); }
+.hasFile   { border-style: solid; border-color: var(--color-accent); background: var(--color-accent-bg); }
+.hiddenInput { display: none; }
+
+.dropPrompt { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dropIcon { font-size: 28px; color: var(--color-text-muted); }
+.dropMain { font-size: 15px; font-weight: 500; color: var(--color-text); }
+.dropSub  { font-size: 13px; color: var(--color-text-muted); }
+
+.fileInfo { display: flex; align-items: center; gap: 14px; text-align: left; }
+.fileIcon { font-size: 28px; }
+.fileName { font-size: 14px; font-weight: 600; color: var(--color-text); }
+.fileSize { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+.removeBtn { margin-left: auto; background: none; border: 1px solid var(--color-border); border-radius: 3px; padding: 3px 8px; cursor: pointer; font-size: 13px; color: var(--color-text-muted); }
+.removeBtn:hover { background: var(--c-weak-bg); color: var(--c-weak); border-color: var(--c-weak); }
+
+/* Info box */
+.infoBox { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 14px 18px; }
+.infoTitle { font-size: 13px; font-weight: 600; color: var(--color-text); margin-bottom: 8px; }
+.infoList { padding-left: 18px; font-size: 13px; color: var(--color-text-2); line-height: 1.7; }
+.infoNote  { font-size: 12px; color: var(--color-text-muted); margin-top: 8px; }
+
+/* Optional toggle */
+.optionalToggle { background: none; border: none; cursor: pointer; font-size: 13px; color: var(--color-accent); text-align: left; padding: 0; font-weight: 500; }
+.optionalToggle:hover { text-decoration: underline; }
+
+.optionalFields { display: flex; flex-direction: column; gap: 14px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 18px; }
+.fieldLabel { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--color-text-2); }
+.input, .textarea { padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 4px; font-size: 14px; font-family: inherit; color: var(--color-text); background: var(--color-bg); resize: vertical; }
+.input:focus, .textarea:focus { outline: 2px solid var(--color-accent); outline-offset: -1px; border-color: transparent; }
+.hint     { font-size: 11px; color: var(--color-text-muted); font-weight: 400; }
+.optional { font-weight: 400; color: var(--color-text-muted); }
+
+/* Error */
+.error { background: var(--c-weak-bg); color: var(--c-weak); border: 1px solid #e8aaaa; border-radius: 4px; padding: 10px 14px; font-size: 13px; display: flex; align-items: flex-start; gap: 8px; }
+
+/* Submit */
+.submitBtn {
+  padding: 13px 28px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background .15s;
+}
+.submitBtn:hover:not(:disabled) { background: var(--color-accent-hover); }
+.submitBtn:disabled { opacity: .6; cursor: not-allowed; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin .7s linear infinite;
+}
+
+.analysisNote { font-size: 13px; color: var(--color-text-muted); text-align: center; }

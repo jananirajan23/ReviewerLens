@@ -1,0 +1,47 @@
+{
+  "diagram_file": "01_simple_3component.png",
+  "diagram_description": "Simple 3-component architecture with linear flow",
+  
+  "expected_diagram_components": [
+    "Frontend",
+    "API Server",
+    "Database"
+  ],
+  
+  "expected_relationships": [
+    {
+      "source": "Frontend",
+      "target": "API Server",
+      "type": "forward"
+    },
+    {
+      "source": "API Server",
+      "target": "Database",
+      "type": "forward"
+    }
+  ],
+  
+  "paper_text": "The proposed web application architecture consists of three main components: the Frontend user interface, the API Server which handles business logic, and the Database for persistent storage. User requests flow from the Frontend to the API Server, which then queries the Database for data retrieval and storage operations.",
+  
+  "expected_paper_components": [
+    "Frontend user interface",
+    "API Server",
+    "Database"
+  ],
+  
+  "expected_verification_status": "CONSISTENT",
+  
+  "expected_findings": {
+    "missing_components": [],
+    "extra_components": [],
+    "relationship_mismatches": [],
+    "naming_variations": [
+      {
+        "diagram": "Frontend",
+        "paper": "Frontend user interface"
+      }
+    ]
+  },
+  
+  "evaluation_notes": "This is a consistent case. All components match. The only variation is 'Frontend' vs 'Frontend user interface' which should be matched via normalization."
+}

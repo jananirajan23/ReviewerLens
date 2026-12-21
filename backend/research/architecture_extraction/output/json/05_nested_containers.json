@@ -1,0 +1,111 @@
+{
+  "image_name": "05_nested_containers",
+  "page": 1,
+  "components": [
+    {
+      "id": "C12",
+      "label": null,
+      "bbox": {
+        "x_min": 541,
+        "y_min": 121,
+        "x_max": 920,
+        "y_max": 650,
+        "width": 379,
+        "height": 529
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": null,
+      "shape_confidence": 0.75,
+      "is_container": false
+    }
+  ],
+  "containers": [
+    {
+      "id": "C5",
+      "label": "Cloud VPC",
+      "bbox": {
+        "x_min": 81,
+        "y_min": 121,
+        "x_max": 500,
+        "y_max": 650,
+        "width": 419,
+        "height": 529
+      },
+      "shape_type": "container",
+      "ocr_confidence": 0.95,
+      "shape_confidence": 0.6,
+      "is_container": true
+    },
+    {
+      "id": "C6",
+      "label": "Private Subnet",
+      "bbox": {
+        "x_min": 541,
+        "y_min": 121,
+        "x_max": 920,
+        "y_max": 650,
+        "width": 379,
+        "height": 529
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": 0.955,
+      "shape_confidence": 0.75,
+      "is_container": true
+    },
+    {
+      "id": "C13",
+      "label": null,
+      "bbox": {
+        "x_min": 81,
+        "y_min": 121,
+        "x_max": 500,
+        "y_max": 650,
+        "width": 419,
+        "height": 529
+      },
+      "shape_type": "container",
+      "ocr_confidence": null,
+      "shape_confidence": 0.6,
+      "is_container": true
+    }
+  ],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "05_nested_containers",
+      "bbox": {
+        "x_min": 21,
+        "y_min": 18,
+        "x_max": 217,
+        "y_max": 36,
+        "width": 196,
+        "height": 18
+      },
+      "confidence": 0.67,
+      "page": 1
+    },
+    {
+      "text": "Public Subnet",
+      "bbox": {
+        "x_min": 102,
+        "y_min": 133,
+        "x_max": 209,
+        "y_max": 145,
+        "width": 107,
+        "height": 12
+      },
+      "confidence": 0.95,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 1,
+    "total_containers": 3,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 2,
+    "unassociated_shapes_count": 0
+  }
+}

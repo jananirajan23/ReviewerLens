@@ -1,0 +1,133 @@
+{
+  "endpoint": "POST /api/agent1/analyze-pdf",
+  "environment_note": "Captured under fastapi 0.111.0, pydantic 2.7.1, pymupdf 1.24.5, python 3.12.10 (the pinned backend env). Regenerate only inside a reviewed PR; the deterministic parts (filename, section_identification, project_context, analysis) reflect the mocks; only pipeline_warnings varies with actual PDF content via _extract_references.",
+  "fixture": "literature_survey_test_report.pdf",
+  "mocks": [
+    "app.api.agent1.identify_literature_section",
+    "app.api.agent1.extract_project_context",
+    "app.api.agent1.run_literature_analysis"
+  ],
+  "response": {
+    "analysis": {
+      "analysis_warnings": [],
+      "citation_extraction": {
+        "citations": [],
+        "total_found": 0,
+        "unique_reference_indices": []
+      },
+      "objective_alignment": {
+        "alignments": [],
+        "strongly_supported": [],
+        "weakly_supported": []
+      },
+      "paper_analyses": [],
+      "project_title": "Fake News Detection Using Deep Learning",
+      "recommendations": [],
+      "reference_mapping": {
+        "mapped": [],
+        "total_cited": 0,
+        "total_references": 12,
+        "total_uncited": 12,
+        "total_unmatched_citations": 0,
+        "uncited_references": [],
+        "unmatched_citations": []
+      },
+      "research_gap": {
+        "claimed_gap_assessment": null,
+        "derived_gaps": []
+      },
+      "scores": {
+        "objective_alignment": 60.0,
+        "overall": 70.0,
+        "recency": 75.0,
+        "relevance": 70.0,
+        "research_gap": 80.0,
+        "topic_coverage": 65.0
+      },
+      "topic_analysis": {
+        "coverage": [],
+        "identified_topics": [
+          "Fake News Detection",
+          "Deep Learning"
+        ],
+        "missing_topics": [],
+        "weakly_covered_topics": [],
+        "well_covered_topics": []
+      }
+    },
+    "filename": "literature_survey_test_report.pdf",
+    "pipeline_warnings": [],
+    "project_context": {
+      "extraction_notes": [],
+      "objectives": [
+        {
+          "confidence_note": null,
+          "source_pages": [
+            1
+          ],
+          "status": "extracted",
+          "value": "Objective 1."
+        },
+        {
+          "confidence_note": null,
+          "source_pages": [
+            1
+          ],
+          "status": "extracted",
+          "value": "Objective 2."
+        },
+        {
+          "confidence_note": null,
+          "source_pages": [
+            1
+          ],
+          "status": "extracted",
+          "value": "Objective 3."
+        }
+      ],
+      "problem_statement": {
+        "confidence_note": null,
+        "source_pages": [
+          1
+        ],
+        "status": "extracted",
+        "value": "Mocked problem statement."
+      },
+      "proposed_approach": {
+        "confidence_note": null,
+        "source_pages": [
+          1,
+          2
+        ],
+        "status": "extracted",
+        "value": "Mocked proposed approach."
+      },
+      "research_gap": {
+        "confidence_note": null,
+        "source_pages": [
+          4
+        ],
+        "status": "extracted",
+        "value": "Mocked research gap."
+      },
+      "title": {
+        "confidence_note": null,
+        "source_pages": [
+          1
+        ],
+        "status": "extracted",
+        "value": "Fake News Detection Using Deep Learning"
+      }
+    },
+    "section_identification": {
+      "confidence_note": "Mocked for regression snapshot — deterministic.",
+      "end_page": 4,
+      "heading_found": "Literature Survey",
+      "method_used": "deterministic",
+      "section_text": "Mocked literature survey section body.",
+      "start_page": 2,
+      "status": "found"
+    }
+  },
+  "status_code": 200
+}

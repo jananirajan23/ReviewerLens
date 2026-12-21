@@ -1,0 +1,62 @@
+{
+  "files": {
+    "backend/app/core/config.py": {
+      "allowed_regions": [
+        {
+          "name": "phase2_pr1_database_settings",
+          "begin_marker": "    # phase:begin phase2_pr1_database_settings",
+          "end_marker": "    # phase:end phase2_pr1_database_settings\n\n"
+        }
+      ],
+      "baseline_sha256": "a33e2fbb4fa438a7375f3685d6c54858abd49cb45dde2076440daa0ca7472e16"
+    },
+    "backend/app/main.py": {
+      "allowed_regions": [
+        {
+          "name": "phase2_pr1_imports",
+          "begin_marker": "# phase:begin phase2_pr1_imports",
+          "end_marker": "# phase:end phase2_pr1_imports\n\n"
+        },
+        {
+          "name": "phase2_pr1_lifespan_startup",
+          "begin_marker": "    # phase:begin phase2_pr1_lifespan_startup",
+          "end_marker": "    # phase:end phase2_pr1_lifespan_startup\n"
+        },
+        {
+          "name": "phase2_pr1_lifespan_shutdown",
+          "begin_marker": "    # phase:begin phase2_pr1_lifespan_shutdown",
+          "end_marker": "    # phase:end phase2_pr1_lifespan_shutdown\n"
+        },
+        {
+          "name": "phase2_pr1_health_db_route",
+          "begin_marker": "\n\n# phase:begin phase2_pr1_health_db_route",
+          "end_marker": "# phase:end phase2_pr1_health_db_route\n"
+        }
+      ],
+      "baseline_sha256": "7196f92beaf5331f399abbb1f9166acb9793fcd66b4066b50d071af2d96d802a"
+    },
+    "backend/requirements.txt": {
+      "allowed_regions": [
+        {
+          "name": "phase2_pr1_dependencies",
+          "begin_marker": "\n# phase:begin phase2_pr1_dependencies",
+          "end_marker": "# phase:end phase2_pr1_dependencies\n"
+        }
+      ],
+      "baseline_sha256": "80cda9cf3b0ca8750e5159718653e97869b95bd8ec4056ae2e231d536dcccbb3"
+    },
+    "frontend/src/app/Router.tsx": {
+      "allowed_regions": [],
+      "baseline_sha256": "b3cfecd8c3e6cbea7408431aeedffde3096bfd1c590b8df44b59ec6cda1945be"
+    },
+    "frontend/src/shared/components/Header.tsx": {
+      "allowed_regions": [],
+      "baseline_sha256": "ea28d88955aae8288dcdaabc3d4bea1c8b680c7a6309bfe6e564531fbd9722e1"
+    },
+    "frontend/src/shared/components/Sidebar.tsx": {
+      "allowed_regions": [],
+      "baseline_sha256": "67227380f8b6f6d456dbf996521b98b9391b292f3913621a8734c9c36fa189ec"
+    }
+  },
+  "generator_version": 1
+}

@@ -1,0 +1,65 @@
+{
+  "image_name": "04_crossing_connectors",
+  "page": 1,
+  "components": [],
+  "containers": [
+    {
+      "id": "C1",
+      "label": "a",
+      "bbox": {
+        "x_min": 100,
+        "y_min": 100,
+        "x_max": 721,
+        "y_max": 511,
+        "width": 621,
+        "height": 411
+      },
+      "shape_type": "container",
+      "ocr_confidence": 0.6,
+      "shape_confidence": 0.6,
+      "is_container": true
+    },
+    {
+      "id": "C2",
+      "label": null,
+      "bbox": {
+        "x_min": 100,
+        "y_min": 100,
+        "x_max": 721,
+        "y_max": 511,
+        "width": 621,
+        "height": 411
+      },
+      "shape_type": "container",
+      "ocr_confidence": null,
+      "shape_confidence": 0.6,
+      "is_container": true
+    }
+  ],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "04_crossing_connectors",
+      "bbox": {
+        "x_min": 21,
+        "y_min": 19,
+        "x_max": 235,
+        "y_max": 36,
+        "width": 214,
+        "height": 17
+      },
+      "confidence": 0.91,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 0,
+    "total_containers": 2,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 1,
+    "unassociated_shapes_count": 0
+  }
+}

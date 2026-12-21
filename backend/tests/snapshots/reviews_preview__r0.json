@@ -1,0 +1,24 @@
+{
+  "agent1_result_has_scores_field": false,
+  "agent1_status": "skipped_missing_inputs",
+  "agent2_status": "not_applicable",
+  "av_status": "not_applicable",
+  "filename": "literature_survey_test_report.pdf",
+  "ma_status": "not_applicable",
+  "review_aggregate_status": "skipped_missing_inputs",
+  "section_kinds_summarised": [
+    "architecture",
+    "conclusion",
+    "literature",
+    "methodology",
+    "modules",
+    "objectives",
+    "problem_statement",
+    "proposed_approach",
+    "references",
+    "research_gap",
+    "results",
+    "title"
+  ],
+  "stage": "R0"
+}

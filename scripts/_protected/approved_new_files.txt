@@ -1,0 +1,91 @@
+# New files explicitly approved to exist under a forbidden_globs pattern.
+# Every entry needs a one-line reason comment directly above it.
+# Lines starting with '#' are comments. Blank lines ignored.
+# Paths are relative to the repository root.
+#
+# Rules:
+#   - A file listed here is NOT subject to a per-byte hash check.
+#     Its content may change freely. If you want its content locked, add it to
+#     paths_full.txt instead (and remove it from here).
+#   - Approving a file here is a one-way decision inside Phase 1A. Removing a
+#     file from here is a rebaseline PR and needs a named reviewer.
+#   - If the file is deleted from disk, the guard does NOT complain. New files
+#     only.
+
+# --- Generated manifest files (produced by compute_protected_baseline.py) ---
+# These are always present. Their byte contents are covered by baseline.sig
+# (chained SHA-256 over the seven manifest files), so any silent edit is
+# detected as BASELINE_TAMPERED. Listing them here is the "expected to exist"
+# marker; the real integrity check is the chained hash, not a per-file hash.
+scripts/_protected/aad_regions.json
+scripts/_protected/protected_files.sha256
+scripts/_protected/baseline.sig
+
+# --- Pre-baseline report (Phase 0 artefact, kept for provenance) ---
+scripts/_protected/pre_baseline_report.txt
+
+# --- Phase 1A additions ---
+
+# Phase 1A — mocked-LLM regression snapshot for /api/literature/analyze.
+backend/tests/snapshots/test_regression_literature_mocked.py
+# Phase 1A — mocked-LLM regression snapshot stored payload.
+backend/tests/snapshots/literature_analyze__gate2_payload.json
+
+# Phase 1A — mocked-LLM regression snapshot for /api/agent1/analyze-pdf.
+backend/tests/snapshots/test_regression_agent1_mocked.py
+# Phase 1A — mocked-LLM regression snapshot stored payload.
+backend/tests/snapshots/agent1_analyze_pdf__literature_survey.json
+
+# Phase 1A — Agent 2 no-architecture-diagrams branch regression snapshot.
+backend/tests/snapshots/test_regression_agent2_mocked.py
+# Phase 1A — Agent 2 stored payload for the no-diagrams branch.
+backend/tests/snapshots/agent2_analyze__no_diagrams.json
+
+# Phase 1A — guard self-tests exercising new-file detection and approval.
+backend/tests/snapshots/test_guard_new_file_detection.py
+
+# Phase 1A — CI workflow that runs the committed guard.
+.github/workflows/phase1a_guard.yml
+
+# --- Phase 1B additions ---
+
+# Phase 1B — unit tests for the review orchestration package.
+backend/tests/test_review_stages_and_aggregation.py
+backend/tests/test_review_section_validation.py
+backend/tests/test_review_section_identifiers.py
+backend/tests/test_review_stage_requirements.py
+backend/tests/test_review_llm_client_factory.py
+backend/tests/test_review_concurrency.py
+backend/tests/test_review_orchestrator_lifecycle.py
+backend/tests/test_review_agent2_ma_parsing.py
+backend/tests/test_review_api_preview.py
+backend/tests/test_review_shutdown_and_detached_logging.py
+
+# Phase 1B — regression snapshot: /api/reviews/preview at R0.
+backend/tests/snapshots/test_regression_reviews_preview_r0.py
+backend/tests/snapshots/reviews_preview__r0.json
+
+# --- Phase 1D additions ---
+
+# Phase 1D — Agent 2 AV integration defect regression tests
+# (two defects fixed in backend/app/review/agent2_runner.py; file hash
+# rebaselined in the same approval turn).
+backend/tests/test_phase1d_av_defect_regression.py
+
+# --- Phase 2 PR-1 additions ---
+
+# Phase 2 PR-1 — database infrastructure focused tests.
+# Covers: db.config / db.engine / db.session / db.health / db.lifespan,
+# the Phase 2 AAD edits to app.main and app.core.config, and the
+# /api/health/db route. Does NOT require a running PostgreSQL;
+# in-memory aiosqlite is used by default.
+backend/tests/test_phase2_pr1_db_infrastructure.py
+
+# --- Phase 2 PR-2 additions ---
+
+# Phase 2 PR-2 — 18-table schema scaffold tests.
+# Covers: metadata structure, enum columns, composite UNIQUEs,
+# composite FKs, projects.current_stage → stage_matrix, alembic
+# upgrade/downgrade cycle against aiosqlite, stage_matrix seed
+# consistency with stages.py, and Phase 1 route preservation.
+backend/tests/test_phase2_pr2_schema.py

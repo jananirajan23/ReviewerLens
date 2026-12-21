@@ -1,0 +1,91 @@
+{
+  "document": {
+    "filename": "06_many_to_one.png"
+  },
+  "diagram": {
+    "page": 1
+  },
+  "extracted_components": [
+    {
+      "label": "06_many_to_one",
+      "normalized_label": "06_many_to_one",
+      "bbox": {
+        "x": 80,
+        "y": 60,
+        "width": 771,
+        "height": 461
+      },
+      "ocr_confidence": 0.72,
+      "visual_confidence": 0.6,
+      "component_type": "bounded_region"
+    }
+  ],
+  "extracted_relationships": [],
+  "paper_architecture_claims": [
+    {
+      "claim_text": "Our multi-platform architecture supports access from Mobile App, Web Client, Desktop App, IoT Device, and API Integration clients",
+      "components_mentioned": [
+        "Web client",
+        "IoT device"
+      ],
+      "relationships_mentioned": [],
+      "layers_mentioned": [],
+      "source_section": "auto_detected"
+    }
+  ],
+  "verification": {
+    "matched_components": [],
+    "findings": [
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'IoT device' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "IoT device",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.72
+        }
+      },
+      {
+        "finding_type": "missing_component",
+        "description": "Component 'Web client' mentioned in paper but not detected in diagram",
+        "severity": "moderate",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "paper_component": "Web client",
+          "diagram_search": "not found",
+          "average_ocr_confidence": 0.72
+        }
+      },
+      {
+        "finding_type": "extra_component",
+        "description": "Component '06_many_to_one' detected in diagram but not found in paper description",
+        "severity": "minor",
+        "confidence": "MEDIUM",
+        "evidence": {
+          "diagram_component": "06_many_to_one",
+          "ocr_confidence": 0.72,
+          "paper_search": "not found"
+        }
+      }
+    ]
+  },
+  "overall_status": "POTENTIAL_INCONSISTENCY",
+  "overall_confidence": 0.0,
+  "statistics": {
+    "diagram_components_detected": 1,
+    "diagram_relationships_detected": 0,
+    "paper_components_mentioned": 2,
+    "matched_components": 0,
+    "total_findings": 3,
+    "findings_by_type": {
+      "missing_component": 2,
+      "extra_component": 1
+    },
+    "findings_by_severity": {
+      "moderate": 2,
+      "minor": 1
+    }
+  }
+}

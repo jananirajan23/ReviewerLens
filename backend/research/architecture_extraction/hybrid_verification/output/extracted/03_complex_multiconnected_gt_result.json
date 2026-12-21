@@ -1,0 +1,672 @@
+{
+  "diagram_name": "03_complex_multiconnected_gt",
+  "extraction": {
+    "components": 23,
+    "labeled_components": 17,
+    "connections": 2
+  },
+  "evidence": {
+    "diagram": {
+      "page": 1,
+      "image_width": 1100,
+      "image_height": 800
+    },
+    "components": [
+      {
+        "id": "C1",
+        "raw_text": "Queue",
+        "normalized_text": "queue",
+        "bbox": [
+          986,
+          261,
+          84,
+          79
+        ],
+        "center": [
+          1028.0,
+          300.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            986,
+            261,
+            1070,
+            340
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C2",
+        "raw_text": "Web",
+        "normalized_text": "web",
+        "bbox": [
+          61,
+          601,
+          169,
+          79
+        ],
+        "center": [
+          145.5,
+          640.5
+        ],
+        "visual_region": {
+          "type": "ellipse",
+          "bbox": [
+            61,
+            601,
+            230,
+            680
+          ]
+        },
+        "ocr_confidence": 0.93,
+        "component_confidence": 0.93
+      },
+      {
+        "id": "C3",
+        "raw_text": "rH",
+        "normalized_text": "rh",
+        "bbox": [
+          271,
+          641,
+          169,
+          39
+        ],
+        "center": [
+          355.5,
+          660.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            271,
+            641,
+            440,
+            680
+          ]
+        },
+        "ocr_confidence": 0.41,
+        "component_confidence": 0.41
+      },
+      {
+        "id": "C4",
+        "raw_text": "fh",
+        "normalized_text": "fh",
+        "bbox": [
+          271,
+          601,
+          169,
+          39
+        ],
+        "center": [
+          355.5,
+          620.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            271,
+            601,
+            440,
+            640
+          ]
+        },
+        "ocr_confidence": 0.46,
+        "component_confidence": 0.414
+      },
+      {
+        "id": "C5",
+        "raw_text": "Uset",
+        "normalized_text": "uset",
+        "bbox": [
+          61,
+          483,
+          169,
+          27
+        ],
+        "center": [
+          145.5,
+          496.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            61,
+            483,
+            230,
+            510
+          ]
+        },
+        "ocr_confidence": 0.71,
+        "component_confidence": 0.414
+      },
+      {
+        "id": "C6",
+        "raw_text": "DB",
+        "normalized_text": "db",
+        "bbox": [
+          271,
+          483,
+          169,
+          27
+        ],
+        "center": [
+          355.5,
+          496.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            271,
+            483,
+            440,
+            510
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.576
+      },
+      {
+        "id": "C7",
+        "raw_text": "ory",
+        "normalized_text": "ory",
+        "bbox": [
+          403,
+          349,
+          514,
+          292
+        ],
+        "center": [
+          660.0,
+          495.0
+        ],
+        "visual_region": {
+          "type": "container",
+          "bbox": [
+            403,
+            349,
+            917,
+            641
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C8",
+        "raw_text": "(|",
+        "normalized_text": "(|",
+        "bbox": [
+          481,
+          91,
+          169,
+          40
+        ],
+        "center": [
+          565.5,
+          111.0
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            481,
+            91,
+            650,
+            131
+          ]
+        },
+        "ocr_confidence": 0.5,
+        "component_confidence": 0.5
+      },
+      {
+        "id": "C9",
+        "raw_text": "XK)",
+        "normalized_text": "xk)",
+        "bbox": [
+          535,
+          601,
+          115,
+          39
+        ],
+        "center": [
+          592.5,
+          620.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            535,
+            601,
+            650,
+            640
+          ]
+        },
+        "ocr_confidence": 0.32,
+        "component_confidence": 0.32
+      },
+      {
+        "id": "C10",
+        "raw_text": "ex",
+        "normalized_text": "ex",
+        "bbox": [
+          481,
+          483,
+          169,
+          27
+        ],
+        "center": [
+          565.5,
+          496.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            481,
+            483,
+            650,
+            510
+          ]
+        },
+        "ocr_confidence": 0.59,
+        "component_confidence": 0.59
+      },
+      {
+        "id": "C11",
+        "raw_text": "Zs",
+        "normalized_text": "zs",
+        "bbox": [
+          519,
+          301,
+          131,
+          39
+        ],
+        "center": [
+          584.5,
+          320.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            519,
+            301,
+            650,
+            340
+          ]
+        },
+        "ocr_confidence": 0.45,
+        "component_confidence": 0.45
+      },
+      {
+        "id": "C12",
+        "raw_text": "Lh",
+        "normalized_text": "lh",
+        "bbox": [
+          229,
+          269,
+          75,
+          89
+        ],
+        "center": [
+          266.5,
+          313.5
+        ],
+        "visual_region": {
+          "type": "ellipse",
+          "bbox": [
+            229,
+            269,
+            304,
+            358
+          ]
+        },
+        "ocr_confidence": 0.64,
+        "component_confidence": 0.64
+      },
+      {
+        "id": "C13",
+        "raw_text": "LX",
+        "normalized_text": "lx",
+        "bbox": [
+          271,
+          261,
+          113,
+          73
+        ],
+        "center": [
+          327.5,
+          297.5
+        ],
+        "visual_region": {
+          "type": "ellipse",
+          "bbox": [
+            271,
+            261,
+            384,
+            334
+          ]
+        },
+        "ocr_confidence": 0.57,
+        "component_confidence": 0.456
+      },
+      {
+        "id": "C14",
+        "raw_text": "Ped",
+        "normalized_text": "ped",
+        "bbox": [
+          692,
+          261,
+          168,
+          39
+        ],
+        "center": [
+          776.0,
+          280.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            692,
+            261,
+            860,
+            300
+          ]
+        },
+        "ocr_confidence": 0.55,
+        "component_confidence": 0.55
+      },
+      {
+        "id": "C15",
+        "raw_text": "Kaye",
+        "normalized_text": "kaye",
+        "bbox": [
+          314,
+          300,
+          126,
+          40
+        ],
+        "center": [
+          377.0,
+          320.0
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            314,
+            300,
+            440,
+            340
+          ]
+        },
+        "ocr_confidence": 0.33,
+        "component_confidence": 0.302
+      },
+      {
+        "id": "C16",
+        "raw_text": "[4",
+        "normalized_text": "[4",
+        "bbox": [
+          650,
+          131,
+          41,
+          33
+        ],
+        "center": [
+          670.5,
+          147.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            650,
+            131,
+            691,
+            164
+          ]
+        },
+        "ocr_confidence": 0.73,
+        "component_confidence": 0.73
+      },
+      {
+        "id": "C17",
+        "raw_text": "Z|",
+        "normalized_text": "z|",
+        "bbox": [
+          519,
+          131,
+          131,
+          39
+        ],
+        "center": [
+          584.5,
+          150.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            519,
+            131,
+            650,
+            170
+          ]
+        },
+        "ocr_confidence": 0.44,
+        "component_confidence": 0.44
+      },
+      {
+        "id": "C18",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          691,
+          641,
+          169,
+          39
+        ],
+        "center": [
+          775.5,
+          660.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            691,
+            641,
+            860,
+            680
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      },
+      {
+        "id": "C19",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          481,
+          641,
+          169,
+          39
+        ],
+        "center": [
+          565.5,
+          660.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            481,
+            641,
+            650,
+            680
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      },
+      {
+        "id": "C20",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          691,
+          601,
+          169,
+          40
+        ],
+        "center": [
+          775.5,
+          621.0
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            691,
+            601,
+            860,
+            641
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      },
+      {
+        "id": "C21",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          691,
+          300,
+          169,
+          40
+        ],
+        "center": [
+          775.5,
+          320.0
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            691,
+            300,
+            860,
+            340
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      },
+      {
+        "id": "C22",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          691,
+          91,
+          169,
+          40
+        ],
+        "center": [
+          775.5,
+          111.0
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            691,
+            91,
+            860,
+            131
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      },
+      {
+        "id": "C23",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          271,
+          91,
+          169,
+          40
+        ],
+        "center": [
+          355.5,
+          111.0
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            271,
+            91,
+            440,
+            131
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      }
+    ],
+    "connections": [
+      {
+        "source": "C6",
+        "target": "C22",
+        "direction": "forward",
+        "confidence": 0.7,
+        "evidence_type": "line_detected"
+      },
+      {
+        "source": "C5",
+        "target": "C8",
+        "direction": "forward",
+        "confidence": 0.7,
+        "evidence_type": "line_detected"
+      }
+    ],
+    "extraction_summary": {
+      "total_components": 23,
+      "labeled_components": 17,
+      "unlabeled_components": 6,
+      "total_connections": 2,
+      "ocr_method": "enhanced_multi_strategy + region_based"
+    },
+    "evidence_quality": {
+      "ocr": 0.618,
+      "components": 0.739,
+      "connectivity": 0.7,
+      "overall": 0.671
+    },
+    "paper_architecture_description": "The distributed system architecture consists of a User Interface that communicates with an API Gateway. The gateway authenticates requests via the Authentication Service and routes them to a Message Queue for asynchronous processing. Worker Service instances consume messages from the queue and persist data to the Primary Database. A Cache Layer is employed by the gateway to reduce database load."
+  },
+  "verification": {
+    "component_analysis": {
+      "matched": [],
+      "potentially_missing": [],
+      "potentially_extra": [],
+      "uncertain": []
+    },
+    "relationship_analysis": {
+      "matched": [],
+      "potential_mismatches": [],
+      "uncertain": []
+    },
+    "evidence_quality_assessment": {
+      "component_evidence": 0.0,
+      "relationship_evidence": 0.0,
+      "overall": 0.0,
+      "notes": "LLM verification failed: Unterminated string starting at: line 98 column 22 (char 3651)"
+    },
+    "verification": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "confidence": 0.0,
+      "reasoning": [
+        "LLM verification failed",
+        "Unterminated string starting at: line 98 column 22 (char 3651)"
+      ]
+    }
+  }
+}

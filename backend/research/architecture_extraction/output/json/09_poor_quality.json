@@ -1,0 +1,104 @@
+{
+  "image_name": "09_poor_quality",
+  "page": 1,
+  "components": [
+    {
+      "id": "C1",
+      "label": "rd",
+      "bbox": {
+        "x_min": 422,
+        "y_min": 252,
+        "x_max": 619,
+        "y_max": 319,
+        "width": 197,
+        "height": 67
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.36,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C2",
+      "label": null,
+      "bbox": {
+        "x_min": 102,
+        "y_min": 252,
+        "x_max": 299,
+        "y_max": 319,
+        "width": 197,
+        "height": 67
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    }
+  ],
+  "containers": [],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "09_poor_quality",
+      "bbox": {
+        "x_min": 19,
+        "y_min": 17,
+        "x_max": 164,
+        "y_max": 38,
+        "width": 145,
+        "height": 21
+      },
+      "confidence": 0.56,
+      "page": 1
+    },
+    {
+      "text": "dee Paka at",
+      "bbox": {
+        "x_min": 265,
+        "y_min": 272,
+        "x_max": 539,
+        "y_max": 299,
+        "width": 274,
+        "height": 27
+      },
+      "confidence": 0.493,
+      "page": 1
+    },
+    {
+      "text": "BEN:",
+      "bbox": {
+        "x_min": 563,
+        "y_min": 279,
+        "x_max": 605,
+        "y_max": 298,
+        "width": 42,
+        "height": 19
+      },
+      "confidence": 0.53,
+      "page": 1
+    },
+    {
+      "text": "[ea 23",
+      "bbox": {
+        "x_min": 267,
+        "y_min": 291,
+        "x_max": 445,
+        "y_max": 320,
+        "width": 178,
+        "height": 29
+      },
+      "confidence": 0.355,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 2,
+    "total_containers": 0,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 4,
+    "unassociated_shapes_count": 0
+  }
+}

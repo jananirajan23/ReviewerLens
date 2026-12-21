@@ -1,0 +1,51 @@
+{
+  "image_name": "07_one_to_many",
+  "page": 1,
+  "components": [],
+  "containers": [
+    {
+      "id": "C6",
+      "label": "07_one_to_many",
+      "bbox": {
+        "x_min": 80,
+        "y_min": 60,
+        "x_max": 851,
+        "y_max": 521,
+        "width": 771,
+        "height": 461
+      },
+      "shape_type": "container",
+      "ocr_confidence": 0.89,
+      "shape_confidence": 0.6,
+      "is_container": true
+    },
+    {
+      "id": "C7",
+      "label": null,
+      "bbox": {
+        "x_min": 80,
+        "y_min": 60,
+        "x_max": 851,
+        "y_max": 521,
+        "width": 771,
+        "height": 461
+      },
+      "shape_type": "container",
+      "ocr_confidence": null,
+      "shape_confidence": 0.6,
+      "is_container": true
+    }
+  ],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 0,
+    "total_containers": 2,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 0,
+    "unassociated_shapes_count": 0
+  }
+}

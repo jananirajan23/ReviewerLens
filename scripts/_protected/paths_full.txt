@@ -1,0 +1,186 @@
+# Fully-protected paths. Any byte change fails the guard.
+# Lines starting with '#' are comments. Blank lines ignored.
+# Paths are relative to the repository root.
+#
+# NOTE: this list does NOT include backend/app/main.py, backend/app/core/config.py,
+# backend/requirements.txt, frontend/src/app/Router.tsx,
+# frontend/src/shared/components/Sidebar.tsx and frontend/src/shared/components/Header.tsx.
+# Those appear in paths_aad.txt instead (approved-additive-diff files).
+
+# --- Backend app package ---
+backend/app/__init__.py
+backend/app/agents/__init__.py
+backend/app/agents/agent1_literature/__init__.py
+backend/app/agents/agent2_architecture/__init__.py
+backend/app/agents/agent3_alignment/__init__.py
+backend/app/agents/literature_agent.py
+backend/app/agents/prompts/__init__.py
+backend/app/agents/prompts/literature_prompts.py
+backend/app/agents/prompts/module_alignment_prompts.py
+backend/app/api/__init__.py
+backend/app/api/agent1.py
+backend/app/api/agent2.py
+backend/app/api/documents.py
+backend/app/api/literature.py
+backend/app/api/reviews.py
+backend/app/core/__init__.py
+backend/app/schemas/__init__.py
+backend/app/schemas/agent1.py
+backend/app/schemas/architecture.py
+backend/app/schemas/document.py
+backend/app/schemas/extraction.py
+backend/app/schemas/literature.py
+backend/app/schemas/review.py
+backend/app/services/__init__.py
+backend/app/services/architecture_evidence.py
+backend/app/services/architecture_extraction.py
+backend/app/services/architecture_ocr.py
+backend/app/services/architecture_verification.py
+backend/app/services/citation_extractor.py
+backend/app/services/diagram_detection.py
+backend/app/services/llm_client.py
+backend/app/services/metadata_service.py
+backend/app/services/objective_alignment.py
+backend/app/services/paper_analysis.py
+backend/app/services/pdf_ingestion.py
+backend/app/services/project_context_extractor.py
+backend/app/services/recommendations.py
+backend/app/services/reference_mapper.py
+backend/app/services/research_gap.py
+backend/app/services/scoring.py
+backend/app/services/section_identifier.py
+backend/app/services/topic_analysis.py
+backend/app/utils/__init__.py
+
+# --- Phase 1B review orchestration package ---
+backend/app/review/__init__.py
+backend/app/review/stages.py
+backend/app/review/run_status.py
+backend/app/review/aggregation.py
+backend/app/review/overrides.py
+backend/app/review/section_registry.py
+backend/app/review/section_validation.py
+backend/app/review/section_validation_config.py
+backend/app/review/stage_requirements.py
+backend/app/review/stage_requirements_config.py
+backend/app/review/shared_document.py
+backend/app/review/llm_client_factory.py
+backend/app/review/concurrency.py
+backend/app/review/preview_adapters.py
+backend/app/review/agent1_runner.py
+backend/app/review/agent2_runner.py
+backend/app/review/combined_result.py
+backend/app/review/orchestrator.py
+backend/app/review/section_identifiers/__init__.py
+backend/app/review/section_identifiers/_base.py
+backend/app/review/section_identifiers/literature.py
+backend/app/review/section_identifiers/architecture.py
+backend/app/review/section_identifiers/modules.py
+backend/app/review/section_identifiers/methodology.py
+backend/app/review/section_identifiers/results.py
+backend/app/review/section_identifiers/conclusion.py
+backend/app/review/section_identifiers/references.py
+
+# --- Backend test suite (frozen) ---
+backend/pytest.ini
+backend/tests/__init__.py
+backend/tests/conftest.py
+backend/tests/run_baseline.py
+backend/tests/test_adaptive_token_reduction.py
+backend/tests/test_agent1_extraction_regressions.py
+backend/tests/test_agent2_api.py
+backend/tests/test_component_grouping.py
+backend/tests/test_diagram_detection.py
+backend/tests/test_gate2_analysis_services.py
+backend/tests/test_gate2_api.py
+backend/tests/test_gate2_citation_extractor.py
+backend/tests/test_gate2_metadata.py
+backend/tests/test_gate2_reference_mapper.py
+backend/tests/test_gate2_scoring.py
+backend/tests/test_gate3_api.py
+backend/tests/test_gate3_context_extractor.py
+backend/tests/test_gate3_section_identifier.py
+backend/tests/test_metadata_fallback.py
+backend/tests/test_pdf_ingestion.py
+backend/tests/test_phase_neg1_extraction.py
+
+# --- Existing fixtures ---
+backend/tests/fixtures/generate_fixtures.py
+backend/tests/fixtures/single_page.pdf
+backend/tests/fixtures/multi_page.pdf
+backend/tests/fixtures/sparse_text.pdf
+backend/tests/fixtures/literature_survey_test_report.pdf
+
+# --- Frontend reused modules ---
+frontend/src/main.tsx
+frontend/src/test-setup.ts
+frontend/src/vite-env.d.ts
+frontend/src/shared/styles/global.css
+frontend/src/shared/components/AppShell.module.css
+frontend/src/shared/components/AppShell.tsx
+frontend/src/shared/components/EvidenceBlock.module.css
+frontend/src/shared/components/EvidenceBlock.test.tsx
+frontend/src/shared/components/EvidenceBlock.tsx
+frontend/src/shared/components/ExpandableSection.module.css
+frontend/src/shared/components/ExpandableSection.test.tsx
+frontend/src/shared/components/ExpandableSection.tsx
+frontend/src/shared/components/Header.module.css
+frontend/src/shared/components/ScoreDisplay.module.css
+frontend/src/shared/components/ScoreDisplay.test.tsx
+frontend/src/shared/components/ScoreDisplay.tsx
+frontend/src/shared/components/Sidebar.module.css
+frontend/src/shared/components/StatusBadge.module.css
+frontend/src/shared/components/StatusBadge.test.tsx
+frontend/src/shared/components/StatusBadge.tsx
+frontend/src/modules/alignment/index.ts
+frontend/src/modules/literature/pages/ResultPage.module.css
+frontend/src/modules/literature/pages/ResultPage.test.tsx
+frontend/src/modules/literature/pages/ResultPage.tsx
+frontend/src/modules/literature/pages/UploadPage.module.css
+frontend/src/modules/literature/pages/UploadPage.test.tsx
+frontend/src/modules/literature/pages/UploadPage.tsx
+frontend/src/modules/literature/services/agent1Api.test.ts
+frontend/src/modules/literature/services/agent1Api.ts
+frontend/src/modules/literature/types/index.ts
+frontend/src/modules/architecture/components/AnalysisSummary.module.css
+frontend/src/modules/architecture/components/AnalysisSummary.test.tsx
+frontend/src/modules/architecture/components/AnalysisSummary.tsx
+frontend/src/modules/architecture/components/DiagramCard.module.css
+frontend/src/modules/architecture/components/DiagramCard.test.tsx
+frontend/src/modules/architecture/components/DiagramCard.tsx
+frontend/src/modules/architecture/index.ts
+frontend/src/modules/architecture/pages/ResultPage.module.css
+frontend/src/modules/architecture/pages/ResultPage.tsx
+frontend/src/modules/architecture/pages/UploadPage.module.css
+frontend/src/modules/architecture/pages/UploadPage.tsx
+frontend/src/modules/architecture/services/agent2Api.test.ts
+frontend/src/modules/architecture/services/agent2Api.ts
+frontend/src/modules/architecture/types/index.ts
+
+# --- Frontend config ---
+frontend/index.html
+frontend/package.json
+frontend/tsconfig.json
+frontend/tsconfig.node.json
+frontend/vite.config.ts
+
+# --- Phase 0 regression snapshots ---
+backend/tests/snapshots/__init__.py
+backend/tests/snapshots/test_regression_documents_upload.py
+backend/tests/snapshots/documents_upload__single_page.json
+backend/tests/snapshots/documents_upload__multi_page.json
+backend/tests/snapshots/documents_upload__sparse_text.json
+
+# --- The guard and its own manifests (self-protection) ---
+scripts/_protected/paths_full.txt
+scripts/_protected/paths_aad.txt
+scripts/_protected/README.md
+scripts/_protected/forbidden_globs.txt
+scripts/_protected/approved_new_files.txt
+scripts/_protected/scan_excludes.txt
+scripts/compute_protected_baseline.py
+scripts/guard_no_existing_service_edits.py
+# Note: aad_regions.json, protected_files.sha256 and baseline.sig are generated
+# files; their integrity is covered by baseline.sig (the self-generated hash
+# over the seven manifest files). Listing them here would create a bootstrap
+# cycle.

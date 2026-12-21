@@ -1,0 +1,398 @@
+.card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.page {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #666;
+}
+
+/* Diagram Image */
+.imageContainer {
+  padding: 1.5rem;
+  background: #fafafa;
+  text-align: center;
+}
+
+.diagramImage {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.caption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #555;
+}
+
+/* Detection Info */
+.detectionInfo {
+  padding: 0.5rem 0;
+}
+
+.infoRow {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #555;
+  min-width: 180px;
+}
+
+.notes {
+  margin-top: 0.75rem;
+}
+
+.notes ul {
+  margin: 0.5rem 0 0 0;
+  padding-left: 1.5rem;
+  color: #666;
+}
+
+/* Verification */
+.verification {
+  padding: 0.5rem 0;
+}
+
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.section h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.warningHeader {
+  color: #d97706;
+}
+
+.infoHeader {
+  color: #2563eb;
+}
+
+.assessment {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-left: 3px solid #2563eb;
+  border-radius: 4px;
+}
+
+.assessment h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.reasoning {
+  margin: 0;
+  line-height: 1.6;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.note {
+  margin: 0 0 0.75rem 0;
+  padding: 0.75rem;
+  background: #fffbeb;
+  border-left: 3px solid #d97706;
+  font-size: 0.9rem;
+  color: #92400e;
+  border-radius: 4px;
+}
+
+/* Component Lists */
+.componentList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.componentList li {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 4px;
+  border-left: 3px solid #e0e0e0;
+}
+
+.matchItem {
+  border-left-color: #10b981 !important;
+}
+
+.matchHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.arrow {
+  color: #666;
+  font-weight: normal;
+}
+
+.confidence {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: normal;
+}
+
+.matchReasoning {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Findings */
+.findingsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.findingsList li {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.findingsList p {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.evidence {
+  color: #666;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.uncertainList {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0;
+  color: #666;
+}
+
+.uncertainList li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Evidence Details */
+.evidence {
+  padding: 0.5rem 0;
+}
+
+.qualityMetrics {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f0f9ff;
+  border-radius: 4px;
+  border-left: 3px solid #2563eb;
+}
+
+.qualityMetrics h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 4px;
+}
+
+.metricLabel {
+  font-weight: 500;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.metricValue {
+  font-weight: 600;
+  color: #2563eb;
+  font-size: 1rem;
+}
+
+.evidenceList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.evidenceList li {
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.evidenceList li:last-child {
+  border-bottom: none;
+}
+
+.normalized {
+  color: #2563eb;
+  font-size: 0.85rem;
+}
+
+.warningsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.warningsList li {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #92400e;
+}
+
+/* Analysis Warnings */
+.warnings {
+  padding: 1rem 1.5rem;
+  background: #fef3c7;
+  border-top: 1px solid #fbbf24;
+}
+
+.warnings h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.warnings ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0;
+  color: #92400e;
+}
+
+.warnings li {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+
+/* LLM Error Alert */
+.llmErrorAlert {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.llmErrorTitle {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #856404;
+  font-weight: 600;
+}
+
+.llmErrorMessage {
+  margin: 0 0 12px 0;
+  color: #856404;
+  line-height: 1.5;
+}
+
+.errorDetails {
+  margin-top: 8px;
+}
+
+.errorDetails summary {
+  cursor: pointer;
+  color: #856404;
+  font-weight: 500;
+  user-select: none;
+}
+
+.errorDetails summary:hover {
+  text-decoration: underline;
+}
+
+.errorText {
+  margin: 8px 0 0 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #f0ad4e;
+  border-radius: 4px;
+  font-size: 12px;
+  overflow-x: auto;
+  color: #333;
+}
+
+/* Status Section */
+.statusSection {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid var(--color-primary);
+}
+
+.statusHeading {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.statusReasoning {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}

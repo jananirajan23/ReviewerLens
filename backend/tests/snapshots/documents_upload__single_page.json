@@ -1,0 +1,27 @@
+{
+  "endpoint": "POST /api/documents/upload",
+  "environment_note": "Captured under pymupdf 2.3 (requirements.txt pins 1.24.5 which has no Python 3.14 wheel). If future runs change pymupdf, these snapshots must be regenerated once and the change audited.",
+  "fixture": "single_page.pdf",
+  "fixture_sha256": "e12a1db590c9caf2a0a95f02840abff5f287d0f6587eb1279d9fa60be9ed8e2a",
+  "response": {
+    "extracted_text": "ScholarLens Test Document\nThis is a single-page PDF fixture.\nIt is used by Test 1 to verify basic successful extraction.\n",
+    "extraction_metadata": {
+      "extraction_status": "success",
+      "pages_with_text": 1,
+      "pages_without_text": 0,
+      "total_char_count": 121,
+      "total_pages": 1
+    },
+    "filename": "single_page.pdf",
+    "page_count": 1,
+    "pages": [
+      {
+        "char_count": 121,
+        "has_text": true,
+        "page_number": 1,
+        "text": "ScholarLens Test Document\nThis is a single-page PDF fixture.\nIt is used by Test 1 to verify basic successful extraction.\n"
+      }
+    ]
+  },
+  "status_code": 200
+}

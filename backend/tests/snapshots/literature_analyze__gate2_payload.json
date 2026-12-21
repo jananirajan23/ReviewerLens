@@ -1,0 +1,52 @@
+{
+  "endpoint": "POST /api/literature/analyze",
+  "environment_note": "Captured under fastapi 0.111.0, pydantic 2.7.1, python 3.12.10 (the pinned backend env). Regenerate only inside a reviewed PR.",
+  "mock": "app.api.literature.run_literature_analysis returns _make_mock_result()",
+  "response": {
+    "analysis_warnings": [],
+    "citation_extraction": {
+      "citations": [],
+      "total_found": 0,
+      "unique_reference_indices": []
+    },
+    "objective_alignment": {
+      "alignments": [],
+      "strongly_supported": [],
+      "weakly_supported": []
+    },
+    "paper_analyses": [],
+    "project_title": "Smart Alert System",
+    "recommendations": [],
+    "reference_mapping": {
+      "mapped": [],
+      "total_cited": 0,
+      "total_references": 2,
+      "total_uncited": 0,
+      "total_unmatched_citations": 0,
+      "uncited_references": [],
+      "unmatched_citations": []
+    },
+    "research_gap": {
+      "claimed_gap_assessment": null,
+      "derived_gaps": []
+    },
+    "scores": {
+      "objective_alignment": 65.0,
+      "overall": 74.5,
+      "recency": 80.0,
+      "relevance": 75.0,
+      "research_gap": 85.0,
+      "topic_coverage": 70.0
+    },
+    "topic_analysis": {
+      "coverage": [],
+      "identified_topics": [
+        "Deep Learning"
+      ],
+      "missing_topics": [],
+      "weakly_covered_topics": [],
+      "well_covered_topics": []
+    }
+  },
+  "status_code": 200
+}

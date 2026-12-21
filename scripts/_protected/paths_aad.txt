@@ -1,0 +1,12 @@
+# Approved-additive-diff (AAD) paths.
+# The baseline hash is stored in aad_regions.json. The guard confirms that the
+# file, with its allowed additive regions stripped, still hashes to that value.
+# Any change outside the allowed regions fails the guard.
+# Paths are relative to the repository root.
+
+backend/app/main.py
+backend/app/core/config.py
+backend/requirements.txt
+frontend/src/app/Router.tsx
+frontend/src/shared/components/Sidebar.tsx
+frontend/src/shared/components/Header.tsx

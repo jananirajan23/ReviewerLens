@@ -1,0 +1,144 @@
+{
+  "image_name": "Plain Complex",
+  "page": 1,
+  "components": [
+    {
+      "id": "C5",
+      "label": null,
+      "bbox": {
+        "x_min": 22,
+        "y_min": 1,
+        "x_max": 643,
+        "y_max": 456,
+        "width": 621,
+        "height": 455
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": null,
+      "shape_confidence": 0.75,
+      "is_container": false
+    }
+  ],
+  "containers": [
+    {
+      "id": "C4",
+      "label": "Change logs",
+      "bbox": {
+        "x_min": 22,
+        "y_min": 1,
+        "x_max": 643,
+        "y_max": 456,
+        "width": 621,
+        "height": 455
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": 0.955,
+      "shape_confidence": 0.75,
+      "is_container": true
+    }
+  ],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "Change logs",
+      "bbox": {
+        "x_min": 439,
+        "y_min": 14,
+        "x_max": 519,
+        "y_max": 29,
+        "width": 80,
+        "height": 15
+      },
+      "confidence": 0.89,
+      "page": 1
+    },
+    {
+      "text": "Occasional",
+      "bbox": {
+        "x_min": 484,
+        "y_min": 263,
+        "x_max": 554,
+        "y_max": 275,
+        "width": 70,
+        "height": 12
+      },
+      "confidence": 0.92,
+      "page": 1
+    },
+    {
+      "text": "index rebuilds",
+      "bbox": {
+        "x_min": 472,
+        "y_min": 283,
+        "x_max": 567,
+        "y_max": 295,
+        "width": 95,
+        "height": 12
+      },
+      "confidence": 0.93,
+      "page": 1
+    },
+    {
+      "text": "Production",
+      "bbox": {
+        "x_min": 566,
+        "y_min": 315,
+        "x_max": 638,
+        "y_max": 327,
+        "width": 72,
+        "height": 12
+      },
+      "confidence": 0.96,
+      "page": 1
+    },
+    {
+      "text": "Development",
+      "bbox": {
+        "x_min": 549,
+        "y_min": 341,
+        "x_max": 639,
+        "y_max": 356,
+        "width": 90,
+        "height": 15
+      },
+      "confidence": 0.96,
+      "page": 1
+    },
+    {
+      "text": "Analysis",
+      "bbox": {
+        "x_min": 132,
+        "y_min": 416,
+        "x_max": 204,
+        "y_max": 435,
+        "width": 72,
+        "height": 19
+      },
+      "confidence": 0.96,
+      "page": 1
+    },
+    {
+      "text": "Backtesting",
+      "bbox": {
+        "x_min": 407,
+        "y_min": 416,
+        "x_max": 509,
+        "y_max": 435,
+        "width": 102,
+        "height": 19
+      },
+      "confidence": 0.92,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 1,
+    "total_containers": 1,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 7,
+    "unassociated_shapes_count": 0
+  }
+}

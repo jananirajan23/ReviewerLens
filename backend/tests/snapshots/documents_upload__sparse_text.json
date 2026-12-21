@@ -1,0 +1,39 @@
+{
+  "endpoint": "POST /api/documents/upload",
+  "environment_note": "Captured under pymupdf 2.3 (requirements.txt pins 1.24.5 which has no Python 3.14 wheel). If future runs change pymupdf, these snapshots must be regenerated once and the change audited.",
+  "fixture": "sparse_text.pdf",
+  "fixture_sha256": "7308ffe9704cedea493ac283fd462de592f8ac325c8420acfc58e94f7fc7d7b6",
+  "response": {
+    "extracted_text": "Page 1: This page contains normal extractable text.\n\n\nPage 3: This page also contains normal extractable text.\n",
+    "extraction_metadata": {
+      "extraction_status": "partial",
+      "pages_with_text": 2,
+      "pages_without_text": 1,
+      "total_char_count": 109,
+      "total_pages": 3
+    },
+    "filename": "sparse_text.pdf",
+    "page_count": 3,
+    "pages": [
+      {
+        "char_count": 52,
+        "has_text": true,
+        "page_number": 1,
+        "text": "Page 1: This page contains normal extractable text.\n"
+      },
+      {
+        "char_count": 0,
+        "has_text": false,
+        "page_number": 2,
+        "text": ""
+      },
+      {
+        "char_count": 57,
+        "has_text": true,
+        "page_number": 3,
+        "text": "Page 3: This page also contains normal extractable text.\n"
+      }
+    ]
+  },
+  "status_code": 200
+}

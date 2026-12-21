@@ -1,0 +1,545 @@
+{
+  "diagram_name": "02_three_layer_gt",
+  "extraction": {
+    "components": 15,
+    "labeled_components": 15,
+    "connections": 1
+  },
+  "evidence": {
+    "diagram": {
+      "page": 1,
+      "image_width": 900,
+      "image_height": 650
+    },
+    "components": [
+      {
+        "id": "C1",
+        "raw_text": "Presentation",
+        "normalized_text": "presentation",
+        "bbox": [
+          30,
+          60,
+          841,
+          171
+        ],
+        "center": [
+          450.5,
+          145.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            30,
+            60,
+            871,
+            231
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C2",
+        "raw_text": "Layer",
+        "normalized_text": "layer",
+        "bbox": [
+          30,
+          460,
+          841,
+          171
+        ],
+        "center": [
+          450.5,
+          545.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            30,
+            460,
+            871,
+            631
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C3",
+        "raw_text": "Web",
+        "normalized_text": "web",
+        "bbox": [
+          60,
+          110,
+          181,
+          81
+        ],
+        "center": [
+          150.5,
+          150.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            60,
+            110,
+            241,
+            191
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C4",
+        "raw_text": "UI",
+        "normalized_text": "ui",
+        "bbox": [
+          61,
+          111,
+          179,
+          79
+        ],
+        "center": [
+          150.5,
+          150.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            61,
+            111,
+            240,
+            190
+          ]
+        },
+        "ocr_confidence": 0.94,
+        "component_confidence": 0.94
+      },
+      {
+        "id": "C5",
+        "raw_text": "Mobile",
+        "normalized_text": "mobile",
+        "bbox": [
+          460,
+          110,
+          181,
+          81
+        ],
+        "center": [
+          550.5,
+          150.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            460,
+            110,
+            641,
+            191
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C6",
+        "raw_text": "App",
+        "normalized_text": "app",
+        "bbox": [
+          461,
+          111,
+          179,
+          79
+        ],
+        "center": [
+          550.5,
+          150.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            461,
+            111,
+            640,
+            190
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C7",
+        "raw_text": "Business",
+        "normalized_text": "business",
+        "bbox": [
+          30,
+          260,
+          841,
+          171
+        ],
+        "center": [
+          450.5,
+          345.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            30,
+            260,
+            871,
+            431
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C8",
+        "raw_text": "Auth",
+        "normalized_text": "auth",
+        "bbox": [
+          60,
+          310,
+          181,
+          81
+        ],
+        "center": [
+          150.5,
+          350.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            60,
+            310,
+            241,
+            391
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C9",
+        "raw_text": "Service",
+        "normalized_text": "service",
+        "bbox": [
+          61,
+          311,
+          179,
+          79
+        ],
+        "center": [
+          150.5,
+          350.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            61,
+            311,
+            240,
+            390
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C10",
+        "raw_text": "Order",
+        "normalized_text": "order",
+        "bbox": [
+          327,
+          310,
+          181,
+          81
+        ],
+        "center": [
+          417.5,
+          350.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            327,
+            310,
+            508,
+            391
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C11",
+        "raw_text": "Notification",
+        "normalized_text": "notification",
+        "bbox": [
+          593,
+          310,
+          181,
+          81
+        ],
+        "center": [
+          683.5,
+          350.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            593,
+            310,
+            774,
+            391
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C12",
+        "raw_text": "Users",
+        "normalized_text": "users",
+        "bbox": [
+          61,
+          563,
+          179,
+          27
+        ],
+        "center": [
+          150.5,
+          576.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            61,
+            563,
+            240,
+            590
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.576
+      },
+      {
+        "id": "C13",
+        "raw_text": "DB",
+        "normalized_text": "db",
+        "bbox": [
+          461,
+          563,
+          179,
+          27
+        ],
+        "center": [
+          550.5,
+          576.5
+        ],
+        "visual_region": {
+          "type": "rounded_rectangle",
+          "bbox": [
+            461,
+            563,
+            640,
+            590
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.576
+      },
+      {
+        "id": "C14",
+        "raw_text": "==",
+        "normalized_text": "==",
+        "bbox": [
+          328,
+          311,
+          179,
+          79
+        ],
+        "center": [
+          417.5,
+          350.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            328,
+            311,
+            507,
+            390
+          ]
+        },
+        "ocr_confidence": 0.33,
+        "component_confidence": 0.33
+      },
+      {
+        "id": "C15",
+        "raw_text": "[se]",
+        "normalized_text": "[se]",
+        "bbox": [
+          594,
+          311,
+          179,
+          79
+        ],
+        "center": [
+          683.5,
+          350.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            594,
+            311,
+            773,
+            390
+          ]
+        },
+        "ocr_confidence": 0.34,
+        "component_confidence": 0.34
+      }
+    ],
+    "connections": [
+      {
+        "source": "C10",
+        "target": "C7",
+        "direction": "forward",
+        "confidence": 0.7,
+        "evidence_type": "line_detected"
+      }
+    ],
+    "extraction_summary": {
+      "total_components": 15,
+      "labeled_components": 15,
+      "unlabeled_components": 0,
+      "total_connections": 1,
+      "ocr_method": "enhanced_multi_strategy + region_based"
+    },
+    "evidence_quality": {
+      "ocr": 0.875,
+      "components": 1.0,
+      "connectivity": 0.7,
+      "overall": 0.878
+    },
+    "paper_architecture_description": "Our system implements a standard three-tier architecture pattern. The Presentation Layer handles user interactions through the Web UI component. The Business Logic Layer contains the Service Layer which processes all application logic. Finally, the Data Access Layer manages Database operations and query optimization. Each layer communicates only with its adjacent layer to maintain separation of concerns."
+  },
+  "verification": {
+    "component_analysis": {
+      "matched": [
+        {
+          "paper_component": "Presentation Layer",
+          "diagram_component": "C1 (Presentation) + C2 (Layer)",
+          "confidence": 0.96,
+          "reasoning": "Both components have high OCR confidence (0.96) and together form the phrase 'Presentation Layer' as described in the paper."
+        },
+        {
+          "paper_component": "Web UI",
+          "diagram_component": "C3 (Web) + C4 (UI)",
+          "confidence": 0.96,
+          "reasoning": "C3 and C4 are adjacent, both high confidence (0.96), and together read 'Web UI', matching the paper's Web UI component."
+        },
+        {
+          "paper_component": "Business Logic Layer",
+          "diagram_component": "C7 (Business)",
+          "confidence": 0.96,
+          "reasoning": "C7 is labeled 'Business' with high confidence and aligns with the Business Logic Layer mentioned in the paper."
+        },
+        {
+          "paper_component": "Service Layer",
+          "diagram_component": "C9 (Service)",
+          "confidence": 0.96,
+          "reasoning": "C9 is labeled 'Service' with high OCR confidence, directly matching the Service Layer described in the paper."
+        },
+        {
+          "paper_component": "Database",
+          "diagram_component": "C13 (DB)",
+          "confidence": 0.96,
+          "reasoning": "C13 is labeled 'DB' (abbreviation for Database) with high confidence, matching the paper's Database component."
+        }
+      ],
+      "potentially_missing": [
+        {
+          "paper_component": "Data Access Layer",
+          "reasoning": "No diagram component explicitly labeled 'Data Access Layer' or a clear synonym was detected; however, the presence of a Database (C13) suggests the layer might be implicit."
+        }
+      ],
+      "potentially_extra": [
+        {
+          "diagram_component": "C5 (Mobile)",
+          "reasoning": "The paper does not mention a Mobile component; it appears only in the diagram."
+        },
+        {
+          "diagram_component": "C6 (App)",
+          "reasoning": "The paper does not mention an App component; it appears only in the diagram."
+        },
+        {
+          "diagram_component": "C8 (Auth)",
+          "reasoning": "Authentication is not referenced in the paper's architecture description."
+        },
+        {
+          "diagram_component": "C10 (Order)",
+          "reasoning": "The paper does not describe an Order component."
+        },
+        {
+          "diagram_component": "C11 (Notification)",
+          "reasoning": "The paper does not describe a Notification component."
+        },
+        {
+          "diagram_component": "C12 (Users)",
+          "reasoning": "The paper does not mention a Users component."
+        }
+      ],
+      "uncertain": [
+        {
+          "component": "C14 (==)",
+          "reasoning": "OCR confidence is low (0.33); the label is ambiguous and may be a spurious detection."
+        },
+        {
+          "component": "C15 ([se])",
+          "reasoning": "OCR confidence is low (0.34); the text is unclear and likely not a meaningful component."
+        },
+        {
+          "component": "C2 (Layer)",
+          "reasoning": "While high OCR confidence, it is a generic term that could belong to multiple layers; its standalone presence creates ambiguity."
+        }
+      ]
+    },
+    "relationship_analysis": {
+      "matched": [],
+      "potential_mismatches": [
+        {
+          "description": "Detected connection Order \u2192 Business (C10 \u2192 C7) is not described in the paper; the paper only specifies adjacency between Presentation, Business Logic, and Data Access layers.",
+          "evidence": "connection source C10 target C7 confidence 0.7 (line_detected)"
+        },
+        {
+          "description": "Expected adjacency connections (Presentation \u2194 Business Logic, Business Logic \u2194 Data Access) are not observed in the diagram evidence.",
+          "evidence": "Only one connection detected (C10 \u2192 C7); no lines linking Presentation or Data Access components."
+        }
+      ],
+      "uncertain": [
+        {
+          "relationship": "Potential internal relationships such as Web UI \u2192 Service Layer or Service Layer \u2192 Database",
+          "reasoning": "No explicit connections were detected; absence of lines does not prove lack of relationships due to possible detection limitations."
+        }
+      ]
+    },
+    "evidence_quality_assessment": {
+      "component_evidence": 0.875,
+      "relationship_evidence": 0.7,
+      "overall": 0.878,
+      "notes": "Component extraction is high quality, but connectivity extraction is moderate; low\u2011confidence OCR detections further reduce certainty for some diagram elements."
+    },
+    "verification": {
+      "status": "POTENTIAL_INCONSISTENCY",
+      "confidence": 0.62,
+      "reasoning": [
+        "Most major components from the paper (Presentation Layer, Web UI, Business Logic Layer, Service Layer, Database) are present in the diagram with high confidence.",
+        "The Data Access Layer is not explicitly labeled, and expected adjacency connections between layers are missing; instead an unrelated Order \u2192 Business connection is present, indicating possible inconsistency."
+      ]
+    }
+  }
+}

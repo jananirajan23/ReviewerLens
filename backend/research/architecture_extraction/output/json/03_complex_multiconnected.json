@@ -1,0 +1,557 @@
+{
+  "image_name": "03_complex_multiconnected",
+  "page": 1,
+  "components": [
+    {
+      "id": "C1",
+      "label": "oh",
+      "bbox": {
+        "x_min": 271,
+        "y_min": 641,
+        "x_max": 440,
+        "y_max": 680,
+        "width": 169,
+        "height": 39
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.32,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C2",
+      "label": "=",
+      "bbox": {
+        "x_min": 691,
+        "y_min": 91,
+        "x_max": 860,
+        "y_max": 131,
+        "width": 169,
+        "height": 40
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.83,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C3",
+      "label": "ae",
+      "bbox": {
+        "x_min": 271,
+        "y_min": 261,
+        "x_max": 384,
+        "y_max": 334,
+        "width": 113,
+        "height": 73
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": 0.36,
+      "shape_confidence": 0.75,
+      "is_container": false
+    },
+    {
+      "id": "C4",
+      "label": "Queue ite ag",
+      "bbox": {
+        "x_min": 986,
+        "y_min": 261,
+        "x_max": 1070,
+        "y_max": 340,
+        "width": 84,
+        "height": 79
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.667,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C7",
+      "label": "Orde! DB",
+      "bbox": {
+        "x_min": 271,
+        "y_min": 483,
+        "x_max": 440,
+        "y_max": 510,
+        "width": 169,
+        "height": 27
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": 0.81,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C8",
+      "label": "Web",
+      "bbox": {
+        "x_min": 61,
+        "y_min": 601,
+        "x_max": 230,
+        "y_max": 680,
+        "width": 169,
+        "height": 79
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": 0.93,
+      "shape_confidence": 0.75,
+      "is_container": false
+    },
+    {
+      "id": "C9",
+      "label": "lancer @",
+      "bbox": {
+        "x_min": 481,
+        "y_min": 641,
+        "x_max": 650,
+        "y_max": 680,
+        "width": 169,
+        "height": 39
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": 0.64,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C10",
+      "label": null,
+      "bbox": {
+        "x_min": 691,
+        "y_min": 641,
+        "x_max": 860,
+        "y_max": 680,
+        "width": 169,
+        "height": 39
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C11",
+      "label": null,
+      "bbox": {
+        "x_min": 481,
+        "y_min": 641,
+        "x_max": 650,
+        "y_max": 680,
+        "width": 169,
+        "height": 39
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C14",
+      "label": null,
+      "bbox": {
+        "x_min": 271,
+        "y_min": 601,
+        "x_max": 440,
+        "y_max": 640,
+        "width": 169,
+        "height": 39
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C15",
+      "label": null,
+      "bbox": {
+        "x_min": 61,
+        "y_min": 601,
+        "x_max": 230,
+        "y_max": 680,
+        "width": 169,
+        "height": 79
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": null,
+      "shape_confidence": 0.75,
+      "is_container": false
+    },
+    {
+      "id": "C17",
+      "label": null,
+      "bbox": {
+        "x_min": 271,
+        "y_min": 483,
+        "x_max": 440,
+        "y_max": 510,
+        "width": 169,
+        "height": 27
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C18",
+      "label": null,
+      "bbox": {
+        "x_min": 61,
+        "y_min": 483,
+        "x_max": 230,
+        "y_max": 510,
+        "width": 169,
+        "height": 27
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C20",
+      "label": null,
+      "bbox": {
+        "x_min": 519,
+        "y_min": 301,
+        "x_max": 650,
+        "y_max": 340,
+        "width": 131,
+        "height": 39
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C21",
+      "label": null,
+      "bbox": {
+        "x_min": 691,
+        "y_min": 300,
+        "x_max": 860,
+        "y_max": 340,
+        "width": 169,
+        "height": 40
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C22",
+      "label": null,
+      "bbox": {
+        "x_min": 314,
+        "y_min": 300,
+        "x_max": 440,
+        "y_max": 340,
+        "width": 126,
+        "height": 40
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C23",
+      "label": null,
+      "bbox": {
+        "x_min": 229,
+        "y_min": 269,
+        "x_max": 304,
+        "y_max": 358,
+        "width": 75,
+        "height": 89
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": null,
+      "shape_confidence": 0.75,
+      "is_container": false
+    },
+    {
+      "id": "C24",
+      "label": null,
+      "bbox": {
+        "x_min": 986,
+        "y_min": 261,
+        "x_max": 1070,
+        "y_max": 340,
+        "width": 84,
+        "height": 79
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C25",
+      "label": null,
+      "bbox": {
+        "x_min": 692,
+        "y_min": 261,
+        "x_max": 860,
+        "y_max": 300,
+        "width": 168,
+        "height": 39
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C26",
+      "label": null,
+      "bbox": {
+        "x_min": 271,
+        "y_min": 261,
+        "x_max": 384,
+        "y_max": 334,
+        "width": 113,
+        "height": 73
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": null,
+      "shape_confidence": 0.75,
+      "is_container": false
+    },
+    {
+      "id": "C27",
+      "label": null,
+      "bbox": {
+        "x_min": 650,
+        "y_min": 131,
+        "x_max": 691,
+        "y_max": 164,
+        "width": 41,
+        "height": 33
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C28",
+      "label": null,
+      "bbox": {
+        "x_min": 519,
+        "y_min": 131,
+        "x_max": 650,
+        "y_max": 170,
+        "width": 131,
+        "height": 39
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C29",
+      "label": null,
+      "bbox": {
+        "x_min": 691,
+        "y_min": 91,
+        "x_max": 860,
+        "y_max": 131,
+        "width": 169,
+        "height": 40
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C30",
+      "label": null,
+      "bbox": {
+        "x_min": 481,
+        "y_min": 91,
+        "x_max": 650,
+        "y_max": 131,
+        "width": 169,
+        "height": 40
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C31",
+      "label": null,
+      "bbox": {
+        "x_min": 271,
+        "y_min": 91,
+        "x_max": 440,
+        "y_max": 131,
+        "width": 169,
+        "height": 40
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    }
+  ],
+  "containers": [
+    {
+      "id": "C5",
+      "label": "ory",
+      "bbox": {
+        "x_min": 403,
+        "y_min": 349,
+        "x_max": 917,
+        "y_max": 641,
+        "width": 514,
+        "height": 292
+      },
+      "shape_type": "container",
+      "ocr_confidence": 0.96,
+      "shape_confidence": 0.6,
+      "is_container": true
+    },
+    {
+      "id": "C19",
+      "label": null,
+      "bbox": {
+        "x_min": 403,
+        "y_min": 349,
+        "x_max": 917,
+        "y_max": 641,
+        "width": 514,
+        "height": 292
+      },
+      "shape_type": "container",
+      "ocr_confidence": null,
+      "shape_confidence": 0.6,
+      "is_container": true
+    }
+  ],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "03_complex_multiconnected",
+      "bbox": {
+        "x_min": 21,
+        "y_min": 18,
+        "x_max": 276,
+        "y_max": 36,
+        "width": 255,
+        "height": 18
+      },
+      "confidence": 0.91,
+      "page": 1
+    },
+    {
+      "text": "API Ga",
+      "bbox": {
+        "x_min": 94,
+        "y_min": 125,
+        "x_max": 144,
+        "y_max": 137,
+        "width": 50,
+        "height": 12
+      },
+      "confidence": 0.83,
+      "page": 1
+    },
+    {
+      "text": "Svc",
+      "bbox": {
+        "x_min": 1009,
+        "y_min": 125,
+        "x_max": 1036,
+        "y_max": 137,
+        "width": 27,
+        "height": 12
+      },
+      "confidence": 0.82,
+      "page": 1
+    },
+    {
+      "text": "Inventd Svc",
+      "bbox": {
+        "x_min": 91,
+        "y_min": 295,
+        "x_max": 199,
+        "y_max": 307,
+        "width": 108,
+        "height": 12
+      },
+      "confidence": 0.85,
+      "page": 1
+    },
+    {
+      "text": "DB",
+      "bbox": {
+        "x_min": 597,
+        "y_min": 465,
+        "x_max": 616,
+        "y_max": 477,
+        "width": 19,
+        "height": 12
+      },
+      "confidence": 0.95,
+      "page": 1
+    },
+    {
+      "text": "Analytits",
+      "bbox": {
+        "x_min": 724,
+        "y_min": 465,
+        "x_max": 825,
+        "y_max": 480,
+        "width": 101,
+        "height": 15
+      },
+      "confidence": 0.81,
+      "page": 1
+    },
+    {
+      "text": "Svc",
+      "bbox": {
+        "x_min": 1006,
+        "y_min": 465,
+        "x_max": 1033,
+        "y_max": 477,
+        "width": 27,
+        "height": 12
+      },
+      "confidence": 0.96,
+      "page": 1
+    },
+    {
+      "text": "ba",
+      "bbox": {
+        "x_min": 975,
+        "y_min": 636,
+        "x_max": 990,
+        "y_max": 646,
+        "width": 15,
+        "height": 10
+      },
+      "confidence": 0.67,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 25,
+    "total_containers": 2,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 8,
+    "unassociated_shapes_count": 0
+  }
+}

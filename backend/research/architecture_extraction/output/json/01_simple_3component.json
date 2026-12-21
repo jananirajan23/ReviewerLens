@@ -1,0 +1,81 @@
+{
+  "image_name": "01_simple_3component",
+  "page": 1,
+  "components": [
+    {
+      "id": "C1",
+      "label": null,
+      "bbox": {
+        "x_min": 681,
+        "y_min": 213,
+        "x_max": 820,
+        "y_max": 240,
+        "width": 139,
+        "height": 27
+      },
+      "shape_type": "rounded_rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.8,
+      "is_container": false
+    },
+    {
+      "id": "C2",
+      "label": null,
+      "bbox": {
+        "x_min": 381,
+        "y_min": 151,
+        "x_max": 560,
+        "y_max": 220,
+        "width": 179,
+        "height": 69
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    },
+    {
+      "id": "C3",
+      "label": null,
+      "bbox": {
+        "x_min": 81,
+        "y_min": 151,
+        "x_max": 260,
+        "y_max": 220,
+        "width": 179,
+        "height": 69
+      },
+      "shape_type": "rectangle",
+      "ocr_confidence": null,
+      "shape_confidence": 0.9,
+      "is_container": false
+    }
+  ],
+  "containers": [],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "01_simple_3component",
+      "bbox": {
+        "x_min": 21,
+        "y_min": 18,
+        "x_max": 234,
+        "y_max": 36,
+        "width": 213,
+        "height": 18
+      },
+      "confidence": 0.85,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 3,
+    "total_containers": 0,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 1,
+    "unassociated_shapes_count": 0
+  }
+}

@@ -1,0 +1,96 @@
+ReviewerLens — Pre-baseline test report
+========================================
+
+When captured : 2026-12-20
+Test runner   : pytest 9.1.1
+Python        : 3.14.7 (Windows 10 Pro 10.0.19045, win_amd64)
+Working dir   : C:\Users\91741\Desktop\FYP\reviewerLens\backend
+Git           : NOT a git repository (git rev-parse --is-inside-work-tree
+                returned "fatal: not a git repository").
+
+Dependency note
+---------------
+backend/requirements.txt pins pymupdf 1.24.5, fastapi 0.111.0, groq 0.15.0,
+opencv-python 4.10.0.84, pytest 8.2.2, etc. Python 3.14 has no prebuilt wheel
+for pymupdf 1.24.5 (building from source requires Visual Studio, not available
+on this machine). The Phase 0 environment therefore installed the newest
+prebuilt wheels for Python 3.14 via:
+
+    pip install --only-binary=:all: fastapi pymupdf pydantic pydantic-settings \
+        python-multipart httpx groq opencv-python pytesseract Pillow pytest \
+        pytest-asyncio pytest-mock uvicorn
+
+Resulting installed versions (deviates from the pins):
+    fastapi             0.168.3   (pinned 0.111.0)
+    pymupdf             2.3       (pinned 1.24.5)
+    groq                1.7.0     (pinned 0.15.0)
+    pydantic-settings   2.16.4    (pinned 2.2.1)
+    opencv-python       5.1.0.95  (pinned 4.10.0.84)
+    pytest              9.1.1     (pinned 8.2.2)
+    pytest-mock         3.17.0    (pinned 3.14.0)
+    starlette           1.11.2    (pinned transitively via fastapi 0.111)
+
+This drift is an ENVIRONMENT limitation, not a planned Phase 0 change. All
+project files are untouched. The regression snapshots captured in this phase
+record the response under these installed versions; a later environment that
+matches the pins (Python 3.12 + the exact pinned versions) may produce slightly
+different output and the snapshots will need to be re-captured once that is
+the official development environment.
+
+Suite collection
+----------------
+pytest --collect-only -q  →  374 tests collected (0.44s)
+
+Of these 374: 371 are pre-existing; 3 are the new deterministic regression
+snapshots this phase introduces for /api/documents/upload.
+
+Full-suite run (`pytest -q --tb=no -rfEs`)
+------------------------------------------
+  364 passed, 1 skipped, 2 failed, 7 errors     (47.59s)
+
+Pre-existing failures (2) — record as pre-existing, NOT fixed:
+  1. tests/test_gate2_api.py::TestGate1Coexistence::test_both_routes_registered
+     Cause: starlette 1.11 changed the structure of app.routes;
+       `r.path` no longer exists on `_IncludedRouter`. The test fails because
+       of the starlette version drift, not because of any code issue. Under
+       starlette 0.37 (pulled in by fastapi 0.111) this test passes.
+
+  2. tests/test_gate3_api.py::TestRegressionGate1Gate2::test_all_three_routes_registered
+     Cause: same as above — iterates app.routes expecting the 0.37-era shape.
+
+Pre-existing errors (7) — record as pre-existing, NOT fixed:
+  tests/test_component_grouping.py (6 tests under TestComponentGrouping and
+  1 under TestRealWorldScenario) raise `TesseractNotFoundError` during
+  fixture setup because the Tesseract OCR binary is not installed on this
+  machine. The setup instantiates `ArchitectureExtractor(tesseract_cmd="mock")`
+  but `ArchitectureOCR.__init__` calls `pytesseract.get_tesseract_version()`,
+  which tries to run the binary regardless of the `tesseract_cmd` value.
+  This is an environment issue (missing OS package), not a code issue.
+
+Pre-existing skip (1) — record as pre-existing:
+  tests/test_agent2_api.py::...  SKIPPED  "Requires tesseract OCR installation"
+
+Phase 0 additions — all passing:
+  tests/snapshots/test_regression_documents_upload.py
+    ::test_documents_upload_regression[single_page.pdf]  PASSED
+    ::test_documents_upload_regression[multi_page.pdf]   PASSED
+    ::test_documents_upload_regression[sparse_text.pdf]  PASSED
+
+Decision
+--------
+The 2 failures and 7 errors are categorised ENVIRONMENT (version drift) and
+ENVIRONMENT (missing Tesseract). They are NOT silently fixed in Phase 0; they
+are recorded here and tracked as Phase 1 bootstrap tasks:
+
+  • Phase 1 bootstrap task: lock the development environment to Python 3.12
+    with the exact pinned versions, OR, if Python 3.14 becomes the target,
+    update the pins deliberately and refresh the regression snapshots in a
+    single reviewed PR.
+  • Phase 1 bootstrap task: install Tesseract OCR on development machines
+    (apt / brew / chocolatey) OR replace the `tesseract_cmd="mock"` test
+    pattern with a proper mock that does not call `get_tesseract_version()`.
+    The second option changes existing tests; it is not a Phase 0 change.
+
+The hash baseline in protected_files.sha256 captures the project files AS-IS
+at this report's write time. No project file was modified to reach a green
+suite.

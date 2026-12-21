@@ -1,0 +1,15 @@
+.wrap { display:flex; flex-direction:column; gap:4px; }
+.row  { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.label { font-size:13px; color:var(--color-text-2); }
+.lg .label { font-size:15px; font-weight:500; color:var(--color-text); }
+.val { font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+.lg .val { font-size:28px; font-weight:700; }
+.hi { color:var(--c-strong); }
+.mid { color:var(--c-moderate); }
+.lo  { color:var(--c-weak); }
+.track { height:5px; background:var(--color-border); border-radius:3px; overflow:hidden; }
+.lg .track { height:8px; }
+.fill { height:100%; border-radius:3px; transition:width .4s ease; }
+.fill.hi  { background:var(--c-strong); }
+.fill.mid { background:var(--c-moderate); }
+.fill.lo  { background:var(--c-weak); }

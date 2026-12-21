@@ -1,0 +1,26 @@
+.wrap { border:1px solid var(--color-border); border-radius:var(--radius); background:var(--color-surface); overflow:hidden; }
+.wrap+.wrap { margin-top:10px; }
+.sub  { border-color:var(--color-border-light); border-radius:3px; }
+
+.trigger {
+  width:100%; display:flex; align-items:flex-start; justify-content:space-between;
+  padding:14px 18px; background:none; border:none; cursor:pointer; text-align:left; gap:12px;
+  transition:background .12s;
+}
+.trigger:hover { background:var(--color-surface-alt); }
+.trigger:focus-visible { outline:2px solid var(--color-accent); outline-offset:-2px; }
+
+/* .left stacks the title row above the (optional) subtitle so long extracted
+   text wraps onto its own line instead of being squeezed into a single flex
+   row with the badge — see ExpandableSection.tsx. */
+.left { display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; }
+.titleRow { display:flex; align-items:center; gap:10px; min-width:0; }
+.chevron { font-size:11px; color:var(--color-text-muted); flex-shrink:0; width:14px; margin-top:2px; }
+.title { font-size:15px; font-weight:600; color:var(--color-text); overflow-wrap:anywhere; }
+.sub .title { font-size:14px; font-weight:500; }
+/* Subtitle preview (e.g. an objective's full text, a paper's authors/year) —
+   wraps in full rather than being clipped with an ellipsis, so nothing
+   extracted from the PDF is ever silently hidden. */
+.subtitle { font-size:13px; color:var(--color-text-muted); overflow-wrap:anywhere; white-space:normal; line-height:1.4; }
+.badge { flex-shrink:0; margin-top:1px; }
+.body { padding:14px 18px 18px; border-top:1px solid var(--color-border-light); overflow-wrap:anywhere; }

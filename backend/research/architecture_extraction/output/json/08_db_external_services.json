@@ -1,0 +1,111 @@
+{
+  "image_name": "08_db_external_services",
+  "page": 1,
+  "components": [
+    {
+      "id": "C6",
+      "label": "User",
+      "bbox": {
+        "x_min": 852,
+        "y_min": 270,
+        "x_max": 889,
+        "y_max": 356,
+        "width": 37,
+        "height": 86
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": 0.94,
+      "shape_confidence": 0.75,
+      "is_container": false
+    },
+    {
+      "id": "C8",
+      "label": null,
+      "bbox": {
+        "x_min": 852,
+        "y_min": 270,
+        "x_max": 889,
+        "y_max": 356,
+        "width": 37,
+        "height": 86
+      },
+      "shape_type": "ellipse",
+      "ocr_confidence": null,
+      "shape_confidence": 0.75,
+      "is_container": false
+    }
+  ],
+  "containers": [
+    {
+      "id": "C5",
+      "label": "PostgreSQL",
+      "bbox": {
+        "x_min": 60,
+        "y_min": 140,
+        "x_max": 857,
+        "y_max": 461,
+        "width": 797,
+        "height": 321
+      },
+      "shape_type": "container",
+      "ocr_confidence": 0.9,
+      "shape_confidence": 0.6,
+      "is_container": true
+    },
+    {
+      "id": "C9",
+      "label": null,
+      "bbox": {
+        "x_min": 60,
+        "y_min": 140,
+        "x_max": 857,
+        "y_max": 461,
+        "width": 797,
+        "height": 321
+      },
+      "shape_type": "container",
+      "ocr_confidence": null,
+      "shape_confidence": 0.6,
+      "is_container": true
+    }
+  ],
+  "connectors": [],
+  "connections": [],
+  "unassociated_ocr": [
+    {
+      "text": "08_db_external_services",
+      "bbox": {
+        "x_min": 21,
+        "y_min": 18,
+        "x_max": 240,
+        "y_max": 36,
+        "width": 219,
+        "height": 18
+      },
+      "confidence": 0.91,
+      "page": 1
+    },
+    {
+      "text": "aa",
+      "bbox": {
+        "x_min": 322,
+        "y_min": 214,
+        "x_max": 479,
+        "y_max": 239,
+        "width": 157,
+        "height": 25
+      },
+      "confidence": 0.5,
+      "page": 1
+    }
+  ],
+  "unassociated_shapes": [],
+  "statistics": {
+    "total_components": 2,
+    "total_containers": 2,
+    "total_connectors": 0,
+    "total_connections": 0,
+    "unassociated_ocr_count": 2,
+    "unassociated_shapes_count": 0
+  }
+}

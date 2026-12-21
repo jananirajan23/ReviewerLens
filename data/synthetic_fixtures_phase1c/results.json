@@ -1,0 +1,362 @@
+[
+  {
+    "fixture_key": "r0_complete",
+    "pdf": "synthetic_r0_complete_v2.pdf",
+    "stage": "R0",
+    "status_code": 200,
+    "counters": {
+      "chat_json_calls": 4,
+      "arch_extractor_called": false,
+      "arch_extract_image_called": false,
+      "metadata_calls": 1
+    },
+    "body_stage": "R0",
+    "filename": "synthetic_r0_complete_v2.pdf",
+    "agent1_status": "partial",
+    "agent1_reason": null,
+    "agent2_status": "not_applicable",
+    "agent2_av_status": "not_applicable",
+    "agent2_av_reason": "Agent 2 AV is not applicable at R0.",
+    "agent2_ma_status": "not_applicable",
+    "agent2_ma_reason": "Agent 2 MA is not applicable at R0.",
+    "review_aggregate_status": "partial",
+    "processing_warnings": [],
+    "section_registry_summary": [
+      {
+        "kind": "literature",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "references",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "architecture",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "modules",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "methodology",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "results",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "conclusion",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "title",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "problem_statement",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "objectives",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "proposed_approach",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "research_gap",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      }
+    ],
+    "agent1_result_has_scores_field": false,
+    "av_diagrams_detected": 0,
+    "ma_alignment_count": 0
+  },
+  {
+    "fixture_key": "r1_complete",
+    "pdf": "synthetic_r1_complete_v2.pdf",
+    "stage": "R1",
+    "status_code": 200,
+    "counters": {
+      "chat_json_calls": 6,
+      "arch_extractor_called": true,
+      "arch_extract_image_called": true,
+      "metadata_calls": 1
+    },
+    "body_stage": "R1",
+    "filename": "synthetic_r1_complete_v2.pdf",
+    "agent1_status": "partial",
+    "agent1_reason": null,
+    "agent2_status": "partial",
+    "agent2_av_status": "partial",
+    "agent2_av_reason": null,
+    "agent2_ma_status": "completed",
+    "agent2_ma_reason": null,
+    "review_aggregate_status": "partial",
+    "processing_warnings": [],
+    "section_registry_summary": [
+      {
+        "kind": "literature",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "references",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "architecture",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "modules",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "methodology",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "results",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "conclusion",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "title",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "problem_statement",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "objectives",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "proposed_approach",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "research_gap",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      }
+    ],
+    "agent1_result_has_scores_field": false,
+    "av_diagrams_detected": 1,
+    "ma_alignment_count": 5
+  },
+  {
+    "fixture_key": "incomplete",
+    "pdf": "synthetic_incomplete.pdf",
+    "stage": "R1",
+    "status_code": 200,
+    "counters": {
+      "chat_json_calls": 1,
+      "arch_extractor_called": false,
+      "arch_extract_image_called": false,
+      "metadata_calls": 0
+    },
+    "body_stage": "R1",
+    "filename": "synthetic_incomplete.pdf",
+    "agent1_status": "skipped_missing_inputs",
+    "agent1_reason": "Missing execution inputs: references",
+    "agent2_status": "skipped_missing_inputs",
+    "agent2_av_status": "skipped_missing_inputs",
+    "agent2_av_reason": "Missing execution inputs: architecture",
+    "agent2_ma_status": "skipped_missing_inputs",
+    "agent2_ma_reason": "Missing execution inputs: modules",
+    "review_aggregate_status": "skipped_missing_inputs",
+    "processing_warnings": [
+      "Agent 1 skipped: Missing execution inputs: references",
+      "Agent 2 AV skipped: Missing execution inputs: architecture",
+      "Agent 2 MA skipped: Missing execution inputs: modules"
+    ],
+    "section_registry_summary": [
+      {
+        "kind": "literature",
+        "identification_status": "found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "references",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "architecture",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "modules",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "methodology",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "results",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "conclusion",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "title",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "problem_statement",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "objectives",
+        "identification_status": "not_found",
+        "content_status": "valid"
+      },
+      {
+        "kind": "proposed_approach",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "research_gap",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      }
+    ],
+    "agent1_result_has_scores_field": false,
+    "av_diagrams_detected": 0,
+    "ma_alignment_count": 0
+  },
+  {
+    "fixture_key": "image_only",
+    "pdf": "synthetic_image_only.pdf",
+    "stage": "R1",
+    "status_code": 200,
+    "counters": {
+      "chat_json_calls": 2,
+      "arch_extractor_called": false,
+      "arch_extract_image_called": false,
+      "metadata_calls": 0
+    },
+    "body_stage": "R1",
+    "filename": "synthetic_image_only.pdf",
+    "agent1_status": "skipped_missing_inputs",
+    "agent1_reason": "Missing execution inputs: references, literature",
+    "agent2_status": "skipped_missing_inputs",
+    "agent2_av_status": "skipped_missing_inputs",
+    "agent2_av_reason": "Missing execution inputs: architecture",
+    "agent2_ma_status": "skipped_missing_inputs",
+    "agent2_ma_reason": "Missing execution inputs: modules, objectives",
+    "review_aggregate_status": "skipped_missing_inputs",
+    "processing_warnings": [
+      "Agent 1 skipped: Missing execution inputs: references, literature",
+      "Agent 2 AV skipped: Missing execution inputs: architecture",
+      "Agent 2 MA skipped: Missing execution inputs: modules, objectives"
+    ],
+    "section_registry_summary": [
+      {
+        "kind": "literature",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "references",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "architecture",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "modules",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "methodology",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "results",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "conclusion",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "title",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "problem_statement",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "objectives",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "proposed_approach",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      },
+      {
+        "kind": "research_gap",
+        "identification_status": "not_found",
+        "content_status": "not_checked"
+      }
+    ],
+    "agent1_result_has_scores_field": false,
+    "av_diagrams_detected": 0,
+    "ma_alignment_count": 0
+  }
+]

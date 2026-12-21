@@ -1,0 +1,33 @@
+# Directories and patterns the new-file scanner skips. One glob per line.
+# Paths are relative to the repository root. Separator is '/'.
+#
+# These are NOT protected — they are simply not scanned. Add anything that is
+# build output, cache, virtual environment or vendored dependency.
+
+.venv/**
+.venv312/**
+.venv314/**
+venv/**
+env/**
+node_modules/**
+__pycache__/**
+**/__pycache__/**
+.pytest_cache/**
+**/.pytest_cache/**
+.mypy_cache/**
+.ruff_cache/**
+.tox/**
+dist/**
+build/**
+backend/dist/**
+backend/build/**
+frontend/dist/**
+frontend/build/**
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/**
+.coverage
+coverage.xml
+htmlcov/**
+.git/**

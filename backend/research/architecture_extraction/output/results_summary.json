@@ -1,0 +1,225 @@
+[
+  {
+    "diagram_name": "01_simple_3component",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 3,
+      "containers": 0,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 1,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.75,
+      "connection_ratio": 0.0,
+      "quality_score": 0.355
+    },
+    "issues": [],
+    "assessment": "POOR"
+  },
+  {
+    "diagram_name": "02_three_layer",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 0,
+      "containers": 3,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 3,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.5,
+      "connection_ratio": 0.0,
+      "quality_score": 0.185
+    },
+    "issues": [
+      "No components detected",
+      "More unassociated OCR than components"
+    ],
+    "assessment": "VERY POOR"
+  },
+  {
+    "diagram_name": "03_complex_multiconnected",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 25,
+      "containers": 2,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 8,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.771,
+      "connection_ratio": 0.0,
+      "quality_score": 0.669
+    },
+    "issues": [],
+    "assessment": "FAIR"
+  },
+  {
+    "diagram_name": "04_crossing_connectors",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 0,
+      "containers": 2,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 1,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.667,
+      "connection_ratio": 0.0,
+      "quality_score": 0.262
+    },
+    "issues": [
+      "No components detected",
+      "More unassociated OCR than components"
+    ],
+    "assessment": "VERY POOR"
+  },
+  {
+    "diagram_name": "05_nested_containers",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 1,
+      "containers": 3,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 2,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.667,
+      "connection_ratio": 0.0,
+      "quality_score": 0.277
+    },
+    "issues": [
+      "More unassociated OCR than components"
+    ],
+    "assessment": "VERY POOR"
+  },
+  {
+    "diagram_name": "06_many_to_one",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 0,
+      "containers": 2,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 0,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 1.0,
+      "connection_ratio": 0.0,
+      "quality_score": 0.4
+    },
+    "issues": [
+      "No components detected"
+    ],
+    "assessment": "POOR"
+  },
+  {
+    "diagram_name": "07_one_to_many",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 0,
+      "containers": 2,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 0,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 1.0,
+      "connection_ratio": 0.0,
+      "quality_score": 0.4
+    },
+    "issues": [
+      "No components detected"
+    ],
+    "assessment": "POOR"
+  },
+  {
+    "diagram_name": "08_db_external_services",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 2,
+      "containers": 2,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 2,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.667,
+      "connection_ratio": 0.0,
+      "quality_score": 0.297
+    },
+    "issues": [],
+    "assessment": "VERY POOR"
+  },
+  {
+    "diagram_name": "09_poor_quality",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 2,
+      "containers": 0,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 4,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.333,
+      "connection_ratio": 0.0,
+      "quality_score": 0.153
+    },
+    "issues": [
+      "More unassociated OCR than components",
+      "Low association rate (<50%)"
+    ],
+    "assessment": "VERY POOR"
+  },
+  {
+    "diagram_name": "10_multipage_arch",
+    "status": "failed",
+    "error": "Failed to convert PDF: Unable to get page count. Is poppler installed and in PATH?"
+  },
+  {
+    "diagram_name": "Plain Complex",
+    "status": "success",
+    "pages": 1,
+    "statistics": {
+      "components": 1,
+      "containers": 1,
+      "connectors": 0,
+      "connections": 0,
+      "unassociated_ocr": 7,
+      "unassociated_shapes": 0
+    },
+    "metrics": {
+      "association_rate": 0.222,
+      "connection_ratio": 0.0,
+      "quality_score": 0.074
+    },
+    "issues": [
+      "More unassociated OCR than components",
+      "Low association rate (<50%)"
+    ],
+    "assessment": "VERY POOR"
+  }
+]

@@ -1,0 +1,40 @@
+# Glob patterns under which NO new files may appear without prior approval.
+# Lines starting with '#' are comments. Blank lines ignored.
+# Paths are relative to the repository root. Separator is '/'.
+#
+# For each matching file on disk, the guard checks that the path is listed in
+# ONE of:
+#   - scripts/_protected/paths_full.txt
+#   - scripts/_protected/paths_aad.txt
+#   - scripts/_protected/approved_new_files.txt
+# Otherwise it fails with UNEXPECTED_FILE_IN_PROTECTED_DIR.
+#
+# This is the "no sneaky file" check. It complements the per-file hash check.
+
+# Backend — existing agent implementation
+backend/app/services/**/*.py
+backend/app/services/**/*.pyi
+backend/app/agents/**/*.py
+backend/app/agents/**/*.pyi
+backend/app/api/**/*.py
+backend/app/schemas/**/*.py
+backend/app/core/**/*.py
+backend/app/utils/**/*.py
+
+# Backend — existing tests
+backend/tests/*.py
+backend/tests/fixtures/*.py
+backend/tests/fixtures/*.pdf
+
+# Backend — regression snapshots (committed baseline; additions need approval)
+backend/tests/snapshots/**/*.py
+backend/tests/snapshots/**/*.json
+
+# Guard self-protection
+scripts/_protected/*.txt
+scripts/_protected/*.md
+scripts/_protected/*.json
+scripts/_protected/*.sha256
+scripts/_protected/*.sig
+scripts/compute_protected_baseline.py
+scripts/guard_no_existing_service_edits.py

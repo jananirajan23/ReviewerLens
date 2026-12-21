@@ -1,0 +1,358 @@
+{
+  "diagram_name": "06_many_to_one_gt",
+  "extraction": {
+    "components": 7,
+    "labeled_components": 4,
+    "connections": 4
+  },
+  "evidence": {
+    "diagram": {
+      "page": 1,
+      "image_width": 900,
+      "image_height": 650
+    },
+    "components": [
+      {
+        "id": "C1",
+        "raw_text": "Service",
+        "normalized_text": "service",
+        "bbox": [
+          80,
+          60,
+          771,
+          461
+        ],
+        "center": [
+          465.5,
+          290.5
+        ],
+        "visual_region": {
+          "type": "container",
+          "bbox": [
+            80,
+            60,
+            851,
+            521
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C2",
+        "raw_text": "Shared",
+        "normalized_text": "shared",
+        "bbox": [
+          651,
+          271,
+          199,
+          59
+        ],
+        "center": [
+          750.5,
+          300.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            651,
+            271,
+            850,
+            330
+          ]
+        },
+        "ocr_confidence": 0.96,
+        "component_confidence": 0.96
+      },
+      {
+        "id": "C3",
+        "raw_text": "[sees]",
+        "normalized_text": "[sees]",
+        "bbox": [
+          81,
+          161,
+          199,
+          59
+        ],
+        "center": [
+          180.5,
+          190.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            81,
+            161,
+            280,
+            220
+          ]
+        },
+        "ocr_confidence": 0.39,
+        "component_confidence": 0.39
+      },
+      {
+        "id": "C4",
+        "raw_text": "[seven]",
+        "normalized_text": "[seven]",
+        "bbox": [
+          81,
+          61,
+          199,
+          59
+        ],
+        "center": [
+          180.5,
+          90.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            81,
+            61,
+            280,
+            120
+          ]
+        },
+        "ocr_confidence": 0.44,
+        "component_confidence": 0.44
+      },
+      {
+        "id": "C5",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          81,
+          461,
+          199,
+          59
+        ],
+        "center": [
+          180.5,
+          490.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            81,
+            461,
+            280,
+            520
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      },
+      {
+        "id": "C6",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          81,
+          361,
+          199,
+          59
+        ],
+        "center": [
+          180.5,
+          390.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            81,
+            361,
+            280,
+            420
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      },
+      {
+        "id": "C7",
+        "raw_text": null,
+        "normalized_text": null,
+        "bbox": [
+          81,
+          261,
+          199,
+          59
+        ],
+        "center": [
+          180.5,
+          290.5
+        ],
+        "visual_region": {
+          "type": "rectangle",
+          "bbox": [
+            81,
+            261,
+            280,
+            320
+          ]
+        },
+        "ocr_confidence": 0.0,
+        "component_confidence": 0.3
+      }
+    ],
+    "connections": [
+      {
+        "source": "C4",
+        "target": "C3",
+        "direction": "forward",
+        "confidence": 0.4,
+        "evidence_type": "spatial_proximity"
+      },
+      {
+        "source": "C3",
+        "target": "C7",
+        "direction": "forward",
+        "confidence": 0.4,
+        "evidence_type": "spatial_proximity"
+      },
+      {
+        "source": "C6",
+        "target": "C5",
+        "direction": "forward",
+        "confidence": 0.4,
+        "evidence_type": "spatial_proximity"
+      },
+      {
+        "source": "C7",
+        "target": "C6",
+        "direction": "forward",
+        "confidence": 0.4,
+        "evidence_type": "spatial_proximity"
+      }
+    ],
+    "extraction_summary": {
+      "total_components": 7,
+      "labeled_components": 4,
+      "unlabeled_components": 3,
+      "total_connections": 4,
+      "ocr_method": "enhanced_multi_strategy + region_based"
+    },
+    "evidence_quality": {
+      "ocr": 0.688,
+      "components": 0.571,
+      "connectivity": 0.4,
+      "overall": 0.595
+    },
+    "paper_architecture_description": "Our multi-platform architecture supports access from Mobile App, Web Client, Desktop App, IoT Device, and API Integration clients. All clients connect to the Central Server which handles authentication, business logic, and data management. The server provides a unified REST API ensuring consistent behavior across all platforms."
+  },
+  "verification": {
+    "component_analysis": {
+      "matched": [
+        {
+          "paper_component": "Central Server",
+          "diagram_component": "C1 (Service)",
+          "confidence": 0.92,
+          "reasoning": "The diagram label 'Service' (OCR confidence 0.96) plausibly corresponds to the paper's 'Central Server' which provides authentication, business logic and data management."
+        }
+      ],
+      "potentially_missing": [
+        {
+          "paper_component": "Mobile App",
+          "reasoning": "No diagram component with a clear label matching 'Mobile App' was detected; OCR confidence for unlabeled boxes is low, so the component may be present but not recognized."
+        },
+        {
+          "paper_component": "Web Client",
+          "reasoning": "No explicit label for 'Web Client' appears in the diagram evidence."
+        },
+        {
+          "paper_component": "Desktop App",
+          "reasoning": "No explicit label for 'Desktop App' appears in the diagram evidence."
+        },
+        {
+          "paper_component": "IoT Device",
+          "reasoning": "No explicit label for 'IoT Device' appears in the diagram evidence."
+        },
+        {
+          "paper_component": "API Integration client",
+          "reasoning": "No explicit label for 'API Integration' appears in the diagram evidence."
+        },
+        {
+          "paper_component": "REST API",
+          "reasoning": "The diagram does not contain a clearly labeled component that can be identified as a 'REST API'."
+        }
+      ],
+      "potentially_extra": [
+        {
+          "diagram_component": "C2 (Shared)",
+          "reasoning": "The label 'Shared' is not mentioned in the paper's architecture description."
+        },
+        {
+          "diagram_component": "C3 ([sees])",
+          "reasoning": "Low OCR confidence (0.39) and the text does not correspond to any paper component."
+        },
+        {
+          "diagram_component": "C4 ([seven])",
+          "reasoning": "Low OCR confidence (0.44) and the text does not correspond to any paper component."
+        },
+        {
+          "diagram_component": "C5 (unlabeled)",
+          "reasoning": "No label detected; not described in the paper."
+        },
+        {
+          "diagram_component": "C6 (unlabeled)",
+          "reasoning": "No label detected; not described in the paper."
+        },
+        {
+          "diagram_component": "C7 (unlabeled)",
+          "reasoning": "No label detected; not described in the paper."
+        }
+      ],
+      "uncertain": [
+        {
+          "component": "C3",
+          "reasoning": "OCR confidence 0.39; label '[sees]' is likely erroneous."
+        },
+        {
+          "component": "C4",
+          "reasoning": "OCR confidence 0.44; label '[seven]' is likely erroneous."
+        },
+        {
+          "component": "C5",
+          "reasoning": "No OCR text; component confidence only 0.3."
+        },
+        {
+          "component": "C6",
+          "reasoning": "No OCR text; component confidence only 0.3."
+        },
+        {
+          "component": "C7",
+          "reasoning": "No OCR text; component confidence only 0.3."
+        }
+      ]
+    },
+    "relationship_analysis": {
+      "matched": [],
+      "potential_mismatches": [
+        {
+          "description": "Diagram shows connections among unlabeled components (C4\u2192C3, C3\u2192C7, C6\u2192C5, C7\u2192C6) that are not described in the paper.",
+          "evidence": "connections list with confidence 0.4 each, based on spatial proximity."
+        }
+      ],
+      "uncertain": [
+        {
+          "relationship": "Clients \u2192 Central Server",
+          "reasoning": "Paper describes all client types connecting to the Central Server, but diagram provides no clear, high\u2011confidence connections from any client\u2011like component to C1 (Service). Detected connections are low\u2011confidence and involve unlabeled boxes."
+        }
+      ]
+    },
+    "evidence_quality_assessment": {
+      "component_evidence": 0.571,
+      "relationship_evidence": 0.4,
+      "overall": 0.595,
+      "notes": "Component detection is moderate (high OCR confidence for two labels, many unlabeled/low\u2011confidence boxes). Relationship detection is weak, relying only on spatial proximity with low confidence."
+    },
+    "verification": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "confidence": 0.45,
+      "reasoning": [
+        "Key components described in the paper (Mobile App, Web Client, Desktop App, IoT Device, API Integration, REST API) are not clearly present in the diagram evidence.",
+        "Detected relationships do not correspond to the paper's described client\u2011to\u2011server connections; only low\u2011confidence links among unlabeled boxes are present."
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "diagram_file": "06_many_to_one.png",
+  "diagram_description": "Multiple client components connecting to a single server",
+  
+  "expected_diagram_components": [
+    "Mobile App",
+    "Web Client",
+    "Desktop App",
+    "Central Server"
+  ],
+  
+  "expected_relationships": [
+    {
+      "source": "Mobile App",
+      "target": "Central Server",
+      "type": "forward"
+    },
+    {
+      "source": "Web Client",
+      "target": "Central Server",
+      "type": "forward"
+    },
+    {
+      "source": "Desktop App",
+      "target": "Central Server",
+      "type": "forward"
+    }
+  ],
+  
+  "paper_text": "Our multi-platform architecture supports access from Mobile App, Web Client, Desktop App, IoT Device, and API Integration clients. All clients connect to the Central Server which handles authentication, business logic, and data management. The server provides a unified REST API ensuring consistent behavior across all platforms.",
+  
+  "expected_paper_components": [
+    "Mobile App",
+    "Web Client",
+    "Desktop App",
+    "IoT Device",
+    "API Integration",
+    "Central Server"
+  ],
+  
+  "expected_verification_status": "POTENTIAL_INCONSISTENCY",
+  
+  "expected_findings": {
+    "missing_components": [],
+    "extra_components": [
+      "IoT Device",
+      "API Integration"
+    ],
+    "relationship_mismatches": [],
+    "naming_variations": []
+  },
+  
+  "evaluation_notes": "Extra component scenario - IoT Device and API Integration are mentioned in paper but not shown in diagram. This tests the system's ability to detect components described in paper but absent from diagram visualization."
+}

@@ -1,0 +1,2397 @@
+[
+  {
+    "test_case": "01_simple_3component_gt",
+    "diagram_file": "01_simple_3component.png",
+    "status": "success",
+    "pipeline_result": {
+      "diagram_name": "01_simple_3component_gt",
+      "extraction": {
+        "components": 3,
+        "labeled_components": 3,
+        "connections": 0
+      },
+      "evidence": {
+        "diagram": {
+          "page": 1,
+          "image_width": 900,
+          "image_height": 650
+        },
+        "components": [
+          {
+            "id": "C1",
+            "raw_text": "React",
+            "normalized_text": "react",
+            "bbox": [
+              81,
+              151,
+              179,
+              69
+            ],
+            "center": [
+              170.5,
+              185.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                81,
+                151,
+                260,
+                220
+              ]
+            },
+            "ocr_confidence": 0.97,
+            "component_confidence": 0.97
+          },
+          {
+            "id": "C2",
+            "raw_text": "FastAPl",
+            "normalized_text": "fastapi",
+            "bbox": [
+              381,
+              151,
+              179,
+              69
+            ],
+            "center": [
+              470.5,
+              185.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                381,
+                151,
+                560,
+                220
+              ]
+            },
+            "ocr_confidence": 0.69,
+            "component_confidence": 0.69
+          },
+          {
+            "id": "C3",
+            "raw_text": "a)",
+            "normalized_text": "a)",
+            "bbox": [
+              681,
+              213,
+              139,
+              27
+            ],
+            "center": [
+              750.5,
+              226.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                681,
+                213,
+                820,
+                240
+              ]
+            },
+            "ocr_confidence": 0.4,
+            "component_confidence": 0.4
+          }
+        ],
+        "connections": [],
+        "extraction_summary": {
+          "total_components": 3,
+          "labeled_components": 3,
+          "unlabeled_components": 0,
+          "total_connections": 0,
+          "ocr_method": "enhanced_multi_strategy + region_based"
+        },
+        "evidence_quality": {
+          "ocr": 0.687,
+          "components": 1.0,
+          "connectivity": 0.0,
+          "overall": 0.643
+        },
+        "paper_architecture_description": "The proposed web application architecture consists of three main components: the Frontend user interface, the API Server which handles business logic, and the Database for persistent storage. User requests flow from the Frontend to the API Server, which then queries the Database for data retrieval and storage operations."
+      },
+      "verification": {
+        "component_analysis": {
+          "matched": [
+            {
+              "paper_component": "Frontend user interface",
+              "diagram_component": "C1 (React)",
+              "confidence": 0.95,
+              "reasoning": "The diagram label \"React\" (OCR confidence 0.97) is a common frontend framework and matches the paper's Frontend UI component."
+            },
+            {
+              "paper_component": "API Server",
+              "diagram_component": "C2 (FastAPl)",
+              "confidence": 0.68,
+              "reasoning": "The label \"FastAPl\" is interpreted as \"FastAPI\" (OCR confidence 0.69), a Python web framework used for building APIs, aligning with the paper's API Server description."
+            }
+          ],
+          "potentially_missing": [
+            {
+              "paper_component": "Database",
+              "reasoning": "No diagram component with a label indicating persistent storage (e.g., \"Database\", \"SQL\", \"PostgreSQL\") was detected in the evidence."
+            }
+          ],
+          "potentially_extra": [
+            {
+              "diagram_component": "C3 (a))",
+              "reasoning": "The label \"a)\" has very low OCR confidence (0.4) and does not correspond to any component described in the paper; it may be a stray annotation rather than an architectural element."
+            }
+          ],
+          "uncertain": [
+            {
+              "component": "C2 (FastAPl)",
+              "reasoning": "OCR confidence is moderate (0.69); while the interpretation as \"FastAPI\" is plausible, the lower confidence introduces uncertainty."
+            },
+            {
+              "component": "C3 (a))",
+              "reasoning": "OCR confidence is low (0.4) and the text does not map to any known architectural component."
+            }
+          ]
+        },
+        "relationship_analysis": {
+          "matched": [],
+          "potential_mismatches": [
+            {
+              "description": "Paper describes a flow Frontend \u2192 API Server \u2192 Database, but no connections were detected in the diagram evidence.",
+              "evidence": "connections array is empty; relationship evidence quality is 0.0."
+            }
+          ],
+          "uncertain": [
+            {
+              "relationship": "Frontend \u2192 API Server",
+              "reasoning": "Both components are present (React and FastAPI) but the diagram provides no visual arrows or lines; therefore the existence of this relationship cannot be confirmed."
+            },
+            {
+              "relationship": "API Server \u2192 Database",
+              "reasoning": "Database component is missing and no connections are shown, leaving this relationship uncertain."
+            }
+          ]
+        },
+        "evidence_quality_assessment": {
+          "component_evidence": 1.0,
+          "relationship_evidence": 0.0,
+          "overall": 0.643,
+          "notes": "Component detection is high quality, but connectivity extraction failed (no connections detected)."
+        },
+        "verification": {
+          "status": "POTENTIAL_INCONSISTENCY",
+          "confidence": 0.62,
+          "reasoning": [
+            "The diagram includes components that map to Frontend and API Server, but lacks any evidence of a Database component required by the paper.",
+            "No connections are detected, so the described data flow cannot be verified; this creates a potential inconsistency rather than a definitive one due to insufficient connectivity evidence."
+          ]
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "01_simple_3component.png",
+      "diagram_description": "Simple 3-component architecture with linear flow",
+      "expected_diagram_components": [
+        "Frontend",
+        "API Server",
+        "Database"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Frontend",
+          "target": "API Server",
+          "type": "forward"
+        },
+        {
+          "source": "API Server",
+          "target": "Database",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "The proposed web application architecture consists of three main components: the Frontend user interface, the API Server which handles business logic, and the Database for persistent storage. User requests flow from the Frontend to the API Server, which then queries the Database for data retrieval and storage operations.",
+      "expected_paper_components": [
+        "Frontend user interface",
+        "API Server",
+        "Database"
+      ],
+      "expected_verification_status": "CONSISTENT",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": [
+          {
+            "diagram": "Frontend",
+            "paper": "Frontend user interface"
+          }
+        ]
+      },
+      "evaluation_notes": "This is a consistent case. All components match. The only variation is 'Frontend' vs 'Frontend user interface' which should be matched via normalization."
+    },
+    "evaluation": {
+      "extraction": {
+        "components_detected": 3,
+        "labeled_components": 3,
+        "connections_detected": 0,
+        "component_precision": 0.0,
+        "component_recall": 0.0,
+        "component_f1": 0,
+        "detected_labels": [
+          "react",
+          "a)",
+          "fastapi"
+        ],
+        "expected_labels": [
+          "database",
+          "frontend",
+          "api server"
+        ]
+      },
+      "verification": {
+        "expected_status": "CONSISTENT",
+        "actual_status": "POTENTIAL_INCONSISTENCY",
+        "correct": false,
+        "confidence": 0.62
+      },
+      "evidence_quality": {
+        "ocr": 0.687,
+        "components": 1.0,
+        "connectivity": 0.0,
+        "overall": 0.643
+      }
+    }
+  },
+  {
+    "test_case": "02_three_layer_gt",
+    "diagram_file": "02_three_layer.png",
+    "status": "success",
+    "pipeline_result": {
+      "diagram_name": "02_three_layer_gt",
+      "extraction": {
+        "components": 15,
+        "labeled_components": 15,
+        "connections": 1
+      },
+      "evidence": {
+        "diagram": {
+          "page": 1,
+          "image_width": 900,
+          "image_height": 650
+        },
+        "components": [
+          {
+            "id": "C1",
+            "raw_text": "Presentation",
+            "normalized_text": "presentation",
+            "bbox": [
+              30,
+              60,
+              841,
+              171
+            ],
+            "center": [
+              450.5,
+              145.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                30,
+                60,
+                871,
+                231
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C2",
+            "raw_text": "Layer",
+            "normalized_text": "layer",
+            "bbox": [
+              30,
+              460,
+              841,
+              171
+            ],
+            "center": [
+              450.5,
+              545.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                30,
+                460,
+                871,
+                631
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C3",
+            "raw_text": "Web",
+            "normalized_text": "web",
+            "bbox": [
+              60,
+              110,
+              181,
+              81
+            ],
+            "center": [
+              150.5,
+              150.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                60,
+                110,
+                241,
+                191
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C4",
+            "raw_text": "UI",
+            "normalized_text": "ui",
+            "bbox": [
+              61,
+              111,
+              179,
+              79
+            ],
+            "center": [
+              150.5,
+              150.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                61,
+                111,
+                240,
+                190
+              ]
+            },
+            "ocr_confidence": 0.94,
+            "component_confidence": 0.94
+          },
+          {
+            "id": "C5",
+            "raw_text": "Mobile",
+            "normalized_text": "mobile",
+            "bbox": [
+              460,
+              110,
+              181,
+              81
+            ],
+            "center": [
+              550.5,
+              150.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                460,
+                110,
+                641,
+                191
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C6",
+            "raw_text": "App",
+            "normalized_text": "app",
+            "bbox": [
+              461,
+              111,
+              179,
+              79
+            ],
+            "center": [
+              550.5,
+              150.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                461,
+                111,
+                640,
+                190
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C7",
+            "raw_text": "Business",
+            "normalized_text": "business",
+            "bbox": [
+              30,
+              260,
+              841,
+              171
+            ],
+            "center": [
+              450.5,
+              345.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                30,
+                260,
+                871,
+                431
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C8",
+            "raw_text": "Auth",
+            "normalized_text": "auth",
+            "bbox": [
+              60,
+              310,
+              181,
+              81
+            ],
+            "center": [
+              150.5,
+              350.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                60,
+                310,
+                241,
+                391
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C9",
+            "raw_text": "Service",
+            "normalized_text": "service",
+            "bbox": [
+              61,
+              311,
+              179,
+              79
+            ],
+            "center": [
+              150.5,
+              350.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                61,
+                311,
+                240,
+                390
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C10",
+            "raw_text": "Order",
+            "normalized_text": "order",
+            "bbox": [
+              327,
+              310,
+              181,
+              81
+            ],
+            "center": [
+              417.5,
+              350.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                327,
+                310,
+                508,
+                391
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C11",
+            "raw_text": "Notification",
+            "normalized_text": "notification",
+            "bbox": [
+              593,
+              310,
+              181,
+              81
+            ],
+            "center": [
+              683.5,
+              350.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                593,
+                310,
+                774,
+                391
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C12",
+            "raw_text": "Users",
+            "normalized_text": "users",
+            "bbox": [
+              61,
+              563,
+              179,
+              27
+            ],
+            "center": [
+              150.5,
+              576.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                61,
+                563,
+                240,
+                590
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.576
+          },
+          {
+            "id": "C13",
+            "raw_text": "DB",
+            "normalized_text": "db",
+            "bbox": [
+              461,
+              563,
+              179,
+              27
+            ],
+            "center": [
+              550.5,
+              576.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                461,
+                563,
+                640,
+                590
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.576
+          },
+          {
+            "id": "C14",
+            "raw_text": "==",
+            "normalized_text": "==",
+            "bbox": [
+              328,
+              311,
+              179,
+              79
+            ],
+            "center": [
+              417.5,
+              350.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                328,
+                311,
+                507,
+                390
+              ]
+            },
+            "ocr_confidence": 0.33,
+            "component_confidence": 0.33
+          },
+          {
+            "id": "C15",
+            "raw_text": "[se]",
+            "normalized_text": "[se]",
+            "bbox": [
+              594,
+              311,
+              179,
+              79
+            ],
+            "center": [
+              683.5,
+              350.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                594,
+                311,
+                773,
+                390
+              ]
+            },
+            "ocr_confidence": 0.34,
+            "component_confidence": 0.34
+          }
+        ],
+        "connections": [
+          {
+            "source": "C10",
+            "target": "C7",
+            "direction": "forward",
+            "confidence": 0.7,
+            "evidence_type": "line_detected"
+          }
+        ],
+        "extraction_summary": {
+          "total_components": 15,
+          "labeled_components": 15,
+          "unlabeled_components": 0,
+          "total_connections": 1,
+          "ocr_method": "enhanced_multi_strategy + region_based"
+        },
+        "evidence_quality": {
+          "ocr": 0.875,
+          "components": 1.0,
+          "connectivity": 0.7,
+          "overall": 0.878
+        },
+        "paper_architecture_description": "Our system implements a standard three-tier architecture pattern. The Presentation Layer handles user interactions through the Web UI component. The Business Logic Layer contains the Service Layer which processes all application logic. Finally, the Data Access Layer manages Database operations and query optimization. Each layer communicates only with its adjacent layer to maintain separation of concerns."
+      },
+      "verification": {
+        "component_analysis": {
+          "matched": [
+            {
+              "paper_component": "Presentation Layer",
+              "diagram_component": "C1 (Presentation) + C2 (Layer)",
+              "confidence": 0.96,
+              "reasoning": "Both components have high OCR confidence (0.96) and together form the phrase 'Presentation Layer' as described in the paper."
+            },
+            {
+              "paper_component": "Web UI",
+              "diagram_component": "C3 (Web) + C4 (UI)",
+              "confidence": 0.96,
+              "reasoning": "C3 and C4 are adjacent, both high confidence (0.96), and together read 'Web UI', matching the paper's Web UI component."
+            },
+            {
+              "paper_component": "Business Logic Layer",
+              "diagram_component": "C7 (Business)",
+              "confidence": 0.96,
+              "reasoning": "C7 is labeled 'Business' with high confidence and aligns with the Business Logic Layer mentioned in the paper."
+            },
+            {
+              "paper_component": "Service Layer",
+              "diagram_component": "C9 (Service)",
+              "confidence": 0.96,
+              "reasoning": "C9 is labeled 'Service' with high OCR confidence, directly matching the Service Layer described in the paper."
+            },
+            {
+              "paper_component": "Database",
+              "diagram_component": "C13 (DB)",
+              "confidence": 0.96,
+              "reasoning": "C13 is labeled 'DB' (abbreviation for Database) with high confidence, matching the paper's Database component."
+            }
+          ],
+          "potentially_missing": [
+            {
+              "paper_component": "Data Access Layer",
+              "reasoning": "No diagram component explicitly labeled 'Data Access Layer' or a clear synonym was detected; however, the presence of a Database (C13) suggests the layer might be implicit."
+            }
+          ],
+          "potentially_extra": [
+            {
+              "diagram_component": "C5 (Mobile)",
+              "reasoning": "The paper does not mention a Mobile component; it appears only in the diagram."
+            },
+            {
+              "diagram_component": "C6 (App)",
+              "reasoning": "The paper does not mention an App component; it appears only in the diagram."
+            },
+            {
+              "diagram_component": "C8 (Auth)",
+              "reasoning": "Authentication is not referenced in the paper's architecture description."
+            },
+            {
+              "diagram_component": "C10 (Order)",
+              "reasoning": "The paper does not describe an Order component."
+            },
+            {
+              "diagram_component": "C11 (Notification)",
+              "reasoning": "The paper does not describe a Notification component."
+            },
+            {
+              "diagram_component": "C12 (Users)",
+              "reasoning": "The paper does not mention a Users component."
+            }
+          ],
+          "uncertain": [
+            {
+              "component": "C14 (==)",
+              "reasoning": "OCR confidence is low (0.33); the label is ambiguous and may be a spurious detection."
+            },
+            {
+              "component": "C15 ([se])",
+              "reasoning": "OCR confidence is low (0.34); the text is unclear and likely not a meaningful component."
+            },
+            {
+              "component": "C2 (Layer)",
+              "reasoning": "While high OCR confidence, it is a generic term that could belong to multiple layers; its standalone presence creates ambiguity."
+            }
+          ]
+        },
+        "relationship_analysis": {
+          "matched": [],
+          "potential_mismatches": [
+            {
+              "description": "Detected connection Order \u2192 Business (C10 \u2192 C7) is not described in the paper; the paper only specifies adjacency between Presentation, Business Logic, and Data Access layers.",
+              "evidence": "connection source C10 target C7 confidence 0.7 (line_detected)"
+            },
+            {
+              "description": "Expected adjacency connections (Presentation \u2194 Business Logic, Business Logic \u2194 Data Access) are not observed in the diagram evidence.",
+              "evidence": "Only one connection detected (C10 \u2192 C7); no lines linking Presentation or Data Access components."
+            }
+          ],
+          "uncertain": [
+            {
+              "relationship": "Potential internal relationships such as Web UI \u2192 Service Layer or Service Layer \u2192 Database",
+              "reasoning": "No explicit connections were detected; absence of lines does not prove lack of relationships due to possible detection limitations."
+            }
+          ]
+        },
+        "evidence_quality_assessment": {
+          "component_evidence": 0.875,
+          "relationship_evidence": 0.7,
+          "overall": 0.878,
+          "notes": "Component extraction is high quality, but connectivity extraction is moderate; low\u2011confidence OCR detections further reduce certainty for some diagram elements."
+        },
+        "verification": {
+          "status": "POTENTIAL_INCONSISTENCY",
+          "confidence": 0.62,
+          "reasoning": [
+            "Most major components from the paper (Presentation Layer, Web UI, Business Logic Layer, Service Layer, Database) are present in the diagram with high confidence.",
+            "The Data Access Layer is not explicitly labeled, and expected adjacency connections between layers are missing; instead an unrelated Order \u2192 Business connection is present, indicating possible inconsistency."
+          ]
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "02_three_layer.png",
+      "diagram_description": "Three-tier architecture with presentation, business logic, and data layers",
+      "expected_diagram_components": [
+        "Presentation Layer",
+        "Business Logic Layer",
+        "Data Access Layer",
+        "Web UI",
+        "Service Layer",
+        "Database"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Web UI",
+          "target": "Presentation Layer",
+          "type": "containment"
+        },
+        {
+          "source": "Service Layer",
+          "target": "Business Logic Layer",
+          "type": "containment"
+        },
+        {
+          "source": "Database",
+          "target": "Data Access Layer",
+          "type": "containment"
+        },
+        {
+          "source": "Presentation Layer",
+          "target": "Business Logic Layer",
+          "type": "forward"
+        },
+        {
+          "source": "Business Logic Layer",
+          "target": "Data Access Layer",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "Our system implements a standard three-tier architecture pattern. The Presentation Layer handles user interactions through the Web UI component. The Business Logic Layer contains the Service Layer which processes all application logic. Finally, the Data Access Layer manages Database operations and query optimization. Each layer communicates only with its adjacent layer to maintain separation of concerns.",
+      "expected_paper_components": [
+        "Presentation Layer",
+        "Web UI",
+        "Business Logic Layer",
+        "Service Layer",
+        "Data Access Layer",
+        "Database"
+      ],
+      "expected_verification_status": "CONSISTENT",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": []
+      },
+      "evaluation_notes": "Complex multi-component case with nested structure. All 6 components should be detected in both diagram and paper. Tests ability to handle layered architectures and containment relationships."
+    },
+    "evaluation": {
+      "extraction": {
+        "components_detected": 15,
+        "labeled_components": 15,
+        "connections_detected": 1,
+        "component_precision": 0.0,
+        "component_recall": 0.0,
+        "component_f1": 0,
+        "detected_labels": [
+          "layer",
+          "[se]",
+          "mobile",
+          "service",
+          "==",
+          "web",
+          "presentation",
+          "business",
+          "order",
+          "app",
+          "users",
+          "db",
+          "ui",
+          "auth",
+          "notification"
+        ],
+        "expected_labels": [
+          "web ui",
+          "data access layer",
+          "service layer",
+          "business logic layer",
+          "database",
+          "presentation layer"
+        ]
+      },
+      "verification": {
+        "expected_status": "CONSISTENT",
+        "actual_status": "POTENTIAL_INCONSISTENCY",
+        "correct": false,
+        "confidence": 0.62
+      },
+      "evidence_quality": {
+        "ocr": 0.875,
+        "components": 1.0,
+        "connectivity": 0.7,
+        "overall": 0.878
+      }
+    }
+  },
+  {
+    "test_case": "03_complex_multiconnected_gt",
+    "diagram_file": "03_complex_multiconnected.png",
+    "status": "success",
+    "pipeline_result": {
+      "diagram_name": "03_complex_multiconnected_gt",
+      "extraction": {
+        "components": 23,
+        "labeled_components": 17,
+        "connections": 2
+      },
+      "evidence": {
+        "diagram": {
+          "page": 1,
+          "image_width": 1100,
+          "image_height": 800
+        },
+        "components": [
+          {
+            "id": "C1",
+            "raw_text": "Queue",
+            "normalized_text": "queue",
+            "bbox": [
+              986,
+              261,
+              84,
+              79
+            ],
+            "center": [
+              1028.0,
+              300.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                986,
+                261,
+                1070,
+                340
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C2",
+            "raw_text": "Web",
+            "normalized_text": "web",
+            "bbox": [
+              61,
+              601,
+              169,
+              79
+            ],
+            "center": [
+              145.5,
+              640.5
+            ],
+            "visual_region": {
+              "type": "ellipse",
+              "bbox": [
+                61,
+                601,
+                230,
+                680
+              ]
+            },
+            "ocr_confidence": 0.93,
+            "component_confidence": 0.93
+          },
+          {
+            "id": "C3",
+            "raw_text": "rH",
+            "normalized_text": "rh",
+            "bbox": [
+              271,
+              641,
+              169,
+              39
+            ],
+            "center": [
+              355.5,
+              660.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                271,
+                641,
+                440,
+                680
+              ]
+            },
+            "ocr_confidence": 0.41,
+            "component_confidence": 0.41
+          },
+          {
+            "id": "C4",
+            "raw_text": "fh",
+            "normalized_text": "fh",
+            "bbox": [
+              271,
+              601,
+              169,
+              39
+            ],
+            "center": [
+              355.5,
+              620.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                271,
+                601,
+                440,
+                640
+              ]
+            },
+            "ocr_confidence": 0.46,
+            "component_confidence": 0.414
+          },
+          {
+            "id": "C5",
+            "raw_text": "Uset",
+            "normalized_text": "uset",
+            "bbox": [
+              61,
+              483,
+              169,
+              27
+            ],
+            "center": [
+              145.5,
+              496.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                61,
+                483,
+                230,
+                510
+              ]
+            },
+            "ocr_confidence": 0.71,
+            "component_confidence": 0.414
+          },
+          {
+            "id": "C6",
+            "raw_text": "DB",
+            "normalized_text": "db",
+            "bbox": [
+              271,
+              483,
+              169,
+              27
+            ],
+            "center": [
+              355.5,
+              496.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                271,
+                483,
+                440,
+                510
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.576
+          },
+          {
+            "id": "C7",
+            "raw_text": "ory",
+            "normalized_text": "ory",
+            "bbox": [
+              403,
+              349,
+              514,
+              292
+            ],
+            "center": [
+              660.0,
+              495.0
+            ],
+            "visual_region": {
+              "type": "container",
+              "bbox": [
+                403,
+                349,
+                917,
+                641
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C8",
+            "raw_text": "(|",
+            "normalized_text": "(|",
+            "bbox": [
+              481,
+              91,
+              169,
+              40
+            ],
+            "center": [
+              565.5,
+              111.0
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                481,
+                91,
+                650,
+                131
+              ]
+            },
+            "ocr_confidence": 0.5,
+            "component_confidence": 0.5
+          },
+          {
+            "id": "C9",
+            "raw_text": "XK)",
+            "normalized_text": "xk)",
+            "bbox": [
+              535,
+              601,
+              115,
+              39
+            ],
+            "center": [
+              592.5,
+              620.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                535,
+                601,
+                650,
+                640
+              ]
+            },
+            "ocr_confidence": 0.32,
+            "component_confidence": 0.32
+          },
+          {
+            "id": "C10",
+            "raw_text": "ex",
+            "normalized_text": "ex",
+            "bbox": [
+              481,
+              483,
+              169,
+              27
+            ],
+            "center": [
+              565.5,
+              496.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                481,
+                483,
+                650,
+                510
+              ]
+            },
+            "ocr_confidence": 0.59,
+            "component_confidence": 0.59
+          },
+          {
+            "id": "C11",
+            "raw_text": "Zs",
+            "normalized_text": "zs",
+            "bbox": [
+              519,
+              301,
+              131,
+              39
+            ],
+            "center": [
+              584.5,
+              320.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                519,
+                301,
+                650,
+                340
+              ]
+            },
+            "ocr_confidence": 0.45,
+            "component_confidence": 0.45
+          },
+          {
+            "id": "C12",
+            "raw_text": "Lh",
+            "normalized_text": "lh",
+            "bbox": [
+              229,
+              269,
+              75,
+              89
+            ],
+            "center": [
+              266.5,
+              313.5
+            ],
+            "visual_region": {
+              "type": "ellipse",
+              "bbox": [
+                229,
+                269,
+                304,
+                358
+              ]
+            },
+            "ocr_confidence": 0.64,
+            "component_confidence": 0.64
+          },
+          {
+            "id": "C13",
+            "raw_text": "LX",
+            "normalized_text": "lx",
+            "bbox": [
+              271,
+              261,
+              113,
+              73
+            ],
+            "center": [
+              327.5,
+              297.5
+            ],
+            "visual_region": {
+              "type": "ellipse",
+              "bbox": [
+                271,
+                261,
+                384,
+                334
+              ]
+            },
+            "ocr_confidence": 0.57,
+            "component_confidence": 0.456
+          },
+          {
+            "id": "C14",
+            "raw_text": "Ped",
+            "normalized_text": "ped",
+            "bbox": [
+              692,
+              261,
+              168,
+              39
+            ],
+            "center": [
+              776.0,
+              280.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                692,
+                261,
+                860,
+                300
+              ]
+            },
+            "ocr_confidence": 0.55,
+            "component_confidence": 0.55
+          },
+          {
+            "id": "C15",
+            "raw_text": "Kaye",
+            "normalized_text": "kaye",
+            "bbox": [
+              314,
+              300,
+              126,
+              40
+            ],
+            "center": [
+              377.0,
+              320.0
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                314,
+                300,
+                440,
+                340
+              ]
+            },
+            "ocr_confidence": 0.33,
+            "component_confidence": 0.302
+          },
+          {
+            "id": "C16",
+            "raw_text": "[4",
+            "normalized_text": "[4",
+            "bbox": [
+              650,
+              131,
+              41,
+              33
+            ],
+            "center": [
+              670.5,
+              147.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                650,
+                131,
+                691,
+                164
+              ]
+            },
+            "ocr_confidence": 0.73,
+            "component_confidence": 0.73
+          },
+          {
+            "id": "C17",
+            "raw_text": "Z|",
+            "normalized_text": "z|",
+            "bbox": [
+              519,
+              131,
+              131,
+              39
+            ],
+            "center": [
+              584.5,
+              150.5
+            ],
+            "visual_region": {
+              "type": "rounded_rectangle",
+              "bbox": [
+                519,
+                131,
+                650,
+                170
+              ]
+            },
+            "ocr_confidence": 0.44,
+            "component_confidence": 0.44
+          },
+          {
+            "id": "C18",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              691,
+              641,
+              169,
+              39
+            ],
+            "center": [
+              775.5,
+              660.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                691,
+                641,
+                860,
+                680
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          },
+          {
+            "id": "C19",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              481,
+              641,
+              169,
+              39
+            ],
+            "center": [
+              565.5,
+              660.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                481,
+                641,
+                650,
+                680
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          },
+          {
+            "id": "C20",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              691,
+              601,
+              169,
+              40
+            ],
+            "center": [
+              775.5,
+              621.0
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                691,
+                601,
+                860,
+                641
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          },
+          {
+            "id": "C21",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              691,
+              300,
+              169,
+              40
+            ],
+            "center": [
+              775.5,
+              320.0
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                691,
+                300,
+                860,
+                340
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          },
+          {
+            "id": "C22",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              691,
+              91,
+              169,
+              40
+            ],
+            "center": [
+              775.5,
+              111.0
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                691,
+                91,
+                860,
+                131
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          },
+          {
+            "id": "C23",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              271,
+              91,
+              169,
+              40
+            ],
+            "center": [
+              355.5,
+              111.0
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                271,
+                91,
+                440,
+                131
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          }
+        ],
+        "connections": [
+          {
+            "source": "C6",
+            "target": "C22",
+            "direction": "forward",
+            "confidence": 0.7,
+            "evidence_type": "line_detected"
+          },
+          {
+            "source": "C5",
+            "target": "C8",
+            "direction": "forward",
+            "confidence": 0.7,
+            "evidence_type": "line_detected"
+          }
+        ],
+        "extraction_summary": {
+          "total_components": 23,
+          "labeled_components": 17,
+          "unlabeled_components": 6,
+          "total_connections": 2,
+          "ocr_method": "enhanced_multi_strategy + region_based"
+        },
+        "evidence_quality": {
+          "ocr": 0.618,
+          "components": 0.739,
+          "connectivity": 0.7,
+          "overall": 0.671
+        },
+        "paper_architecture_description": "The distributed system architecture consists of a User Interface that communicates with an API Gateway. The gateway authenticates requests via the Authentication Service and routes them to a Message Queue for asynchronous processing. Worker Service instances consume messages from the queue and persist data to the Primary Database. A Cache Layer is employed by the gateway to reduce database load."
+      },
+      "verification": {
+        "component_analysis": {
+          "matched": [],
+          "potentially_missing": [],
+          "potentially_extra": [],
+          "uncertain": []
+        },
+        "relationship_analysis": {
+          "matched": [],
+          "potential_mismatches": [],
+          "uncertain": []
+        },
+        "evidence_quality_assessment": {
+          "component_evidence": 0.0,
+          "relationship_evidence": 0.0,
+          "overall": 0.0,
+          "notes": "LLM verification failed: Unterminated string starting at: line 98 column 22 (char 3651)"
+        },
+        "verification": {
+          "status": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "reasoning": [
+            "LLM verification failed",
+            "Unterminated string starting at: line 98 column 22 (char 3651)"
+          ]
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "03_complex_multiconnected.png",
+      "diagram_description": "Complex architecture with multiple interconnected components",
+      "expected_diagram_components": [
+        "User Interface",
+        "Authentication Service",
+        "API Gateway",
+        "Message Queue",
+        "Worker Service",
+        "Cache Layer",
+        "Primary Database",
+        "Analytics Engine"
+      ],
+      "expected_relationships": [
+        {
+          "source": "User Interface",
+          "target": "API Gateway",
+          "type": "forward"
+        },
+        {
+          "source": "API Gateway",
+          "target": "Authentication Service",
+          "type": "bidirectional"
+        },
+        {
+          "source": "API Gateway",
+          "target": "Message Queue",
+          "type": "forward"
+        },
+        {
+          "source": "Message Queue",
+          "target": "Worker Service",
+          "type": "forward"
+        },
+        {
+          "source": "API Gateway",
+          "target": "Cache Layer",
+          "type": "bidirectional"
+        },
+        {
+          "source": "Worker Service",
+          "target": "Primary Database",
+          "type": "bidirectional"
+        }
+      ],
+      "paper_text": "The distributed system architecture consists of a User Interface that communicates with an API Gateway. The gateway authenticates requests via the Authentication Service and routes them to a Message Queue for asynchronous processing. Worker Service instances consume messages from the queue and persist data to the Primary Database. A Cache Layer is employed by the gateway to reduce database load.",
+      "expected_paper_components": [
+        "User Interface",
+        "API Gateway",
+        "Authentication Service",
+        "Message Queue",
+        "Worker Service",
+        "Primary Database",
+        "Cache Layer"
+      ],
+      "expected_verification_status": "POTENTIAL_INCONSISTENCY",
+      "expected_findings": {
+        "missing_components": [
+          "Analytics Engine"
+        ],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": []
+      },
+      "evaluation_notes": "Missing component scenario - Analytics Engine appears in diagram but not in paper text. This tests the system's ability to detect components present in diagram but absent from paper description."
+    },
+    "evaluation": {
+      "extraction": {
+        "components_detected": 23,
+        "labeled_components": 17,
+        "connections_detected": 2,
+        "component_precision": 0.0,
+        "component_recall": 0.0,
+        "component_f1": 0,
+        "detected_labels": [
+          "z|",
+          "rh",
+          "lx",
+          "kaye",
+          "(|",
+          "zs",
+          "queue",
+          "web",
+          "lh",
+          "xk)",
+          "ped",
+          "fh",
+          "[4",
+          "db",
+          "uset",
+          "ex",
+          "ory"
+        ],
+        "expected_labels": [
+          "message queue",
+          "cache layer",
+          "analytics engine",
+          "api gateway",
+          "worker service",
+          "primary database",
+          "user interface",
+          "authentication service"
+        ]
+      },
+      "verification": {
+        "expected_status": "POTENTIAL_INCONSISTENCY",
+        "actual_status": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "confidence": 0.0
+      },
+      "evidence_quality": {
+        "ocr": 0.618,
+        "components": 0.739,
+        "connectivity": 0.7,
+        "overall": 0.671
+      }
+    }
+  },
+  {
+    "test_case": "06_many_to_one_gt",
+    "diagram_file": "06_many_to_one.png",
+    "status": "success",
+    "pipeline_result": {
+      "diagram_name": "06_many_to_one_gt",
+      "extraction": {
+        "components": 7,
+        "labeled_components": 4,
+        "connections": 4
+      },
+      "evidence": {
+        "diagram": {
+          "page": 1,
+          "image_width": 900,
+          "image_height": 650
+        },
+        "components": [
+          {
+            "id": "C1",
+            "raw_text": "Service",
+            "normalized_text": "service",
+            "bbox": [
+              80,
+              60,
+              771,
+              461
+            ],
+            "center": [
+              465.5,
+              290.5
+            ],
+            "visual_region": {
+              "type": "container",
+              "bbox": [
+                80,
+                60,
+                851,
+                521
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C2",
+            "raw_text": "Shared",
+            "normalized_text": "shared",
+            "bbox": [
+              651,
+              271,
+              199,
+              59
+            ],
+            "center": [
+              750.5,
+              300.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                651,
+                271,
+                850,
+                330
+              ]
+            },
+            "ocr_confidence": 0.96,
+            "component_confidence": 0.96
+          },
+          {
+            "id": "C3",
+            "raw_text": "[sees]",
+            "normalized_text": "[sees]",
+            "bbox": [
+              81,
+              161,
+              199,
+              59
+            ],
+            "center": [
+              180.5,
+              190.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                81,
+                161,
+                280,
+                220
+              ]
+            },
+            "ocr_confidence": 0.39,
+            "component_confidence": 0.39
+          },
+          {
+            "id": "C4",
+            "raw_text": "[seven]",
+            "normalized_text": "[seven]",
+            "bbox": [
+              81,
+              61,
+              199,
+              59
+            ],
+            "center": [
+              180.5,
+              90.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                81,
+                61,
+                280,
+                120
+              ]
+            },
+            "ocr_confidence": 0.44,
+            "component_confidence": 0.44
+          },
+          {
+            "id": "C5",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              81,
+              461,
+              199,
+              59
+            ],
+            "center": [
+              180.5,
+              490.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                81,
+                461,
+                280,
+                520
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          },
+          {
+            "id": "C6",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              81,
+              361,
+              199,
+              59
+            ],
+            "center": [
+              180.5,
+              390.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                81,
+                361,
+                280,
+                420
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          },
+          {
+            "id": "C7",
+            "raw_text": null,
+            "normalized_text": null,
+            "bbox": [
+              81,
+              261,
+              199,
+              59
+            ],
+            "center": [
+              180.5,
+              290.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                81,
+                261,
+                280,
+                320
+              ]
+            },
+            "ocr_confidence": 0.0,
+            "component_confidence": 0.3
+          }
+        ],
+        "connections": [
+          {
+            "source": "C4",
+            "target": "C3",
+            "direction": "forward",
+            "confidence": 0.4,
+            "evidence_type": "spatial_proximity"
+          },
+          {
+            "source": "C3",
+            "target": "C7",
+            "direction": "forward",
+            "confidence": 0.4,
+            "evidence_type": "spatial_proximity"
+          },
+          {
+            "source": "C6",
+            "target": "C5",
+            "direction": "forward",
+            "confidence": 0.4,
+            "evidence_type": "spatial_proximity"
+          },
+          {
+            "source": "C7",
+            "target": "C6",
+            "direction": "forward",
+            "confidence": 0.4,
+            "evidence_type": "spatial_proximity"
+          }
+        ],
+        "extraction_summary": {
+          "total_components": 7,
+          "labeled_components": 4,
+          "unlabeled_components": 3,
+          "total_connections": 4,
+          "ocr_method": "enhanced_multi_strategy + region_based"
+        },
+        "evidence_quality": {
+          "ocr": 0.688,
+          "components": 0.571,
+          "connectivity": 0.4,
+          "overall": 0.595
+        },
+        "paper_architecture_description": "Our multi-platform architecture supports access from Mobile App, Web Client, Desktop App, IoT Device, and API Integration clients. All clients connect to the Central Server which handles authentication, business logic, and data management. The server provides a unified REST API ensuring consistent behavior across all platforms."
+      },
+      "verification": {
+        "component_analysis": {
+          "matched": [
+            {
+              "paper_component": "Central Server",
+              "diagram_component": "C1 (Service)",
+              "confidence": 0.92,
+              "reasoning": "The diagram label 'Service' (OCR confidence 0.96) plausibly corresponds to the paper's 'Central Server' which provides authentication, business logic and data management."
+            }
+          ],
+          "potentially_missing": [
+            {
+              "paper_component": "Mobile App",
+              "reasoning": "No diagram component with a clear label matching 'Mobile App' was detected; OCR confidence for unlabeled boxes is low, so the component may be present but not recognized."
+            },
+            {
+              "paper_component": "Web Client",
+              "reasoning": "No explicit label for 'Web Client' appears in the diagram evidence."
+            },
+            {
+              "paper_component": "Desktop App",
+              "reasoning": "No explicit label for 'Desktop App' appears in the diagram evidence."
+            },
+            {
+              "paper_component": "IoT Device",
+              "reasoning": "No explicit label for 'IoT Device' appears in the diagram evidence."
+            },
+            {
+              "paper_component": "API Integration client",
+              "reasoning": "No explicit label for 'API Integration' appears in the diagram evidence."
+            },
+            {
+              "paper_component": "REST API",
+              "reasoning": "The diagram does not contain a clearly labeled component that can be identified as a 'REST API'."
+            }
+          ],
+          "potentially_extra": [
+            {
+              "diagram_component": "C2 (Shared)",
+              "reasoning": "The label 'Shared' is not mentioned in the paper's architecture description."
+            },
+            {
+              "diagram_component": "C3 ([sees])",
+              "reasoning": "Low OCR confidence (0.39) and the text does not correspond to any paper component."
+            },
+            {
+              "diagram_component": "C4 ([seven])",
+              "reasoning": "Low OCR confidence (0.44) and the text does not correspond to any paper component."
+            },
+            {
+              "diagram_component": "C5 (unlabeled)",
+              "reasoning": "No label detected; not described in the paper."
+            },
+            {
+              "diagram_component": "C6 (unlabeled)",
+              "reasoning": "No label detected; not described in the paper."
+            },
+            {
+              "diagram_component": "C7 (unlabeled)",
+              "reasoning": "No label detected; not described in the paper."
+            }
+          ],
+          "uncertain": [
+            {
+              "component": "C3",
+              "reasoning": "OCR confidence 0.39; label '[sees]' is likely erroneous."
+            },
+            {
+              "component": "C4",
+              "reasoning": "OCR confidence 0.44; label '[seven]' is likely erroneous."
+            },
+            {
+              "component": "C5",
+              "reasoning": "No OCR text; component confidence only 0.3."
+            },
+            {
+              "component": "C6",
+              "reasoning": "No OCR text; component confidence only 0.3."
+            },
+            {
+              "component": "C7",
+              "reasoning": "No OCR text; component confidence only 0.3."
+            }
+          ]
+        },
+        "relationship_analysis": {
+          "matched": [],
+          "potential_mismatches": [
+            {
+              "description": "Diagram shows connections among unlabeled components (C4\u2192C3, C3\u2192C7, C6\u2192C5, C7\u2192C6) that are not described in the paper.",
+              "evidence": "connections list with confidence 0.4 each, based on spatial proximity."
+            }
+          ],
+          "uncertain": [
+            {
+              "relationship": "Clients \u2192 Central Server",
+              "reasoning": "Paper describes all client types connecting to the Central Server, but diagram provides no clear, high\u2011confidence connections from any client\u2011like component to C1 (Service). Detected connections are low\u2011confidence and involve unlabeled boxes."
+            }
+          ]
+        },
+        "evidence_quality_assessment": {
+          "component_evidence": 0.571,
+          "relationship_evidence": 0.4,
+          "overall": 0.595,
+          "notes": "Component detection is moderate (high OCR confidence for two labels, many unlabeled/low\u2011confidence boxes). Relationship detection is weak, relying only on spatial proximity with low confidence."
+        },
+        "verification": {
+          "status": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.45,
+          "reasoning": [
+            "Key components described in the paper (Mobile App, Web Client, Desktop App, IoT Device, API Integration, REST API) are not clearly present in the diagram evidence.",
+            "Detected relationships do not correspond to the paper's described client\u2011to\u2011server connections; only low\u2011confidence links among unlabeled boxes are present."
+          ]
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "06_many_to_one.png",
+      "diagram_description": "Multiple client components connecting to a single server",
+      "expected_diagram_components": [
+        "Mobile App",
+        "Web Client",
+        "Desktop App",
+        "Central Server"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Mobile App",
+          "target": "Central Server",
+          "type": "forward"
+        },
+        {
+          "source": "Web Client",
+          "target": "Central Server",
+          "type": "forward"
+        },
+        {
+          "source": "Desktop App",
+          "target": "Central Server",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "Our multi-platform architecture supports access from Mobile App, Web Client, Desktop App, IoT Device, and API Integration clients. All clients connect to the Central Server which handles authentication, business logic, and data management. The server provides a unified REST API ensuring consistent behavior across all platforms.",
+      "expected_paper_components": [
+        "Mobile App",
+        "Web Client",
+        "Desktop App",
+        "IoT Device",
+        "API Integration",
+        "Central Server"
+      ],
+      "expected_verification_status": "POTENTIAL_INCONSISTENCY",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [
+          "IoT Device",
+          "API Integration"
+        ],
+        "relationship_mismatches": [],
+        "naming_variations": []
+      },
+      "evaluation_notes": "Extra component scenario - IoT Device and API Integration are mentioned in paper but not shown in diagram. This tests the system's ability to detect components described in paper but absent from diagram visualization."
+    },
+    "evaluation": {
+      "extraction": {
+        "components_detected": 7,
+        "labeled_components": 4,
+        "connections_detected": 4,
+        "component_precision": 0.0,
+        "component_recall": 0.0,
+        "component_f1": 0,
+        "detected_labels": [
+          "[seven]",
+          "[sees]",
+          "shared",
+          "service"
+        ],
+        "expected_labels": [
+          "web client",
+          "central server",
+          "desktop app",
+          "mobile app"
+        ]
+      },
+      "verification": {
+        "expected_status": "POTENTIAL_INCONSISTENCY",
+        "actual_status": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "confidence": 0.45
+      },
+      "evidence_quality": {
+        "ocr": 0.688,
+        "components": 0.571,
+        "connectivity": 0.4,
+        "overall": 0.595
+      }
+    }
+  },
+  {
+    "test_case": "09_poor_quality_gt",
+    "diagram_file": "09_poor_quality.png",
+    "status": "success",
+    "pipeline_result": {
+      "diagram_name": "09_poor_quality_gt",
+      "extraction": {
+        "components": 2,
+        "labeled_components": 2,
+        "connections": 0
+      },
+      "evidence": {
+        "diagram": {
+          "page": 1,
+          "image_width": 900,
+          "image_height": 650
+        },
+        "components": [
+          {
+            "id": "C1",
+            "raw_text": "Eid",
+            "normalized_text": "eid",
+            "bbox": [
+              422,
+              252,
+              197,
+              67
+            ],
+            "center": [
+              520.5,
+              285.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                422,
+                252,
+                619,
+                319
+              ]
+            },
+            "ocr_confidence": 0.36,
+            "component_confidence": 0.36
+          },
+          {
+            "id": "C2",
+            "raw_text": "[om]",
+            "normalized_text": "[om]",
+            "bbox": [
+              102,
+              252,
+              197,
+              67
+            ],
+            "center": [
+              200.5,
+              285.5
+            ],
+            "visual_region": {
+              "type": "rectangle",
+              "bbox": [
+                102,
+                252,
+                299,
+                319
+              ]
+            },
+            "ocr_confidence": 0.61,
+            "component_confidence": 0.61
+          }
+        ],
+        "connections": [],
+        "extraction_summary": {
+          "total_components": 2,
+          "labeled_components": 2,
+          "unlabeled_components": 0,
+          "total_connections": 0,
+          "ocr_method": "enhanced_multi_strategy + region_based"
+        },
+        "evidence_quality": {
+          "ocr": 0.485,
+          "components": 1.0,
+          "connectivity": 0.0,
+          "overall": 0.542
+        },
+        "paper_architecture_description": "Our machine learning pipeline begins with Data Collection from multiple sources. The collected data undergoes Preprocessing which includes cleaning, normalization, and feature extraction. The preprocessed data feeds into a Machine Learning Model trained using supervised learning techniques. Finally, the model produces Results including predictions and confidence scores."
+      },
+      "verification": {
+        "component_analysis": {
+          "matched": [],
+          "potentially_missing": [
+            {
+              "paper_component": "Data Collection",
+              "reasoning": "No diagram component with a readable label matching 'Data Collection' or a plausible OCR variant was detected."
+            },
+            {
+              "paper_component": "Preprocessing",
+              "reasoning": "No diagram component with a readable label matching 'Preprocessing' or a plausible OCR variant was detected."
+            },
+            {
+              "paper_component": "Machine Learning Model",
+              "reasoning": "No diagram component with a readable label matching 'Machine Learning Model' or a plausible OCR variant was detected."
+            },
+            {
+              "paper_component": "Results",
+              "reasoning": "No diagram component with a readable label matching 'Results' or a plausible OCR variant was detected."
+            }
+          ],
+          "potentially_extra": [
+            {
+              "diagram_component": "C1 (label: 'eid')",
+              "reasoning": "The label 'eid' does not correspond to any component described in the paper; OCR confidence is low (0.36) making it uncertain."
+            },
+            {
+              "diagram_component": "C2 (label: '[om]')",
+              "reasoning": "The label '[om]' does not correspond to any component described in the paper; OCR confidence is moderate (0.61) but still ambiguous."
+            }
+          ],
+          "uncertain": [
+            {
+              "component": "C1",
+              "reasoning": "OCR confidence 0.36; the text 'eid' could be a mis\u2011read of a relevant term but is too uncertain to map."
+            },
+            {
+              "component": "C2",
+              "reasoning": "OCR confidence 0.61; the text '[om]' may be a corrupted form of 'ML' or similar, but uncertainty remains."
+            }
+          ]
+        },
+        "relationship_analysis": {
+          "matched": [],
+          "potential_mismatches": [],
+          "uncertain": [
+            {
+              "relationship": "Data Collection \u2192 Preprocessing",
+              "reasoning": "No connections were detected in the diagram; cannot confirm this relationship."
+            },
+            {
+              "relationship": "Preprocessing \u2192 Machine Learning Model",
+              "reasoning": "No connections were detected in the diagram; cannot confirm this relationship."
+            },
+            {
+              "relationship": "Machine Learning Model \u2192 Results",
+              "reasoning": "No connections were detected in the diagram; cannot confirm this relationship."
+            }
+          ]
+        },
+        "evidence_quality_assessment": {
+          "component_evidence": 1.0,
+          "relationship_evidence": 0.0,
+          "overall": 0.542,
+          "notes": "Component detection is complete but OCR confidence is low, leading to high uncertainty. No connectivity evidence was extracted."
+        },
+        "verification": {
+          "status": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.38,
+          "reasoning": [
+            "The diagram provides only two low\u2011confidence, unlabeled components (C1, C2) that cannot be reliably matched to any of the four paper components.",
+            "No connections were detected, so relationships described in the paper cannot be verified.",
+            "Overall evidence quality is moderate (0.542) but insufficient to assert consistency."
+          ]
+        }
+      }
+    },
+    "ground_truth": {
+      "diagram_file": "09_poor_quality.png",
+      "diagram_description": "Poor quality diagram with potential OCR challenges",
+      "expected_diagram_components": [
+        "Data Collection",
+        "Preprocessing",
+        "ML Model",
+        "Results"
+      ],
+      "expected_relationships": [
+        {
+          "source": "Data Collection",
+          "target": "Preprocessing",
+          "type": "forward"
+        },
+        {
+          "source": "Preprocessing",
+          "target": "ML Model",
+          "type": "forward"
+        },
+        {
+          "source": "ML Model",
+          "target": "Results",
+          "type": "forward"
+        }
+      ],
+      "paper_text": "Our machine learning pipeline begins with Data Collection from multiple sources. The collected data undergoes Preprocessing which includes cleaning, normalization, and feature extraction. The preprocessed data feeds into a Machine Learning Model trained using supervised learning techniques. Finally, the model produces Results including predictions and confidence scores.",
+      "expected_paper_components": [
+        "Data Collection",
+        "Preprocessing",
+        "Machine Learning Model",
+        "Results"
+      ],
+      "expected_verification_status": "CONSISTENT",
+      "expected_findings": {
+        "missing_components": [],
+        "extra_components": [],
+        "relationship_mismatches": [],
+        "naming_variations": [
+          {
+            "diagram": "ML Model",
+            "paper": "Machine Learning Model"
+          }
+        ]
+      },
+      "evaluation_notes": "Naming variation scenario with abbreviation - 'ML Model' in diagram vs 'Machine Learning Model' in paper. Tests OCR accuracy on poor quality images and abbreviation expansion in TextNormalizer. Also tests if system can handle OCR challenges without generating false inconsistencies."
+    },
+    "evaluation": {
+      "extraction": {
+        "components_detected": 2,
+        "labeled_components": 2,
+        "connections_detected": 0,
+        "component_precision": 0.0,
+        "component_recall": 0.0,
+        "component_f1": 0,
+        "detected_labels": [
+          "[om]",
+          "eid"
+        ],
+        "expected_labels": [
+          "results",
+          "data collection",
+          "preprocessing",
+          "ml model"
+        ]
+      },
+      "verification": {
+        "expected_status": "CONSISTENT",
+        "actual_status": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "confidence": 0.38
+      },
+      "evidence_quality": {
+        "ocr": 0.485,
+        "components": 1.0,
+        "connectivity": 0.0,
+        "overall": 0.542
+      }
+    }
+  }
+]

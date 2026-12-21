@@ -1,0 +1,73 @@
+name: Phase 1A guard
+
+# IMPORTANT: this workflow runs the committed guard from the repository, not a
+# version supplied in the PR branch's checkout "actions/" directory or similar.
+# A PR that modifies scripts/guard_no_existing_service_edits.py must also
+# pass the guard against its own new code — that is the intended trust
+# bootstrap. Code review on any rebaseline PR is the real backstop.
+#
+# This workflow is purely preparatory: the project is not yet hosted on
+# GitHub. When the repository is first pushed to GitHub, this workflow begins
+# to run automatically. Until then it is a committed document of what CI
+# should do.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  protected-file-guard:
+    name: scripts/guard_no_existing_service_edits.py
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full tree
+        uses: actions/checkout@v4
+        with:
+          # Full history is not required; the guard is git-independent.
+          fetch-depth: 1
+
+      - name: Set up Python 3.12 (matches the pinned backend env)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+
+      - name: Run the committed guard
+        run: |
+          python scripts/guard_no_existing_service_edits.py
+
+  pinned-env-regression-snapshots:
+    name: backend/tests/snapshots
+    runs-on: ubuntu-latest
+    needs: protected-file-guard
+    steps:
+      - name: Check out full tree
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12 (matches the pinned backend env)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+
+      - name: Install pinned backend dependencies into a venv
+        working-directory: backend
+        run: |
+          python -m venv ../.venv_ci
+          ../.venv_ci/bin/python -m pip install --upgrade pip
+          ../.venv_ci/bin/python -m pip install -r requirements.txt
+
+      - name: Run regression snapshots
+        working-directory: backend
+        run: |
+          ../.venv_ci/bin/python -m pytest tests/snapshots/ -v
+
+  # The two jobs above cover: (a) no protected file changed, no sneaky file
+  # added; (b) the committed regression snapshots still reproduce byte-exact
+  # under the pinned dependencies. They do NOT run the full test suite — see
+  # docs/PHASE_1A_REPORT.md for the limitations and the plan for Phase 1B.
