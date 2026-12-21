@@ -20,14 +20,16 @@ describe('route guards', () => {
     stubApi({
       'POST /api/auth/refresh': () => problem(401, 'NO_SESSION'),
       'POST /api/auth/login': () => json(tokens('faculty')),
-      'GET /api/projects?stage=R1': () => json([]),
+      'GET /api/projects': () => json([]),
+      'GET /api/projects/project-9': () => json({ title: 'Wanted project', team: { members: [] } }),
+      'GET /api/projects/project-9/submissions': () => json([]),
+      'GET /api/projects/project-9/feedback': () => json([]),
     })
-    renderPortal('/projects?stage=R1')
+    renderPortal('/projects/project-9')
     await userEvent.type(await screen.findByLabelText('Email'), 'faculty@example.test')
     await userEvent.type(screen.getByLabelText('Password'), 'correct horse')
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }))
-    expect(await screen.findByRole('heading', { name: 'Projects' })).toBeInTheDocument()
-    expect(screen.getByLabelText('Current stage')).toHaveValue('R1')
+    expect(await screen.findByRole('heading', { name: 'Wanted project' })).toBeInTheDocument()
   })
 
   it.each([

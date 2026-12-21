@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 from app.db.models import (
     Agent1Result, Agent2AvResult, Agent2MaResult, AuditLog, Finding, ReviewRun, RunClaim, Submission,
 )
+from app.persistence.architecture_check import COMPONENT_BASIS, NOT_REQUESTED
 from app.persistence.findings import derive_findings
 from app.review.run_status import AgentRunStatus
 from app.review.stages import is_agent2_applicable
@@ -109,9 +110,12 @@ async def persist_completion(
         ) | {"diagrams_detected": av.av_result.diagrams_detected if av.av_result else 0}),
         (Agent2MaResult, _agent_row(
             run_id, row.stage, outcome=ma, applicable=agent2,
-            payload=ma.ma_result, column="ma_payload_json", version="phase2.agent2ma.v1")),
+            payload=ma.ma_result, column="ma_payload_json", version=(
+                "phase2.agent2ma.components.v1" if ma.reason == COMPONENT_BASIS else "phase2.agent2ma.v1"))),
     )
     for model, values in rows:
+        if model is Agent1Result and result.agent1.reason == NOT_REQUESTED:
+            continue
         await conn.execute(
             insert(model).values(**values).on_conflict_do_nothing(index_elements=["run_id"]))
 

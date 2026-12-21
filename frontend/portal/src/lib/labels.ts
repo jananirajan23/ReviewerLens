@@ -1,22 +1,15 @@
 import type {
-  ActionStatus, AgentStatus, FindingSource, Lifecycle, ProjectStatus, Role, Severity, Stage,
+  AgentStatus, FindingSource, Lifecycle, ReviewKind, Role, Severity,
 } from '../api/types'
 
 export type Tone = 'strong' | 'moderate' | 'weak' | 'none' | 'missing' | 'info' | 'warn' | 'muted'
 type Labelled<K extends string> = Record<K, { label: string; tone: Tone }>
 
-export const STAGES: Stage[] = ['R0', 'R1', 'R2', 'FINAL']
-export const STAGE_LABEL: Record<Stage, string> = { R0: 'R0', R1: 'R1', R2: 'R2', FINAL: 'Final' }
+export const KIND_LABEL: Record<ReviewKind, string> = {
+  literature: 'Literature survey', architecture: 'Architecture diagrams', full: 'Full report',
+}
 
 export const ROLE_LABEL: Record<Role, string> = { student: 'Student', faculty: 'Faculty', admin: 'Administrator' }
-
-export const PROJECT_STATUS: Labelled<ProjectStatus> = {
-  draft: { label: 'Draft', tone: 'muted' },
-  in_review: { label: 'In review', tone: 'info' },
-  needs_revision: { label: 'Needs revision', tone: 'warn' },
-  approved: { label: 'Approved', tone: 'strong' },
-  archived: { label: 'Archived', tone: 'muted' },
-}
 
 export const LIFECYCLE: Labelled<Lifecycle> = {
   queued: { label: 'Waiting to start', tone: 'muted' },
@@ -55,23 +48,7 @@ export const SEVERITY: Labelled<Severity> = {
   info: { label: 'Note', tone: 'info' },
 }
 
-export const ACTION_STATUS: Labelled<ActionStatus> = {
-  open: { label: 'Open', tone: 'warn' },
-  in_progress: { label: 'In progress', tone: 'info' },
-  submitted: { label: 'Submitted for verification', tone: 'moderate' },
-  resolved: { label: 'Resolved', tone: 'strong' },
-  rejected: { label: 'Withdrawn', tone: 'muted' },
-}
-export const TRANSITION_LABEL: Record<ActionStatus, string> = {
-  in_progress: 'Start work',
-  submitted: 'Submit for verification',
-  resolved: 'Mark resolved',
-  rejected: 'Withdraw action',
-  open: 'Reopen',
-}
-export const isClosed = (status: ActionStatus) => status === 'resolved' || status === 'rejected'
-
-/** "stage.advanced" or "older_relevant" → "Stage advanced", "Older relevant". */
+/** "older_relevant" → "Older relevant". */
 export function humanise(value: string): string {
   const text = value.replace(/[._-]+/g, ' ').trim()
   return text ? text[0].toUpperCase() + text.slice(1) : ''

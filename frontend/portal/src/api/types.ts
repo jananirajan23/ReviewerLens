@@ -5,6 +5,8 @@
 
 export type Role = 'student' | 'faculty' | 'admin'
 export type Stage = 'R0' | 'R1' | 'R2' | 'FINAL'
+/** What was checked; 'full' is a review of every part, from before separate checks. */
+export type ReviewKind = 'literature' | 'architecture' | 'full'
 export type ProjectStatus = 'draft' | 'in_review' | 'needs_revision' | 'approved' | 'archived'
 export type Lifecycle = 'queued' | 'running' | 'completed' | 'failed'
 export type AgentStatus =
@@ -97,6 +99,27 @@ export interface SubmissionSummary {
   lifecycle_status: Lifecycle
   aggregate_status: AgentStatus | null
   findings_count: number
+  kind: ReviewKind
+  score: number | null
+}
+
+export interface ProjectFeedback {
+  id: string
+  author_name: string
+  body: string
+  created_at: string
+  run_id: string
+  kind: ReviewKind
+  original_filename: string
+  /** The finding it is about, or null for feedback on the whole report. */
+  finding_summary: string | null
+}
+
+/** Parts and overall are 0-100, or null when they could not be assessed. */
+export interface Score {
+  overall: number | null
+  note: string | null
+  parts: { label: string; score: number | null; weight: number; explanation: string }[]
 }
 
 export interface SubmissionAccepted { submission_id: string; run_id: string; poll_url: string }
@@ -181,6 +204,8 @@ export interface ReviewRun {
   agent2_av: (AgentResult<Agent2AvPayload> & { diagrams_detected: number }) | null
   agent2_ma: AgentResult<Agent2MaPayload> | null
   findings_count: number
+  kind: ReviewKind
+  score: Score | null
 }
 
 export interface Feedback {

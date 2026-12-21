@@ -8,11 +8,10 @@ import { ROLE_LABEL } from '../lib/labels'
 import { ErrorBoundary, FormError } from './ui'
 
 const NAV: Record<Role, [path: string, label: string][]> = {
-  student: [['/', 'My project']],
+  student: [['/', 'My project'], ['/literature', 'Literature survey'], ['/architecture', 'Architecture diagrams']],
   faculty: [['/projects', 'Projects']],
   admin: [['/projects', 'Projects'], ['/admin/users', 'Users'], ['/admin/scopes', 'Faculty access']],
 }
-const TOOLS: [string, string][] = [['/literature', 'Literature survey'], ['/architecture', 'Architecture diagrams']]
 
 function NavGroup({ label, items }: { label: string; items: [string, string][] }) {
   return (
@@ -58,7 +57,6 @@ export function Shell() {
       <div className="shell-body">
         <nav id="portal-nav" className={`sidenav ${menuOpen ? 'sidenav-open' : ''}`} aria-label="Main">
           <NavGroup label={user.role === 'admin' ? 'Administration' : 'Reviews'} items={NAV[user.role]} />
-          <NavGroup label="Standalone tools" items={TOOLS} />
           <NavGroup label="Settings" items={[['/account', 'Account']]} />
         </nav>
         <main id="content" ref={main} tabIndex={-1}>

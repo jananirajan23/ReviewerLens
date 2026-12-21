@@ -108,8 +108,10 @@ class FakeReview:
         self.handler = None
         self.delay = 0.0
         self.calls: list[tuple] = []
+        self.kwargs: list[dict] = []
 
-    async def __call__(self, pdf_bytes, filename, stage, overrides):
+    async def __call__(self, pdf_bytes, filename, stage, overrides, **kwargs):
+        self.kwargs.append(kwargs)
         self.calls.append((pdf_bytes, filename, stage.value, overrides))
         if self.delay:
             await asyncio.sleep(self.delay)
@@ -175,8 +177,10 @@ class Platform:
     def admin(self) -> Api:
         if self._admin is None:
             from app.auth import bootstrap
-            token = self.run(bootstrap.issue_token)
-            self.run(bootstrap.claim, "admin@example.com", "Admin", token, PASSWORD)
+            # The database outlives one test file, and the first admin is created once.
+            if not self.sql("SELECT 1 FROM users WHERE email = 'admin@example.com'"):
+                token = self.run(bootstrap.issue_token)
+                self.run(bootstrap.claim, "admin@example.com", "Admin", token, PASSWORD)
             self._admin = self.login("admin@example.com")
         return self._admin
 

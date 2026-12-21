@@ -2,12 +2,9 @@ import { useState, type FormEvent } from 'react'
 import { api, type ProjectFields } from '../api/endpoints'
 import type { ProjectDetail } from '../api/types'
 import { useUser } from '../auth'
-import { ActionList } from '../components/actions'
-import { ProjectHeading, StageTracker, SubmissionsTable, TeamPanel } from '../components/project'
-import { SubmitReport } from '../components/SubmitReport'
-import { ErrorState, Field, FormError, LoadedView, Loading, Panel } from '../components/ui'
-import { useAction, useInterval, useLoad, useTitle } from '../lib/hooks'
-import { isActive } from '../lib/labels'
+import { ProjectFeedbackPanel, TeamPanel } from '../components/project'
+import { ErrorState, Field, FormError, Loading, Panel } from '../components/ui'
+import { useAction, useLoad, useTitle } from '../lib/hooks'
 
 function CreateTeam({ onCreated }: { onCreated: () => Promise<unknown> }) {
   const [name, setName] = useState('')
@@ -57,37 +54,39 @@ function ProjectForm({ project, onSaved, onCancel }: { project?: ProjectDetail; 
   )
 }
 
-function Dashboard({ project, reloadWorkspace }: { project: ProjectDetail; reloadWorkspace: () => Promise<void> }) {
-  const user = useUser()
-  const submissions = useLoad(() => api.submissions(project.id), project.id)
-  const actions = useLoad(() => api.actions(project.id), project.id)
+function ProjectDetails({ project, onSaved }: { project: ProjectDetail; onSaved: () => Promise<unknown> }) {
   const [editing, setEditing] = useState(false)
-  const reloadAll = () => Promise.all([reloadWorkspace(), submissions.reload(), actions.reload()])
-  useInterval(reloadAll, 10_000, project.stages.some(s => isActive(s.latest_lifecycle)))
+  if (editing) {
+    return (
+      <Panel title="Edit project details">
+        <ProjectForm project={project} onCancel={() => setEditing(false)} onSaved={async () => { await onSaved(); setEditing(false) }} />
+      </Panel>
+    )
+  }
+  return (
+    <Panel title="Project details" aside={project.status === 'draft' &&
+      <button type="button" className="btn btn-small" onClick={() => setEditing(true)}>Edit</button>}>
+      <dl className="facts">
+        <div><dt>Title</dt><dd className="wrap">{project.title}</dd></div>
+        <div><dt>Department</dt><dd className="wrap">{project.department || 'Not given'}</dd></div>
+        <div><dt>Program</dt><dd className="wrap">{project.program || 'Not given'}</dd></div>
+      </dl>
+    </Panel>
+  )
+}
 
+function MyProject({ project, reload }: { project: ProjectDetail; reload: () => Promise<void> }) {
+  const user = useUser()
   return (
     <>
-      <ProjectHeading project={project} />
-      {project.status === 'draft' && (editing ? (
-        <Panel title="Edit project details">
-          <ProjectForm project={project} onCancel={() => setEditing(false)} onSaved={async () => { await reloadWorkspace(); setEditing(false) }} />
-        </Panel>
-      ) : (
-        <p className="edit-link"><button type="button" className="btn btn-small" onClick={() => setEditing(true)}>Edit project details</button></p>
-      ))}
-      <StageTracker project={project} />
+      <header className="page-head"><h1>My project</h1></header>
       <div className="columns">
         <div>
-          <Panel title="Corrective actions">
-            <LoadedView source={actions}>{data => <ActionList actions={data} projectId={project.id} onChanged={reloadAll} />}</LoadedView>
-          </Panel>
-          <SubmitReport project={project} />
+          <ProjectDetails project={project} onSaved={reload} />
+          <ProjectFeedbackPanel projectId={project.id} empty="Faculty have not written any feedback yet." />
         </div>
-        <TeamPanel team={project.team} meId={user.id} onChanged={reloadWorkspace} />
+        <TeamPanel team={project.team} meId={user.id} onChanged={reload} />
       </div>
-      <Panel title="Submissions and results">
-        <LoadedView source={submissions}>{data => <SubmissionsTable submissions={data} />}</LoadedView>
-      </Panel>
     </>
   )
 }
@@ -97,7 +96,7 @@ export function WorkspacePage() {
   const user = useUser()
   const { data, error, reload } = useLoad(api.workspace)
   if (!data) return error ? <ErrorState error={error} onRetry={reload} /> : <Loading label="Loading your project" />
-  if (data.project) return <Dashboard project={data.project} reloadWorkspace={reload} />
+  if (data.project) return <MyProject project={data.project} reload={reload} />
   return (
     <>
       <header className="page-head">

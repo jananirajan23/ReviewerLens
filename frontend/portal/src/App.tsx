@@ -1,15 +1,9 @@
-import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { ResultPage as ArchitectureResult } from '@/modules/architecture/pages/ResultPage'
-import { UploadPage as ArchitectureUpload } from '@/modules/architecture/pages/UploadPage'
-import type { ArchitectureAnalysisResponse } from '@/modules/architecture/types'
-import { ResultPage as LiteratureResult } from '@/modules/literature/pages/ResultPage'
-import { UploadPage as LiteratureUpload } from '@/modules/literature/pages/UploadPage'
-import type { PdfAnalysisResponse } from '@/modules/literature/types'
 import { GuestOnly, RequireRole, RequireUser } from './auth'
 import { Shell } from './components/Shell'
 import { ScopesPage, UsersPage } from './pages/AdminPages'
 import { AccountPage, LoginPage, RegisterPage } from './pages/AuthPages'
+import { CheckPage } from './pages/CheckPage'
 import { ProjectPage, ProjectsPage } from './pages/ProjectsPages'
 import { WorkspacePage } from './pages/WorkspacePage'
 import { RunPage } from './run/RunPage'
@@ -28,15 +22,14 @@ export function App() {
   )
 }
 
-/** Holds the standalone tools' last result; it is discarded when the user changes or signs out. */
 function SignedIn() {
-  const [literature, setLiterature] = useState<PdfAnalysisResponse | null>(null)
-  const [architecture, setArchitecture] = useState<ArchitectureAnalysisResponse | null>(null)
   return (
     <Routes>
       <Route element={<Shell />}>
         <Route element={<RequireRole roles={['student']} />}>
           <Route path="/" element={<WorkspacePage />} />
+          <Route path="/literature" element={<CheckPage key="literature" kind="literature" />} />
+          <Route path="/architecture" element={<CheckPage key="architecture" kind="architecture" />} />
         </Route>
         <Route element={<RequireRole roles={['faculty', 'admin']} />}>
           <Route path="/projects" element={<ProjectsPage />} />
@@ -48,10 +41,6 @@ function SignedIn() {
         </Route>
         <Route path="/runs/:id" element={<RunPage />} />
         <Route path="/account" element={<AccountPage />} />
-        <Route path="/literature" element={<LiteratureUpload onResult={setLiterature} />} />
-        <Route path="/literature/result" element={<LiteratureResult result={literature} />} />
-        <Route path="/architecture" element={<ArchitectureUpload onResult={setArchitecture} />} />
-        <Route path="/architecture/result" element={<ArchitectureResult result={architecture} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

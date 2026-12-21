@@ -27,10 +27,12 @@ from app.db.models import (
     Project, ReviewRun, Submission, TeamMember, User,
 )
 from app.persistence import storage
+from app.persistence.architecture_check import VERSION as ARCHITECTURE_VERSION
 from app.persistence.reconciler import finalise_submission
 from app.persistence.results import ORCHESTRATOR_VERSION, RUN_SCHEMA_VERSION, json_safe
 from app.portal.common import CurrentUser, Reviewer, Session, Student, api_error, audit, visible_project
 from app.portal.messages import public_payload, public_text
+from app.portal.scores import Score, architecture_score, literature_score
 from app.portal.projects import Stage, sync_review_status
 from app.review.concurrency import is_shutting_down
 
@@ -38,6 +40,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(tags=["review workflow"])
 
 Body = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4096)]
+Kind = Literal["literature", "architecture", "full"]
 ActionStatus = Literal["open", "in_progress", "submitted", "resolved", "rejected"]
 # Finding categories that mean "the tool failed", not "the report has a problem".
 _TECHNICAL = {"evaluation_failed", "objectives_not_assessed", "topics_not_assessed",
@@ -68,6 +71,19 @@ class SubmissionOut(BaseModel):
     lifecycle_status: str
     aggregate_status: Optional[str]
     findings_count: int
+    kind: Kind
+    score: Optional[int]
+
+
+class ProjectFeedbackOut(BaseModel):
+    id: uuid.UUID
+    author_name: str
+    body: str
+    created_at: datetime
+    run_id: uuid.UUID
+    kind: Kind
+    original_filename: str
+    finding_summary: Optional[str]
 
 
 class AgentResultOut(BaseModel):
@@ -104,6 +120,8 @@ class RunOut(BaseModel):
     agent2_av: Optional[AvResultOut]
     agent2_ma: Optional[AgentResultOut]
     findings_count: int
+    kind: Kind
+    score: Optional[Score]
 
 
 class FeedbackIn(BaseModel):
@@ -192,13 +210,45 @@ async def submit(
     proposed_approach: Annotated[Optional[str], Form(max_length=20000)] = None,
     claimed_research_gap: Annotated[Optional[str], Form(max_length=20000)] = None,
 ):
-    """Store a report and queue its review (design §6.1)."""
+    """Store a report for a stage and queue its full review (design §6.1)."""
+    overrides = {key: json_safe(value.strip()) for key, value in {
+        "project_title": project_title, "problem_statement": problem_statement,
+        "objectives": objectives, "proposed_approach": proposed_approach,
+        "claimed_research_gap": claimed_research_gap,
+    }.items() if value and value.strip()}
+    return await _accept(request, user, session, project_id, stage, file, overrides)
+
+
+# Each kind of check keeps its uploads under the stage that runs its agents.
+_CHECK_STAGE = {"literature": "R0", "architecture": "R1"}
+
+
+@router.post("/projects/{project_id}/checks", response_model=SubmissionAccepted, status_code=202)
+async def check_report(
+    project_id: uuid.UUID, request: Request, user: Student, session: Session,
+    kind: Annotated[Literal["literature", "architecture"], Form()],
+    file: Annotated[UploadFile, File()],
+):
+    """Check one aspect of a report. Unlike stage submissions this can be done
+    at any time, and uploading the same file again returns its earlier result."""
+    return await _accept(request, user, session, project_id, _CHECK_STAGE[kind], file, {}, kind=kind)
+
+
+async def _accept(
+    request: Request, user: User, session: AsyncSession, project_id: uuid.UUID, stage: str,
+    file: UploadFile, overrides: dict, *, kind: str | None = None,
+) -> SubmissionAccepted:
+    async def check_allowed(project: Project) -> None:
+        if kind is None:
+            _check_stage(await load_stage_facts(session, project_id), project, stage)
+        elif project.status in CLOSED_PROJECT_STATUSES:
+            raise api_error(409, "PROJECT_CLOSED", f"The project is {project.status}.")
+
     if is_shutting_down():
         raise api_error(503, "SERVICE_SHUTTING_DOWN", "The service is restarting. Try again shortly.")
     user_id = user.id
     # Fast pre-check; the authoritative one runs under the project lock below.
-    project = await visible_project(session, user, project_id)
-    _check_stage(await load_stage_facts(session, project_id), project, stage)
+    await check_allowed(await visible_project(session, user, project_id))
     await session.commit()  # no connection is held while the file is written
 
     filename = _clean_filename(file.filename)
@@ -210,22 +260,20 @@ async def submit(
     except storage.UploadRejected as exc:
         raise api_error(exc.status, exc.error_code, exc.detail) from exc
 
-    overrides = {key: json_safe(value.strip()) for key, value in {
-        "project_title": project_title, "problem_statement": problem_statement,
-        "objectives": objectives, "proposed_approach": proposed_approach,
-        "claimed_research_gap": claimed_research_gap,
-    }.items() if value and value.strip()}
-
     committed = False
     try:
         # Lock order everywhere: project row, then the (project, stage) lock.
         project = await visible_project(session, user, project_id, lock=True)
-        _check_stage(await load_stage_facts(session, project_id), project, stage)
+        await check_allowed(project)
         await session.execute(select(func.pg_advisory_xact_lock(
             func.hashtextextended(f"{project_id}:{stage}", 0))))
         same_stage = (Submission.project_id == project_id, Submission.stage == stage)
-        if await session.scalar(select(Submission.id).where(
-                *same_stage, Submission.file_sha256 == staged.sha256)):
+        earlier = (await session.execute(
+            select(Submission.id, ReviewRun.id).join(ReviewRun, ReviewRun.submission_id == Submission.id)
+            .where(*same_stage, Submission.file_sha256 == staged.sha256))).one_or_none()
+        if earlier and kind:
+            return _accepted(*earlier)
+        if earlier:
             raise api_error(409, "DUPLICATE_SUBMISSION", "This exact file was already submitted for this stage.")
         attempt = 1 + await session.scalar(
             select(func.coalesce(func.max(Submission.attempt_no), 0)).where(*same_stage))
@@ -242,12 +290,13 @@ async def submit(
         await session.flush()
         session.add(ReviewRun(
             id=run_id, submission_id=submission_id, stage=stage, lifecycle_status="queued",
-            orchestrator_version=ORCHESTRATOR_VERSION, request_id=str(uuid.uuid4()),
+            orchestrator_version=ARCHITECTURE_VERSION if kind == "architecture" else ORCHESTRATOR_VERSION,
+            request_id=str(uuid.uuid4()),
             payload_schema_version=RUN_SCHEMA_VERSION))
         await session.flush()
         if project.status == "draft":
             project.status = "in_review"
-        if STAGES.index(stage) > STAGES.index(project.current_stage):
+        if kind is None and STAGES.index(stage) > STAGES.index(project.current_stage):
             project.current_stage = stage
         project.updated_at = func.now()
         ids = dict(actor=user, project_id=project_id, submission_id=submission_id, run_id=run_id)
@@ -269,8 +318,26 @@ async def submit(
         logger.exception("Submission %s will be finalised by the reconciler.", submission_id)
     if worker := getattr(request.app.state, "worker", None):
         worker.wake()
+    return _accepted(submission_id, run_id)
+
+
+def _accepted(submission_id: uuid.UUID, run_id: uuid.UUID) -> SubmissionAccepted:
     return SubmissionAccepted(
         submission_id=submission_id, run_id=run_id, poll_url=f"/api/review-runs/{run_id}")
+
+
+def _kind(run: ReviewRun) -> str:
+    if run.orchestrator_version == ARCHITECTURE_VERSION:
+        return "architecture"
+    return "literature" if run.stage == "R0" else "full"
+
+
+def _score(run: ReviewRun, a1: dict | None, av: dict | None, ma: dict | None, ma_reason: str | None) -> Score | None:
+    if run.lifecycle_status != "completed":
+        return None
+    if _kind(run) == "architecture":
+        return architecture_score(av, ma, ma_reason)
+    return literature_score(a1) if _kind(run) == "literature" else None
 
 
 def _findings_count():
@@ -283,8 +350,12 @@ def _findings_count():
 async def list_submissions(project_id: uuid.UUID, user: CurrentUser, session: Session):
     await visible_project(session, user, project_id)
     rows = await session.execute(
-        select(Submission, ReviewRun, User.display_name, _findings_count())
+        select(Submission, ReviewRun, User.display_name, _findings_count(), Agent1Result.payload_json,
+               Agent2AvResult.av_payload_json, Agent2MaResult.ma_payload_json, Agent2MaResult.reason)
         .join(ReviewRun, ReviewRun.submission_id == Submission.id)
+        .outerjoin(Agent1Result, Agent1Result.run_id == ReviewRun.id)
+        .outerjoin(Agent2AvResult, Agent2AvResult.run_id == ReviewRun.id)
+        .outerjoin(Agent2MaResult, Agent2MaResult.run_id == ReviewRun.id)
         .join(User, User.id == Submission.submitted_by)
         .where(Submission.project_id == project_id).order_by(Submission.submitted_at.desc()))
     return [SubmissionOut(
@@ -292,8 +363,24 @@ async def list_submissions(project_id: uuid.UUID, user: CurrentUser, session: Se
         original_filename=s.original_filename, file_size_bytes=s.file_size_bytes,
         submitted_at=s.submitted_at, submitted_by_name=name, ingestion_status=s.ingestion_status,
         run_id=r.id, lifecycle_status=r.lifecycle_status, aggregate_status=r.aggregate_status,
-        findings_count=count,
-    ) for s, r, name, count in rows]
+        findings_count=count, kind=_kind(r), score=score.overall if (score := _score(r, *results)) else None,
+    ) for s, r, name, count, *results in rows]
+
+
+@router.get("/projects/{project_id}/feedback", response_model=list[ProjectFeedbackOut])
+async def list_project_feedback(project_id: uuid.UUID, user: CurrentUser, session: Session):
+    """Everything faculty wrote about the project's reviews, newest first."""
+    await visible_project(session, user, project_id)
+    rows = await session.execute(
+        select(FacultyFeedback, User.display_name, ReviewRun, Submission.original_filename, Finding.summary)
+        .outerjoin(Finding, Finding.id == FacultyFeedback.finding_id)
+        .join(ReviewRun, ReviewRun.id == func.coalesce(FacultyFeedback.run_id, Finding.run_id))
+        .join(Submission, Submission.id == ReviewRun.submission_id)
+        .join(User, User.id == FacultyFeedback.author_id)
+        .where(Submission.project_id == project_id).order_by(FacultyFeedback.created_at.desc()))
+    return [ProjectFeedbackOut(
+        id=f.id, author_name=name, body=f.body, created_at=f.created_at, run_id=run.id, kind=_kind(run),
+        original_filename=filename, finding_summary=summary) for f, name, run, filename, summary in rows]
 
 
 @router.get("/submissions/{submission_id}/file")
@@ -372,7 +459,8 @@ async def _run_out(session, run: ReviewRun, submission: Submission, project: Pro
         agent1=_agent_out(a1, a1 and a1.payload_json),
         agent2_av=_agent_out(av, av and av.av_payload_json, AvResultOut,
                              diagrams_detected=av.diagrams_detected if av else 0),
-        agent2_ma=_agent_out(ma, ma and ma.ma_payload_json), findings_count=count)
+        agent2_ma=_agent_out(ma, ma and ma.ma_payload_json), findings_count=count, kind=_kind(run),
+        score=_score(run, a1 and a1.payload_json, av and av.av_payload_json, ma and ma.ma_payload_json, ma and ma.reason))
 
 
 @router.get("/review-runs/{run_id}", response_model=RunOut)

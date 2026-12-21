@@ -17,6 +17,7 @@ from dataclasses import dataclass, replace
 from enum import Enum
 from typing import Any
 
+from app.persistence.architecture_check import COMPONENT_BASIS, NO_COMPONENTS, NOT_REQUESTED
 from app.review.run_status import AgentRunStatus
 from app.schemas.literature import (
     CoverageLevel,
@@ -69,7 +70,7 @@ _SECTION_LABELS = {
 _TASKS = {
     AGENT1: "literature review evaluation",
     AV: "architecture diagram check",
-    MA: "module-to-objective alignment check",
+    MA: "module alignment check",
 }
 # Marker in the runner's skip reason -> (missing input, summary, suggested action).
 _SKIP_REASONS = (
@@ -79,6 +80,9 @@ _SKIP_REASONS = (
     ("No references parsed", "references",
      "No entries could be read from the report's reference list.",
      "Provide a clearly headed References section with one numbered entry per source."),
+    (NO_COMPONENTS, "architecture_components",
+     "No components could be read from the architecture diagram.",
+     "Use an embedded image with clear, horizontal component names."),
     ("No architecture diagrams", "architecture_diagram",
      "No architecture diagram could be identified in the report.",
      "Include the system architecture diagram as an embedded image with a descriptive "
@@ -109,10 +113,12 @@ class FindingDraft:
 
 def derive_findings(result: CombinedReviewResult) -> list[FindingDraft]:
     """Findings for one review, most severe first, unique by (source, fingerprint)."""
+    ma = result.agent2.ma
     drafts = [
-        *_outcome(AGENT1, result.agent1, result.agent1.result, _agent1),
+        *(_outcome(AGENT1, result.agent1, result.agent1.result, _agent1)
+          if result.agent1.reason != NOT_REQUESTED else ()),
         *_outcome(AV, result.agent2.av, result.agent2.av.av_result, _architecture),
-        *_outcome(MA, result.agent2.ma, result.agent2.ma.ma_result, _modules),
+        *_outcome(MA, ma, ma.ma_result, _component_modules if ma.reason == COMPONENT_BASIS else _modules),
     ]
     drafts.sort(key=lambda d: _SEVERITY_RANK[d.severity])
     return _unique(drafts)
@@ -662,6 +668,38 @@ def _diagram(number: int, analysis: dict) -> list[FindingDraft]:
 
 
 # ── Agent 2 MA: module alignment ─────────────────────────────────────────────
+
+
+def _component_modules(payload: ModuleAlignmentResult, _warnings: list[str]) -> list[FindingDraft]:
+    """Module alignment of an architecture check: see architecture_check.py."""
+    wording = {SupportLevel.NONE: ("high", "No module covers the architecture component {}."),
+               SupportLevel.WEAK: ("medium", "The architecture component {} is only weakly covered by the modules."),
+               SupportLevel.MODERATE: ("low", "The architecture component {} is only partly covered by the modules.")}
+    out, unassessed, used = [], [], set()
+    for item in payload.alignments:
+        name = payload.objectives[item.objective_index - 1]
+        used |= set(item.supporting_modules)
+        if item.reasoning.startswith(_NOT_ASSESSED):
+            unassessed.append(name)
+        elif item.support_level in wording:
+            severity, summary = wording[item.support_level]
+            out.append(_draft(
+                MA, severity, "component_module_support", name, summary.format(_quote(name)),
+                component=name, support_level=item.support_level, reasoning=item.reasoning,
+                supporting_modules=[payload.modules[i - 1].split(": ")[0] for i in item.supporting_modules],
+                suggested_action="Add a module for this component, or describe which module implements it."))
+    if unassessed:
+        out.append(_draft(
+            MA, "info", "objectives_not_assessed", "",
+            f"Module coverage could not be assessed automatically for: {_join(unassessed)}."))
+    loose = [m.split(": ")[0] for i, m in enumerate(payload.modules, 1) if i not in used]
+    if loose:
+        out.append(_draft(
+            MA, "medium", "modules_without_component", "",
+            f"{_count(len(loose), 'module')} could not be placed in the architecture diagram: {_join(loose)}.",
+            modules=loose,
+            suggested_action="Show where each module belongs in the architecture diagram, or remove it."))
+    return out
 
 
 def _modules(payload: ModuleAlignmentResult, _warnings: list[str]) -> list[FindingDraft]:

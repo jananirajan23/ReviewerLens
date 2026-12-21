@@ -42,7 +42,7 @@ describe('polling', () => {
     run = makeRun()
     await advance(3_000)
     expect(api.count(RUN)).toBe(3)
-    expect(screen.getByRole('heading', { name: 'Findings' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Feedback' })).toBeInTheDocument()
     await advance(60_000)
     expect(api.count(RUN)).toBe(3)
   })
@@ -72,7 +72,7 @@ describe('running a review again', () => {
     await advance(0)
     expect(screen.getByRole('status')).toHaveTextContent('Waiting to start')
     expect(screen.queryByText('Old finding')).not.toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'Evaluations' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Details' })).not.toBeInTheDocument()
 
     const before = api.count(RUN)
     run = makeRun({ completed_at: '2026-01-10T10:00:00Z' })
@@ -97,7 +97,7 @@ describe('evaluation sections', () => {
       agent2_av: { ...noPayload('failed', 'Text recognition is unavailable.'), diagrams_detected: 0 },
       agent2_ma: noPayload('not_applicable', 'Module alignment starts at R1.'),
     }))
-    const sections = await screen.findByRole('region', { name: 'Evaluations' })
+    const sections = await screen.findByRole('region', { name: 'Details' })
     for (const text of ['Skipped: missing section', 'No literature survey section was found.', 'This evaluation failed',
       'Text recognition is unavailable.', 'Not applicable', 'Module alignment starts at R1.']) {
       expect(within(sections).getByText(text)).toBeInTheDocument()

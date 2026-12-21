@@ -10,8 +10,11 @@ evidence-backed findings, scores, and improvement recommendations.
 
 ## Running the full application
 
-The application (sign-in, projects, stage submissions, reviews, faculty
-feedback, corrective actions) runs from `app.server`. It needs Python 3.12,
+The application runs from `app.server`. A student uploads a report on the
+Literature survey or the Architecture diagrams page and gets a score with
+feedback; the architecture check also compares the diagram's components with
+the report's modules. Faculty see the results and write feedback, which the
+student finds under My project. It needs Python 3.12,
 Node.js, PostgreSQL 15+ and, for the Agent 2 architecture check, Tesseract OCR.
 
 ```bash

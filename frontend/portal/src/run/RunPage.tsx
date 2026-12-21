@@ -7,9 +7,10 @@ import type { ReviewRun } from '../api/types'
 import { useUser } from '../auth'
 import { FeedbackForm, FeedbackThread } from '../components/feedback'
 import { PdfButton } from '../components/project'
+import { ScoreCard } from '../components/ScoreCard'
 import { Badge, ConfirmButton, Empty, ErrorState, LoadedView, Loading, Notice, Panel } from '../components/ui'
 import { errorText, useLoad, useTitle } from '../lib/hooks'
-import { STAGE_LABEL, formatDateTime, formatDuration, isActive, runStatus } from '../lib/labels'
+import { KIND_LABEL, formatDateTime, formatDuration, isActive, runStatus } from '../lib/labels'
 import { AgentSections } from './AgentSections'
 import { FindingsList } from './Findings'
 
@@ -53,7 +54,7 @@ function useRun(id: string) {
 function RunFeedback({ runId, canReview }: { runId: string; canReview: boolean }) {
   const feedback = useLoad(() => api.runFeedback(runId), runId)
   return (
-    <Panel title="Faculty feedback on this submission">
+    <Panel title="Faculty feedback">
       <LoadedView source={feedback}>
         {items => items.length ? <FeedbackThread items={items} /> : <Empty>No overall feedback yet.</Empty>}
       </LoadedView>
@@ -70,15 +71,15 @@ function FindingsPanel({ run, canReview }: { run: ReviewRun; canReview: boolean 
   const findings = useLoad(() => api.findings(run.id), `${run.id}|${run.completed_at}`)
   const complete = run.aggregate_status === 'completed'
   return (
-    <Panel title="Findings">
+    <Panel title="Feedback">
       <LoadedView source={findings}>
         {items => items.length ? (
-          <FindingsList findings={items} projectId={run.project_id} canReview={canReview} onChanged={findings.reload} />
+          <FindingsList findings={items} canReview={canReview} onChanged={findings.reload} />
         ) : (
           <Empty>
             {complete
-              ? 'The evaluation recorded no findings. Faculty still review the report before it progresses.'
-              : 'No findings were recorded, but some checks did not finish. See the evaluation sections below.'}
+              ? 'No problems were found.'
+              : 'No problems were recorded, but part of the check did not finish. See the details below.'}
           </Empty>
         )}
       </LoadedView>
@@ -107,7 +108,7 @@ function RunView({ id }: { id: string }) {
   const user = useUser()
   const canReview = user.role !== 'student'
   const { run, setRun, error, refresh } = useRun(id)
-  useTitle(run ? `${STAGE_LABEL[run.stage]} result, ${run.project_title}` : 'Review result')
+  useTitle(run ? `${KIND_LABEL[run.kind]} result` : 'Result')
 
   if (!run) return error ? <ErrorState error={error} onRetry={refresh} /> : <Loading label="Loading review result" />
   const active = isActive(run.lifecycle_status)
@@ -115,11 +116,12 @@ function RunView({ id }: { id: string }) {
 
   return (
     <>
-      <p className="crumb">{canReview ? <Link to={`/projects/${run.project_id}`}>{run.project_title}</Link> : <Link to="/">My project</Link>}</p>
+      <p className="crumb">{canReview ? <Link to={`/projects/${run.project_id}`}>{run.project_title}</Link> 
+        : run.kind === 'full' ? <Link to="/">My project</Link> : <Link to={`/${run.kind}`}>{KIND_LABEL[run.kind]}</Link>}</p>
       <header className="page-head">
         <div>
-          <h1>{STAGE_LABEL[run.stage]} review result</h1>
-          <p className="muted wrap">{!canReview && `${run.project_title} · `}Attempt {run.attempt_no} · {run.original_filename}</p>
+          <h1>{KIND_LABEL[run.kind]} result</h1>
+          <p className="muted wrap">{!canReview && `${run.project_title} · `}{run.original_filename}</p>
         </div>
         <div role="status"><Badge {...runStatus(run.lifecycle_status, run.aggregate_status)} /></div>
       </header>
@@ -147,6 +149,7 @@ function RunView({ id }: { id: string }) {
         </Notice>
       )}
 
+      {finished && run.score && <ScoreCard score={run.score} />}
       {finished && <FindingsPanel run={run} canReview={canReview} />}
       {!active && <RunFeedback runId={run.id} canReview={canReview} />}
       {finished && <AgentSections run={run} />}

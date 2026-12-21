@@ -2,7 +2,7 @@
 import { render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { vi } from 'vitest'
-import type { CorrectiveAction, Finding, ReviewRun, Role, TokenResponse } from './api/types'
+import type { Finding, ReviewRun, Role, TokenResponse } from './api/types'
 import { App } from './App'
 import { AuthProvider } from './auth'
 
@@ -42,14 +42,8 @@ export const makeRun = (over: Partial<ReviewRun> = {}): ReviewRun => ({
   original_filename: 'report.pdf', lifecycle_status: 'completed', aggregate_status: 'partial', processing_warnings: [],
   queued_at: '2026-01-10T09:00:00Z', started_at: '2026-01-10T09:00:05Z', completed_at: '2026-01-10T09:03:05Z',
   duration_ms: 180_000, last_error: null, can_retry: false, agent1: null, agent2_av: null, agent2_ma: null, findings_count: 0,
+  kind: 'full', score: null,
   ...over,
-})
-
-export const makeAction = (over: Partial<CorrectiveAction> = {}): CorrectiveAction => ({
-  id: 'action-1', finding_id: 'finding-1', finding_summary: 'Objective 2 is not supported', finding_severity: 'high',
-  finding_source: 'agent1', run_id: 'run-1', stage: 'R1', instruction: 'Add sources for objective 2', assigned_to: 'student-1',
-  assigned_to_name: 'Test student', status: 'open', resolution_submission_id: null, due_at: null, closed_at: null,
-  created_at: '2026-01-11T09:00:00Z', allowed_transitions: [], ...over,
 })
 
 export const makeFinding = (over: Partial<Finding> = {}): Finding => ({

@@ -9,7 +9,14 @@ import { asNumber, asObj, asObjs, asText, asTexts, type Obj } from '../lib/read'
 const SUPPORT_LABEL: Record<SupportLevel, string> = {
   strong: 'Strong support', moderate: 'Moderate support', weak: 'Weak support', none: 'No support',
 }
+const COVERED: Record<SupportLevel, { label: string; tone: Tone }> = {
+  strong: { label: 'Yes', tone: 'strong' },
+  moderate: { label: 'Partly', tone: 'moderate' },
+  weak: { label: 'Weakly', tone: 'weak' },
+  none: { label: 'No module', tone: 'weak' },
+}
 const COVERAGE_LABEL = { strong: 'Well covered', moderate: 'Partly covered', weak: 'Weakly covered', missing: 'Not covered' }
+const COMPONENT_VERSION = 'phase2.agent2ma.components.v1'
 const PRIORITY_TONE: Record<string, Tone> = { high: 'weak', medium: 'moderate', low: 'none' }
 
 /**
@@ -175,10 +182,12 @@ function Diagram({ data, number }: { data: Obj; number: number }) {
   const uncertain = asTexts(check.uncertain_findings)
   const warnings = [...asTexts(evidence.extraction_warnings), ...asTexts(data.analysis_warnings)]
   const page = asText(candidate.page)
+  // The AI sometimes calls a diagram consistent and still lists components it lacks.
+  const incomplete = status === 'consistent' && asObjs(check.potentially_missing).length > 0
 
   return (
-    <ExpandableSection level="sub" defaultOpen title={`Diagram ${number}${page && ` (page ${page})`}`} subtitle={asText(candidate.caption).replace(/^(\w+\.? \d+[.:]?\s+)(?:\1)+/i, "$1") || undefined}
-      badge={<Badge {...(DIAGRAM_STATUS[status] ?? { label: 'Status not recorded', tone: 'muted' })} />}>
+    <ExpandableSection level="sub" defaultOpen title={`Diagram ${number}${page && ` (page ${page})`}`} subtitle={asText(candidate.caption).replace(/\s+/g, ' ').replace(/^(\w+\.? \d+[.:]?\s+)(?:\1)+/i, "$1") || undefined}
+      badge={<Badge {...(incomplete ? { label: 'Components missing', tone: 'moderate' } : DIAGRAM_STATUS[status] ?? { label: 'Status not recorded', tone: 'muted' })} />}>
       <div className="stack">
         {(technicalError || status === 'llm_error') && (
           <Notice tone="error" title="This diagram could not be verified">
@@ -188,9 +197,9 @@ function Diagram({ data, number }: { data: Obj; number: number }) {
         )}
         {asText(candidate.detection_status) === 'uncertain' && <Notice tone="warn">It is uncertain whether this figure is an architecture diagram.</Notice>}
         {asText(check.status_reasoning) && <p>{asText(check.status_reasoning)}</p>}
-        <Pairs title="Matched components" items={asObjs(check.matched_components)} detail="reasoning" name={m => {
-          const label = asText(m.diagram_component)
-          return label ? `${asText(m.paper_name)} (in the diagram: ${inDiagram(label)})` : asText(m.paper_name)
+        <Pairs title="Matched components" items={asObjs(check.matched_components).filter(m => asText(m.diagram_component))} detail="reasoning" name={m => {
+          const [name, label] = [asText(m.paper_name), inDiagram(asText(m.diagram_component))]
+          return label.toLowerCase() === name.toLowerCase() ? name : `${name} (in the diagram: ${label})`
         }} />
         <Pairs title="Potentially missing from the diagram" items={asObjs(check.potentially_missing)} detail="reasoning" name={m => asText(m.component)}
           note="Described in the report but not detected in the image. The label may simply have been unreadable." />
@@ -223,19 +232,27 @@ function Architecture({ data }: { data: Agent2AvPayload }) {
   )
 }
 
-function ModuleAlignment({ data }: { data: Agent2MaPayload }) {
-  const moduleName = (index: number) => data.modules[index - 1] ?? `Module ${index}`
+/** `byComponent`: modules were compared with the diagram's components, which take the place of objectives. */
+function ModuleAlignment({ data, byComponent }: { data: Agent2MaPayload; byComponent: boolean }) {
+  // The name may be followed by ": description".
+  const moduleName = (index: number) => data.modules[index - 1]?.split(': ')[0] ?? `Module ${index}`
+  const used = new Set(data.alignments.flatMap(a => a.supporting_modules))
+  const unplaced = byComponent ? data.modules.map((_, i) => i + 1).filter(i => !used.has(i)) : data.unmatched_modules
   return (
     <>
       {data.alignments.length ? (
-        <TableWrap label="Objectives and modules">
+        <TableWrap label={`${byComponent ? 'Components' : 'Objectives'} and modules`}>
           <table>
-            <thead><tr><th scope="col">Objective</th><th scope="col">Support</th><th scope="col">Modules</th><th scope="col">Reasoning</th></tr></thead>
+            <thead><tr><th scope="col">{byComponent ? 'Architecture component' : 'Objective'}</th><th scope="col">{byComponent ? 'Covered' : 'Support'}</th><th scope="col">Modules</th><th scope="col">Reasoning</th></tr></thead>
             <tbody>
               {data.alignments.map(a => (
                 <tr key={a.objective_index}>
                   <td>{a.objective_index}. {a.objective_text}</td>
-                  <td><Support level={a.support_level} reasoning={a.reasoning} /></td>
+                  <td>
+                    {byComponent && !NOT_ASSESSED.test(a.reasoning)
+                      ? <Badge {...COVERED[a.support_level]} />
+                      : <Support level={a.support_level} reasoning={a.reasoning} />}
+                  </td>
                   <td>{a.supporting_modules.length ? <ul>{a.supporting_modules.map(m => <li key={m}>{moduleName(m)}</li>)}</ul> : 'None'}</td>
                   <td className="reasoning-cell">{a.reasoning}</td>
                 </tr>
@@ -243,9 +260,11 @@ function ModuleAlignment({ data }: { data: Agent2MaPayload }) {
             </tbody>
           </table>
         </TableWrap>
-      ) : <Empty>No objectives were compared with modules.</Empty>}
-      <Sub title="Modules that serve no stated objective" empty={data.unmatched_modules.length ? undefined : data.modules.length ? 'Every module supports at least one objective.' : 'No modules were identified in the report.'}>
-        <Bullets items={data.unmatched_modules.map(moduleName)} />
+      ) : <Empty>Nothing was compared with the modules.</Empty>}
+      <Sub title={byComponent ? 'Modules missing from the diagram' : 'Modules that serve no stated objective'}
+        empty={unplaced.length ? undefined : !data.modules.length ? 'No modules were identified in the report.'
+          : byComponent ? 'Every module belongs to a component in the diagram.' : 'Every module supports at least one objective.'}>
+        <Bullets items={unplaced.map(moduleName)} />
       </Sub>
       {data.analysis_warnings.length > 0 && <Sub title="Limits of this evaluation"><Bullets items={data.analysis_warnings} /></Sub>}
     </>
@@ -257,17 +276,17 @@ const OUTCOME: Partial<Record<string, { tone: 'info' | 'warn' | 'error'; title: 
   needs_manual_verification: { tone: 'warn', title: 'Faculty should check this part manually' },
   failed: { tone: 'error', title: 'This evaluation failed' },
   skipped_missing_inputs: { tone: 'warn', title: 'Skipped because a required section was not found' },
-  not_applicable: { tone: 'info', title: 'Not part of this stage' },
+  not_applicable: { tone: 'info', title: 'Not part of this check' },
 }
 
-function AgentSection<P>({ title, result, children }: { title: string; result: AgentResult<P> | null; children: (payload: P) => ReactNode }) {
+function AgentSection<P>({ title, result, open, children }: { title: string; result: AgentResult<P> | null; open: boolean; children: (payload: P) => ReactNode }) {
   const status = result && !result.applicable ? 'not_applicable' : result?.status
   const badge = status ? AGENT_STATUS[status] : { label: 'No result', tone: 'weak' as const }
   const outcome = status ? OUTCOME[status] : { tone: 'error' as const, title: 'No result was recorded for this evaluation' }
   // Failed or skipped checks can still carry an empty payload, which must not read as "nothing wrong".
   const payload = status && status !== 'failed' && status !== 'skipped_missing_inputs' && status !== 'not_applicable' ? result?.payload : null
   return (
-    <ExpandableSection title={title} badge={<Badge {...badge} />} defaultOpen={outcome !== undefined}>
+    <ExpandableSection title={title} badge={<Badge {...badge} />} defaultOpen={open || outcome !== undefined}>
       <ErrorBoundary label={title}>
         {outcome && <Notice tone={outcome.tone} title={outcome.title}>{result?.reason}</Notice>}
         {!outcome && result?.reason && <p className="muted">{result.reason}</p>}
@@ -279,12 +298,21 @@ function AgentSection<P>({ title, result, children }: { title: string; result: A
 }
 
 export function AgentSections({ run }: { run: ReviewRun }) {
+  const open = run.kind !== 'full'
   return (
     <section className="agents" aria-labelledby="evaluations-heading">
-      <h2 id="evaluations-heading">Evaluations</h2>
-      <AgentSection title="Literature survey verification" result={run.agent1}>{p => <Literature data={p} />}</AgentSection>
-      <AgentSection title="Architecture verification" result={run.agent2_av}>{p => <Architecture data={p} />}</AgentSection>
-      <AgentSection title="Module alignment" result={run.agent2_ma}>{p => <ModuleAlignment data={p} />}</AgentSection>
+      <h2 id="evaluations-heading">Details</h2>
+      {run.kind !== 'architecture' && (
+        <AgentSection title="Literature survey" result={run.agent1} open={open}>{p => <Literature data={p} />}</AgentSection>
+      )}
+      {run.kind !== 'literature' && (
+        <>
+          <AgentSection title="Module alignment" result={run.agent2_ma} open={open}>
+            {p => <ModuleAlignment data={p} byComponent={run.agent2_ma?.payload_schema_version === COMPONENT_VERSION} />}
+          </AgentSection>
+          <AgentSection title="Architecture diagram" result={run.agent2_av} open={open}>{p => <Architecture data={p} />}</AgentSection>
+        </>
+      )}
     </section>
   )
 }

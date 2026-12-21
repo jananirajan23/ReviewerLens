@@ -24,6 +24,7 @@ from app.db.models import ReviewRun, RunClaim, Submission
 from app.persistence import pending_writes, storage
 from app.persistence.results import OwnershipLost, persist_completion, persist_failure
 from app.review.concurrency import ReviewQueueFullError, ServiceShuttingDownError, is_shutting_down
+from app.persistence.architecture_check import VERSION as ARCHITECTURE_VERSION
 from app.persistence.background import run_review
 from app.review.overrides import ReviewOverrides
 from app.review.stages import ReviewStage
@@ -170,7 +171,7 @@ class ReviewWorker:
     async def _run(self, conn: AsyncConnection, run_id: uuid.UUID) -> None:
         row = (await conn.execute(
             select(Submission.storage_object_key, Submission.original_filename,
-                   Submission.overrides_json, ReviewRun.stage)
+                   Submission.overrides_json, ReviewRun.stage, ReviewRun.orchestrator_version)
             .join(ReviewRun, ReviewRun.submission_id == Submission.id)
             .where(ReviewRun.id == run_id)
         )).one()
@@ -184,6 +185,7 @@ class ReviewWorker:
             result = await run_review(
                 pdf_bytes, row.original_filename, ReviewStage(row.stage),
                 ReviewOverrides(**(row.overrides_json or {})),
+                architecture_only=row.orchestrator_version == ARCHITECTURE_VERSION,
             )
         except Exception as exc:
             error = exc

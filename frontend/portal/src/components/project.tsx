@@ -2,65 +2,10 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/endpoints'
 import { openPdf } from '../api/client'
-import type { ProjectDetail, StageState, SubmissionSummary, Team, TimelineEvent } from '../api/types'
-import { useAction } from '../lib/hooks'
-import {
-  PROJECT_STATUS, STAGE_LABEL, formatDateTime, formatSize, humanise, isActive, runStatus,
-} from '../lib/labels'
-import { Badge, ConfirmButton, Empty, Field, FormError, Panel, TableWrap } from './ui'
-
-export function ProjectHeading({ project }: { project: ProjectDetail }) {
-  const facts = [project.team_name, project.department, project.program].filter(Boolean).join(' · ')
-  return (
-    <header className="page-head">
-      <div>
-        <h1>{project.title}</h1>
-        <p className="muted">{facts}</p>
-      </div>
-      <Badge {...PROJECT_STATUS[project.status]} />
-    </header>
-  )
-}
-
-const evaluationsAt = (s: StageState) =>
-  [s.agent1 && 'Literature survey', s.agent2_av && 'Architecture', s.agent2_ma && 'Module alignment']
-    .filter(Boolean).join(', ')
-
-export function StageTracker({ project }: { project: ProjectDetail }) {
-  const stages = [...project.stages].sort((a, b) => a.order_index - b.order_index)
-  return (
-    <ol className="stages" aria-label="Review stages">
-      {stages.map(s => {
-        const current = s.stage === project.current_stage
-        return (
-          <li key={s.stage} className={`stage ${s.unlocked ? '' : 'stage-locked'} ${current ? 'stage-current' : ''}`}
-            aria-current={current ? 'step' : undefined}>
-            <div className="stage-top">
-              <h3>{STAGE_LABEL[s.stage]}</h3>
-              <span className="stage-flag">{current ? 'Current stage' : s.unlocked ? 'Unlocked' : 'Locked'}</span>
-            </div>
-            <p className="small muted">Checks: {evaluationsAt(s)}</p>
-            {s.latest_lifecycle
-              ? <div className="stage-status"><Badge {...runStatus(s.latest_lifecycle, s.latest_aggregate)} /></div>
-              : s.unlocked && <p className="small">No submission yet</p>}
-            {!s.unlocked && s.locked_reason && <p className="small">{s.locked_reason}</p>}
-            {s.blocking_actions > 0 && (
-              <p className="small blocking">
-                {s.blocking_actions} corrective {s.blocking_actions === 1 ? 'action blocks' : 'actions block'} later stages
-              </p>
-            )}
-            {s.latest_run_id && (
-              <Link className="small" to={`/runs/${s.latest_run_id}`}>
-                {isActive(s.latest_lifecycle) ? 'Follow evaluation' : 'View latest result'}
-                <span className="sr-only"> for {STAGE_LABEL[s.stage]}</span>
-              </Link>
-            )}
-          </li>
-        )
-      })}
-    </ol>
-  )
-}
+import type { SubmissionSummary, Team } from '../api/types'
+import { useAction, useLoad } from '../lib/hooks'
+import { KIND_LABEL, formatDateTime, formatSize, runStatus } from '../lib/labels'
+import { Badge, ConfirmButton, Empty, Field, FormError, LoadedView, Panel, TableWrap } from './ui'
 
 export function PdfButton({ submissionId, filename, label = 'Open PDF' }: { submissionId: string; filename: string; label?: string }) {
   const { busy, error, run } = useAction()
@@ -75,33 +20,30 @@ export function PdfButton({ submissionId, filename, label = 'Open PDF' }: { subm
   )
 }
 
-export function SubmissionsTable({ submissions }: { submissions: SubmissionSummary[] }) {
-  if (!submissions.length) return <Empty>No reports have been submitted yet.</Empty>
-  const rows = [...submissions].sort((a, b) => b.submitted_at.localeCompare(a.submitted_at))
+export function ResultsTable({ results, showKind }: { results: SubmissionSummary[]; showKind?: boolean }) {
+  const rows = [...results].sort((a, b) => b.submitted_at.localeCompare(a.submitted_at))
   return (
-    <TableWrap label="Submissions">
+    <TableWrap label="Results">
       <table>
         <thead>
           <tr>
-            <th scope="col">Stage</th><th scope="col">Report</th><th scope="col">Submitted</th>
-            <th scope="col">Evaluation</th><th scope="col">Findings</th><th scope="col"><span className="sr-only">Actions</span></th>
+            {showKind && <th scope="col">Checked</th>}
+            <th scope="col">Report</th><th scope="col">Uploaded</th><th scope="col">Status</th>
+            <th scope="col">Score</th><th scope="col"><span className="sr-only">Actions</span></th>
           </tr>
         </thead>
         <tbody>
-          {rows.map(s => (
-            <tr key={s.id}>
-              <td className="nowrap">{STAGE_LABEL[s.stage]}, attempt {s.attempt_no}</td>
-              <td><span className="filename">{s.original_filename}</span><span className="small muted block">{formatSize(s.file_size_bytes)}</span></td>
-              <td>{formatDateTime(s.submitted_at)}<span className="small muted block">{s.submitted_by_name}</span></td>
-              <td>
-                <Badge {...runStatus(s.lifecycle_status, s.aggregate_status)} />
-                {s.ingestion_status === 'failed' && <span className="small muted block">The PDF could not be read</span>}
-              </td>
-              <td>{s.lifecycle_status === 'completed' ? s.findings_count : '—'}</td>
+          {rows.map(r => (
+            <tr key={r.id}>
+              {showKind && <td>{KIND_LABEL[r.kind]}</td>}
+              <td><span className="filename">{r.original_filename}</span><span className="small muted block">{formatSize(r.file_size_bytes)}</span></td>
+              <td>{formatDateTime(r.submitted_at)}<span className="small muted block">{r.submitted_by_name}</span></td>
+              <td><Badge {...runStatus(r.lifecycle_status, r.aggregate_status)} /></td>
+              <td className="nowrap">{r.score === null ? '—' : <><strong>{r.score}</strong> / 100</>}</td>
               <td>
                 <div className="row">
-                  <Link to={`/runs/${s.run_id}`}>View result</Link>
-                  <PdfButton submissionId={s.id} filename={s.original_filename} label="PDF" />
+                  <Link to={`/runs/${r.run_id}`}>View result<span className="sr-only"> for {r.original_filename}</span></Link>
+                  <PdfButton submissionId={r.id} filename={r.original_filename} label="PDF" />
                 </div>
               </td>
             </tr>
@@ -109,6 +51,28 @@ export function SubmissionsTable({ submissions }: { submissions: SubmissionSumma
         </tbody>
       </table>
     </TableWrap>
+  )
+}
+
+export function ProjectFeedbackPanel({ projectId, empty }: { projectId: string; empty: string }) {
+  const feedback = useLoad(() => api.feedback(projectId), projectId)
+  return (
+    <Panel title="Faculty feedback">
+      <LoadedView source={feedback}>
+        {items => items.length ? (
+          <ul className="plain-list">
+            {items.map(f => (
+              <li key={f.id}>
+                <p className="small muted"><strong>{f.author_name}</strong>, <time dateTime={f.created_at}>{formatDateTime(f.created_at)}</time></p>
+                <p className="prewrap">{f.body}</p>
+                {f.finding_summary && <p className="small wrap"><strong>About:</strong> {f.finding_summary}</p>}
+                <p className="small wrap"><Link to={`/runs/${f.run_id}`}>{KIND_LABEL[f.kind]}: {f.original_filename}</Link></p>
+              </li>
+            ))}
+          </ul>
+        ) : <Empty>{empty}</Empty>}
+      </LoadedView>
+    </Panel>
   )
 }
 
@@ -153,30 +117,5 @@ export function TeamPanel({ team, meId, onChanged }: { team: Team; meId?: string
         </form>
       )}
     </Panel>
-  )
-}
-
-function eventFacts(details: Record<string, unknown> | null): string {
-  return Object.entries(details ?? {})
-    .filter(([k, v]) => !/(^|_)ids?$/.test(k) && ['string', 'number', 'boolean'].includes(typeof v) && v !== '')
-    .map(([k, v]) => `${humanise(k)}: ${typeof v === 'boolean' ? (v ? 'yes' : 'no') : typeof v === 'string' && /^[a-z]+(_[a-z]+)+$/.test(v) ? humanise(v) : v}`)
-    .join(' · ')
-}
-
-export function Timeline({ events }: { events: TimelineEvent[] }) {
-  if (!events.length) return <Empty>No activity recorded yet.</Empty>
-  return (
-    <ol className="timeline">
-      {[...events].sort((a, b) => b.created_at.localeCompare(a.created_at)).map(e => {
-        const facts = eventFacts(e.details)
-        return (
-          <li key={e.id}>
-            <div><strong>{humanise(e.action)}</strong>{e.run_id && <> · <Link to={`/runs/${e.run_id}`}>View result</Link></>}</div>
-            <div className="small muted">{e.actor_name ?? 'System'}, <time dateTime={e.created_at}>{formatDateTime(e.created_at)}</time></div>
-            {facts && <div className="small wrap">{facts}</div>}
-          </li>
-        )
-      })}
-    </ol>
   )
 }
