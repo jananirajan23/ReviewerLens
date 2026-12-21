@@ -266,6 +266,26 @@ def test_derived_gaps():
         ("low", "No Tamil data"), ("info", "No mobile studies")]
 
 
+def test_the_same_point_is_reported_once():
+    """As the LLM words it: a recommendation, a topic and a gap about one thing."""
+    out = derive(agent1(
+        coverage=topics(topic("Clinician alerting dashboard with audit trail", "weak")),
+        gap=ResearchGapResult(derived_gaps=[
+            DerivedGap(description="Missing reproducible benchmark for accuracy, latency and alert loss.", reasoning="r"),
+            DerivedGap(description="No studies in rural clinics", reasoning="r")]),
+        recs=[recommend("No documented clinician dashboard with audit trail", "high"),
+              recommend("Missing reproducible benchmark for evaluating accuracy, latency, alert loss", "high")]))
+    assert [d.detail["category"] for d in out] == ["recommendation", "topic_coverage", "derived_gap"]
+    assert only(out, "topic_coverage").detail["recommendations"][0]["issue"].startswith("No documented")
+    assert only(out, "derived_gap").detail["description"] == "No studies in rural clinics"
+
+
+def test_partly_covered_objective_is_a_low_module_finding():
+    d = only(derive(ma_=ma([(1, "moderate", [2])])),
+             "objective_module_support")
+    assert (d.source, d.severity) == ("agent2ma", "low") and "partly covered" in d.summary
+
+
 def test_unmatched_and_partly_matched_citations_are_one_finding():
     out = derive(agent1(survey="A [1]. B [7]. B again [7]. C (Zed, 2019). D [1, 99].", references=1))
     (d,) = out

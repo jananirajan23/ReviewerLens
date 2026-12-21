@@ -177,7 +177,7 @@ function Diagram({ data, number }: { data: Obj; number: number }) {
   const page = asText(candidate.page)
 
   return (
-    <ExpandableSection level="sub" defaultOpen title={`Diagram ${number}${page && ` (page ${page})`}`} subtitle={asText(candidate.caption) || undefined}
+    <ExpandableSection level="sub" defaultOpen title={`Diagram ${number}${page && ` (page ${page})`}`} subtitle={asText(candidate.caption).replace(/^(\w+\.? \d+[.:]?\s+)(?:\1)+/i, "$1") || undefined}
       badge={<Badge {...(DIAGRAM_STATUS[status] ?? { label: 'Status not recorded', tone: 'muted' })} />}>
       <div className="stack">
         {(technicalError || status === 'llm_error') && (

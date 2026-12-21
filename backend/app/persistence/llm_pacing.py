@@ -52,14 +52,19 @@ class PacedLLMClient(LLMClient):
                 _not_before = max(_not_before, time.monotonic() + wait)
 
 
+_is_active: Callable[[], bool] = lambda: False
+
+
 def install(active: Callable[[], bool]) -> None:
     """Give the orchestrator patient clients whenever ``active()``."""
+    global _is_active
+    _is_active = active
     original = orchestrator.build_clients_for_run
     if getattr(original, "_paces_llm", False):
         return
 
     def build_clients_for_run() -> ReviewLLMClients:
-        if not active():
+        if not _is_active():
             return original()
         return ReviewLLMClients(agent1=PacedLLMClient(), av=PacedLLMClient(), ma=PacedLLMClient())
     build_clients_for_run._paces_llm = True

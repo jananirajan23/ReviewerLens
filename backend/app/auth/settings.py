@@ -29,6 +29,8 @@ class PlatformSettings(BaseSettings):
     report_storage_root: str = "report_storage"
     # How long one background review may wait, in total, for LLM rate limits.
     llm_rate_limit_wait_sec: float = 15 * 60
+    # The same for looking up the cited papers.
+    metadata_wait_sec: float = 30
     # The single-agent Phase 1 endpoints carry no authentication.
     standalone_tools_enabled: bool = True
 

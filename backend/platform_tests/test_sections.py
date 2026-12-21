@@ -60,19 +60,24 @@ NUMBERED = _pdf(("h", "1. Introduction"), BODY, ("h", "2. Literature Survey"), B
 def test_sections_that_share_pages_are_found(monkeypatch):
     modules = _identify(monkeypatch, "identify_modules", NUMBERED)
     assert modules.status == SectionStatus.FOUND
-    assert _parse_module_list(modules.section_text) == ["Login", "Reports"]
+    listed = _parse_module_list(modules.section_text)
+    assert [name.split(":")[0] for name in listed] == ["Login", "Reports"]
+    assert "describe the work" in listed[0]
     assert "Conclusion" not in modules.section_text
 
 
 @pytest.mark.parametrize("lines, expected", [
-    (["M1: Login", "Checks the user.", "M2: Reports"], ["Login", "Reports"]),
-    (["Module 1: Login", "- reads a form", "- checks it", "Module 2: Reports"], ["Login", "Reports"]),
-    (["4.1 Login", "Runs in 3 steps.", "4.1.1 Input", "4.2 Reports"], ["Login", "Reports"]),
+    (["M1: Login", "Checks the user.", "M2: Reports"], ["Login: Checks the user.", "Reports"]),
+    (["Module 1: Login", "- reads a form", "- checks it", "Module 2: Reports"],
+     ["Login: reads a form checks it", "Reports"]),
+    (["4.1 Login", "Runs in 3 steps.", "4.1.1 Input", "4.2 Reports"],
+     ["Login: Runs in 3 steps. Input", "Reports"]),
     (["1. Login: checks who the user is.", "2) Reports"], ["Login: checks who the user is.", "Reports"]),
     (["M1 \u00b7 Login", "M2 \u00b7 Reports"], ["Login", "Reports"]),
     (["- Login", "\u2022 Reports"], ["Login", "Reports"]),
     (["-", "Login", "-", "Reports"], ["Login", "Reports"]),
-    ([("b", "Login"), "Checks the user.", ("b", "Reports"), "Shows totals."], ["Login", "Reports"]),
+    ([("b", "Login"), "Checks the user.", ("b", "Reports"), "Shows totals."],
+     ["Login: Checks the user.", "Reports: Shows totals."]),
     (["The system has 3 parts that work together."], []),
 ])
 def test_common_module_list_styles_are_understood(monkeypatch, lines, expected):

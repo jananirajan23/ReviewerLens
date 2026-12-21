@@ -24,7 +24,14 @@ first time, unless `DATABASE_URL` is already set in `backend/.env`. `--demo`
 adds the accounts `admin@`, `faculty@`, `student@` and `teammate@example.com`;
 their password is `DEMO_USER_PASSWORD` in `backend/.env`. For a real first
 administrator use `python -m app.auth.bootstrap` instead (see `--help`).
-Set `LLM_API_KEY` for the agents.
+Set `LLM_API_KEY` for the agents. A free `SEMANTIC_SCHOLAR_API_KEY` lets them
+read the abstracts of cited papers.
+
+`data/demo_reports/` has two sample reports: one with three deliberate mistakes
+and one with them corrected (`scripts/make_demo_reports.py` lists them).
+`python scripts/dev_db.py backup` saves the data and `restore` brings it back,
+for example to repeat a demonstration.
+Diagrams must be embedded as images; ones drawn as PDF vectors are not detected.
 
 ```bash
 cd backend && python -m pytest platform_tests   # needs PostgreSQL

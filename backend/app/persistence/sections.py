@@ -14,6 +14,7 @@ import logging
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from textwrap import shorten
 from typing import Callable
 
 import fitz
@@ -147,7 +148,7 @@ def _is_title(text: str) -> bool:
 
 
 def module_list(section: Section) -> str:
-    """The section with one "M1. Name" line per module.
+    """The section as one "M1. Name: description" line per module.
 
     The Phase 1 parser reads only some list styles: not "M1: Name",
     "Module 1: Name" or "4.1 Name", nor names that are just bold. It also
@@ -171,9 +172,13 @@ def module_list(section: Section) -> str:
         return "\n".join(_BULLET.sub("- ", line) for line in lines)
     else:
         names = {i: line for i, line in enumerate(lines) if line in section.emphasised and _is_title(line)}
-    numbers = {index: number for number, index in enumerate(names, 1)}
-    return "\n".join(f"M{numbers[i]}. {names[i]}" if i in names else _LIST_MARK.sub("", line)
-                     for i, line in enumerate(lines))
+    starts = [*names, len(lines)]
+    out = lines[:starts[0]]
+    for number, (start, end) in enumerate(zip(starts, starts[1:]), 1):
+        # The alignment check sees only these lines, so keep the description.
+        about = " ".join(_LIST_MARK.sub("", line) for line in lines[start + 1:end])
+        out.append(f"M{number}. {names[start]}" + (f": {shorten(about, 240, placeholder=' ...')}" if about else ""))
+    return "\n".join(_LIST_MARK.sub("", line) if i < starts[0] else line for i, line in enumerate(out))
 
 
 def _identify(original: Callable, sections: list[Section], document: ExtractedDocument,
@@ -198,8 +203,13 @@ _IDENTIFIERS = ("identify_literature", "identify_architecture", "identify_module
                 "identify_results", "identify_conclusion", "identify_references_section")
 
 
+_is_active: Callable[[], bool] = lambda: False
+
+
 def install(active: Callable[[], bool]) -> None:
     """Use the divided report in SharedDocument.build whenever ``active()``."""
+    global _is_active
+    _is_active = active
     extract = shared_document.extract_document
     if getattr(extract, "_divides_sections", False):
         return
@@ -207,7 +217,7 @@ def install(active: Callable[[], bool]) -> None:
     def extract_document(pdf_bytes: bytes, filename: str) -> ExtractedDocument:
         document = extract(pdf_bytes, filename)
         found = None
-        if active():
+        if _is_active():
             try:
                 found = split_sections(document, pdf_bytes)
             except Exception:  # noqa: BLE001 - the original identification still works

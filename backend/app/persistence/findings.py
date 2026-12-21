@@ -276,15 +276,16 @@ def _objectives(
         if held is None or levels.index(item.support_level) < levels.index(held.support_level):
             worst[item.objective_index] = item
 
+    severities = {**_SUPPORT_SEVERITY, SupportLevel.MODERATE: "low"}
     found: dict[int, FindingDraft] = {}
     unassessed: list[int] = []
     for index, item in sorted(worst.items()):
         text = texts[index - 1] if texts and index <= len(texts) else item.objective_text
         if item.reasoning.startswith(_NOT_ASSESSED) or _PLACEHOLDER_TEXT in text:
             unassessed.append(index)
-        elif item.support_level in _SUPPORT_SEVERITY:
+        elif item.support_level in wording:
             found[index] = _draft(
-                source, _SUPPORT_SEVERITY[item.support_level], category, text or index,
+                source, severities[item.support_level], category, text or index,
                 wording[item.support_level].format(index) + (f": {_quote(text)}" if text else "."),
                 objective_index=index, objective_text=text,
                 support_level=item.support_level, reasoning=item.reasoning,
@@ -393,9 +394,10 @@ def _agent1(payload: Agent1PreviewPayload, warnings: list[str]) -> list[FindingD
         )
         out.append(claimed_finding)
 
+    gaps: list[FindingDraft] = []
     for gap in payload.research_gap.derived_gaps:
         if _text(gap.description) and _PLACEHOLDER_TEXT not in gap.description:
-            out.append(_draft(
+            gaps.append(_draft(
                 AGENT1, sev("low" if gap.related_objectives else "info"), "derived_gap",
                 gap.description, f"Possible gap in the literature: {_text(gap.description)}",
                 description=gap.description, reasoning=gap.reasoning,
@@ -448,6 +450,11 @@ def _agent1(payload: Agent1PreviewPayload, warnings: list[str]) -> list[FindingD
                 continue
             if indices <= set(objectives):
                 targets = [objectives[i] for i in sorted(indices)]
+        if not match and not targets:
+            # The LLM rarely repeats a topic's exact name, so compare the words.
+            targets = ([d for name, d in topics.items() if _same_point(issue, name)]
+                       or [d for d in objectives.values() if _same_point(issue, d.detail["objective_text"])])
+        gaps = [g for g in gaps if not _same_point(issue, g.detail["description"])]
         if targets:
             for target in targets:
                 _attach(target, rec)
@@ -458,7 +465,24 @@ def _agent1(payload: Agent1PreviewPayload, warnings: list[str]) -> list[FindingD
             reasoning=rec.why_it_matters, suggested_action=rec.suggested_action,
             objective_indices=rec.related_objective_indices, topics=rec.related_topics,
         ))
-    return out
+    return out + gaps
+
+
+# Phase 1 joins the label and the caption line: "Figure 1. Figure 1. Overview".
+_REPEATED_LABEL = re.compile(r"^(\w+\.? \d+[.:]?\s+)(?:\1)+", re.I)
+_FILLER = frozenset(
+    "a an and any are as at be been between by does for from has have in into is it its lack lacking lacks "
+    "limited meet meeting meets missing no not of on or over possible that the this to under using weak "
+    "weakly with without yet coverage covered evidence evaluated insufficient documented existing "
+    "literature survey study studies cited provide provides".split())
+
+
+def _same_point(a: str, b: str) -> bool:
+    """Whether the shorter text says little that the longer one does not."""
+    first, second = ({w[:6] for w in re.findall(r"[a-z0-9]+", text.casefold())
+                      if w not in _FILLER and len(w) > 1} for text in (a, b))
+    small = min(len(first), len(second))
+    return small >= 2 and len(first & second) / small >= 0.7
 
 
 def _attach(target: FindingDraft, rec: Any) -> None:
@@ -558,7 +582,7 @@ def _architecture(payload: Agent2AvPayload, _warnings: list[str]) -> list[Findin
 def _diagram(number: int, analysis: dict) -> list[FindingDraft]:
     candidate = _dict(analysis.get("diagram_candidate"))
     check = _dict(analysis.get("verification"))
-    page, caption = _text(candidate.get("page")), _text(candidate.get("caption"))
+    page, caption = _text(candidate.get("page")), _REPEATED_LABEL.sub(r"\1", _text(candidate.get("caption")))
     diagram_id = _text(candidate.get("diagram_id")) or f"diagram {number}"
     where = "the architecture diagram " + (f"on page {page}" if page else f"no. {number}")
     if caption:
@@ -644,7 +668,8 @@ def _modules(payload: ModuleAlignmentResult, _warnings: list[str]) -> list[Findi
     objectives, unassessed = _objectives(
         MA, "objective_module_support", payload.alignments,
         {SupportLevel.NONE: "No proposed module was found to address objective {}",
-         SupportLevel.WEAK: "Objective {} is only weakly covered by the proposed modules"},
+         SupportLevel.WEAK: "Objective {} is only weakly covered by the proposed modules",
+         SupportLevel.MODERATE: "Objective {} is only partly covered by the proposed modules"},
         "Add or extend a module to address this objective, or revise the objective.",
         "supporting_modules", payload.objectives,
     )
@@ -657,7 +682,7 @@ def _modules(payload: ModuleAlignmentResult, _warnings: list[str]) -> list[Findi
     loose = [i for i in sorted(set(payload.unmatched_modules) - used)
              if 1 <= i <= len(payload.modules)]
     if loose:
-        names = [payload.modules[i - 1] for i in loose]
+        names = [payload.modules[i - 1].split(": ")[0] for i in loose]
         out.append(_draft(
             MA, "low", "unmatched_modules", "",
             f"{_count(len(loose), 'proposed module')} could not be linked to any project "
